@@ -175,3 +175,144 @@ const result610 = unique610.every(
 );
 
 console.log(result610);
+
+
+// ==================================================
+// 611. Find the Second Largest Number
+// Question: Find the second largest unique number.
+// Example: [10, 5, 20, 8, 20, 15]
+// Output: 15
+
+const numbers611 = [10, 5, 20, 8, 20, 15];
+
+const uniqueNumbers611 = [...new Set(numbers611)];
+uniqueNumbers611.sort((a, b) => b - a);
+
+console.log(uniqueNumbers611[1]);
+
+// ==================================================
+// 612. Remove Falsy Values from an Array
+// Question: Remove all falsy values from an array.
+// Example: [0, "Hello", false, 42, "", null, undefined, true]
+// Output: ["Hello", 42, true]
+
+const values612 = [0, "Hello", false, 42, "", null, undefined, true];
+
+const result612 = values612.filter(Boolean);
+
+console.log(result612);
+
+// ==================================================
+// 613. Find the Sum of Even Numbers
+// Question: Calculate the sum of all even numbers.
+// Example: [1, 2, 3, 4, 5, 6, 7, 8]
+// Output: 20
+
+const numbers613 = [1, 2, 3, 4, 5, 6, 7, 8];
+
+const sum613 = numbers613
+  .filter((num) => num % 2 === 0)
+  .reduce((total, num) => total + num, 0);
+
+console.log(sum613);
+
+// ==================================================
+// 614. Capitalize the First Letter of Each Word
+// Question: Capitalize the first letter of every word.
+// Example: "javascript is fun to learn"
+// Output: "Javascript Is Fun To Learn"
+
+const text614 = "javascript is fun to learn";
+
+const result614 = text614
+  .split(" ")
+  .map((word) => word[0].toUpperCase() + word.slice(1))
+  .join(" ");
+
+console.log(result614);
+
+// ==================================================
+// 615. Count the Occurrences of a Character
+// Question: Count how many times a character appears.
+// Example: text = "javascript", target = "a"
+// Output: 2
+
+const text615 = "javascript";
+const target615 = "a";
+
+const count615 = text615
+  .split("")
+  .filter((char) => char === target615).length;
+
+console.log(count615);
+
+// ==================================================
+// 616. Check Whether Two Strings Are Anagrams
+// Question: Check whether two strings contain the same characters.
+// Example: "listen", "silent"
+// Output: true
+
+const strA616 = "listen";
+const strB616 = "silent";
+
+const normalize616 = (str) =>
+  str.toLowerCase().split("").sort().join("");
+
+const result616 = normalize616(strA616) === normalize616(strB616);
+
+console.log(result616);
+
+// ==================================================
+// 617. Find the Missing Number
+// Question: Find the missing number from 1 to n.
+// Example: [1, 2, 3, 5, 6]
+// Output: 4
+
+const numbers617 = [1, 2, 3, 5, 6];
+const n617 = 6;
+
+const expectedSum617 = (n617 * (n617 + 1)) / 2;
+const actualSum617 = numbers617.reduce((sum, num) => sum + num, 0);
+
+console.log(expectedSum617 - actualSum617);
+
+// ==================================================
+// 618. Flatten a Nested Array
+// Question: Convert a nested array into a single-level array.
+// Example: [1, [2, 3], [4, [5, 6]], 7]
+// Output: [1, 2, 3, 4, 5, 6, 7]
+
+const nested618 = [1, [2, 3], [4, [5, 6]], 7];
+
+const result618 = nested618.flat(Infinity);
+
+console.log(result618);
+
+// ==================================================
+// 619. Find Common Elements Between Two Arrays
+// Question: Find elements that exist in both arrays.
+// Example: [1, 2, 3, 4, 5], [3, 4, 5, 6, 7]
+// Output: [3, 4, 5]
+
+const arrayA619 = [1, 2, 3, 4, 5];
+const arrayB619 = [3, 4, 5, 6, 7];
+
+const result619 = arrayA619.filter((num) => arrayB619.includes(num));
+
+console.log(result619);
+
+// ==================================================
+// 620. Find the Longest Word in a Sentence
+// Question: Find the longest word in a sentence.
+// Example: "JavaScript makes web development interesting"
+// Output: "development"
+
+const sentence620 = "JavaScript makes web development interesting";
+
+const result620 = sentence620
+  .split(" ")
+  .reduce((longest, word) =>
+    word.length > longest.length ? word : longest
+  );
+
+console.log(result620);
