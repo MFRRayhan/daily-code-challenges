@@ -316,3 +316,136 @@ const result620 = sentence620
   );
 
 console.log(result620);
+
+
+// ==================================================
+// 621. Find the First Non-Repeating Character
+// Question: Find the first character that appears only once.
+// Example: "aabbcde"
+// Output: "c"
+
+const text621 = "aabbcde";
+
+const result621 = text621
+  .split("")
+  .find((char) => text621.indexOf(char) === text621.lastIndexOf(char));
+
+console.log(result621);
+
+// ==================================================
+// 622. Find the Difference Between Maximum and Minimum
+// Question: Find the difference between the largest and smallest numbers.
+// Example: [12, 5, 8, 20, 3]
+// Output: 17
+
+const numbers622 = [12, 5, 8, 20, 3];
+
+const difference622 =
+  Math.max(...numbers622) - Math.min(...numbers622);
+
+console.log(difference622);
+
+// ==================================================
+// 623. Count Words in a Sentence
+// Question: Count the total number of words in a sentence.
+// Example: "JavaScript is easy to learn"
+// Output: 5
+
+const sentence623 = "JavaScript is easy to learn";
+
+const wordCount623 = sentence623.trim().split(/\s+/).length;
+
+console.log(wordCount623);
+
+// ==================================================
+// 624. Remove Duplicate Characters from a String
+// Question: Remove repeated characters from a string.
+// Example: "programming"
+// Output: "progamin"
+
+const text624 = "programming";
+
+const result624 = [...new Set(text624)].join("");
+
+console.log(result624);
+
+// ==================================================
+// 625. Find the Average of Array Elements
+// Question: Calculate the average of all numbers in an array.
+// Example: [10, 20, 30, 40, 50]
+// Output: 30
+
+const numbers625 = [10, 20, 30, 40, 50];
+
+const average625 =
+  numbers625.reduce((sum, num) => sum + num, 0) / numbers625.length;
+
+console.log(average625);
+
+// ==================================================
+// 626. Check Whether an Array Is Sorted
+// Question: Check whether an array is sorted in ascending order.
+// Example: [1, 2, 3, 4, 5]
+// Output: true
+
+const numbers626 = [1, 2, 3, 4, 5];
+
+const isSorted626 = numbers626.every(
+  (num, index, array) => index === 0 || array[index - 1] <= num
+);
+
+console.log(isSorted626);
+
+// ==================================================
+// 627. Find the Index of the Largest Number
+// Question: Find the index of the largest number in an array.
+// Example: [10, 25, 8, 40, 15]
+// Output: 3
+
+const numbers627 = [10, 25, 8, 40, 15];
+
+const largestIndex627 = numbers627.indexOf(Math.max(...numbers627));
+
+console.log(largestIndex627);
+
+// ==================================================
+// 628. Rotate an Array to the Right
+// Question: Rotate an array to the right by one position.
+// Example: [1, 2, 3, 4, 5]
+// Output: [5, 1, 2, 3, 4]
+
+const numbers628 = [1, 2, 3, 4, 5];
+
+const result628 = [
+  numbers628[numbers628.length - 1],
+  ...numbers628.slice(0, -1),
+];
+
+console.log(result628);
+
+// ==================================================
+// 629. Check Whether a String Contains Only Digits
+// Question: Check whether a string contains only numeric digits.
+// Example: "123456"
+// Output: true
+
+const text629 = "123456";
+
+const isOnlyDigits629 = /^\d+$/.test(text629);
+
+console.log(isOnlyDigits629);
+
+// ==================================================
+// 630. Find the Product of Array Elements
+// Question: Calculate the product of all numbers in an array.
+// Example: [2, 3, 4, 5]
+// Output: 120
+
+const numbers630 = [2, 3, 4, 5];
+
+const product630 = numbers630.reduce(
+  (product, num) => product * num,
+  1
+);
+
+console.log(product630);
