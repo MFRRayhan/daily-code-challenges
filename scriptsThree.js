@@ -449,3 +449,151 @@ const product630 = numbers630.reduce(
 );
 
 console.log(product630);
+
+
+// ==================================================
+// 631. Find the Most Frequent Element
+// Question: Find the element that appears most frequently.
+// Example: [1, 2, 2, 3, 2, 4, 3]
+// Output: 2
+
+const numbers631 = [1, 2, 2, 3, 2, 4, 3];
+
+const frequency631 = numbers631.reduce((count, num) => {
+  count[num] = (count[num] || 0) + 1;
+  return count;
+}, {});
+
+const result631 = Object.keys(frequency631).reduce((a, b) =>
+  frequency631[a] > frequency631[b] ? a : b
+);
+
+console.log(Number(result631));
+
+// ==================================================
+// 632. Reverse Words in a Sentence
+// Question: Reverse the order of words in a sentence.
+// Example: "I love JavaScript"
+// Output: "JavaScript love I"
+
+const sentence632 = "I love JavaScript";
+
+const result632 = sentence632.split(" ").reverse().join(" ");
+
+console.log(result632);
+
+// ==================================================
+// 633. Find the Difference Between Two Arrays
+// Question: Find elements that exist in the first array but not the second.
+// Example: [1, 2, 3, 4], [3, 4, 5, 6]
+// Output: [1, 2]
+
+const arrayA633 = [1, 2, 3, 4];
+const arrayB633 = [3, 4, 5, 6];
+
+const result633 = arrayA633.filter((num) => !arrayB633.includes(num));
+
+console.log(result633);
+
+// ==================================================
+// 634. Check Whether a Number Is a Perfect Square
+// Question: Check whether a number is a perfect square.
+// Example: 49
+// Output: true
+
+const number634 = 49;
+
+const result634 = Number.isInteger(Math.sqrt(number634));
+
+console.log(result634);
+
+// ==================================================
+// 635. Generate a Range of Numbers
+// Question: Generate an array of numbers from start to end.
+// Example: start = 3, end = 8
+// Output: [3, 4, 5, 6, 7, 8]
+
+const start635 = 3;
+const end635 = 8;
+
+const result635 = Array.from(
+  { length: end635 - start635 + 1 },
+  (_, index) => start635 + index
+);
+
+console.log(result635);
+
+// ==================================================
+// 636. Find the Longest Common Prefix
+// Question: Find the longest common prefix among strings.
+// Example: ["flower", "flow", "flight"]
+// Output: "fl"
+
+const words636 = ["flower", "flow", "flight"];
+
+const result636 = words636.reduce((prefix, word) => {
+  while (!word.startsWith(prefix)) {
+    prefix = prefix.slice(0, -1);
+  }
+  return prefix;
+});
+
+console.log(result636);
+
+// ==================================================
+// 637. Swap Two Variables Without a Temporary Variable
+// Question: Swap two variable values using destructuring.
+// Example: a = 10, b = 20
+// Output: a = 20, b = 10
+
+let a637 = 10;
+let b637 = 20;
+
+[a637, b637] = [b637, a637];
+
+console.log(a637, b637);
+
+// ==================================================
+// 638. Find the Factorial of a Number
+// Question: Calculate the factorial of a non-negative integer.
+// Example: 5
+// Output: 120
+
+const number638 = 5;
+
+const factorial638 = Array.from(
+  { length: number638 },
+  (_, index) => index + 1
+).reduce((product, num) => product * num, 1);
+
+console.log(factorial638);
+
+// ==================================================
+// 639. Check Whether a String Starts With a Vowel
+// Question: Check whether a string starts with a vowel.
+// Example: "apple"
+// Output: true
+
+const text639 = "apple";
+
+const result639 = /^[aeiou]/i.test(text639.trim());
+
+console.log(result639);
+
+// ==================================================
+// 640. Group Numbers by Even and Odd
+// Question: Separate an array into even and odd numbers.
+// Example: [1, 2, 3, 4, 5, 6]
+// Output: { even: [2, 4, 6], odd: [1, 3, 5] }
+
+const numbers640 = [1, 2, 3, 4, 5, 6];
+
+const result640 = numbers640.reduce(
+  (groups, num) => {
+    groups[num % 2 === 0 ? "even" : "odd"].push(num);
+    return groups;
+  },
+  { even: [], odd: [] }
+);
+
+console.log(result640);
