@@ -745,3 +745,169 @@ const result650 = arrayA650.filter(
 );
 
 console.log(result650);
+
+
+// ==================================================
+// 651. Find the Largest Difference Between Two Elements
+// Question: Find the difference between the largest and smallest numbers.
+// Example: [4, 9, 2, 15, 7]
+// Output: 13
+
+const numbers651 = [4, 9, 2, 15, 7];
+
+const result651 = Math.max(...numbers651) - Math.min(...numbers651);
+
+console.log(result651);
+
+// ==================================================
+// 652. Convert an Array of Strings to Numbers
+// Question: Convert every string in an array into a number.
+// Example: ["10", "20", "30", "40"]
+// Output: [10, 20, 30, 40]
+
+const strings652 = ["10", "20", "30", "40"];
+
+const result652 = strings652.map(Number);
+
+console.log(result652);
+
+// ==================================================
+// 653. Find All Numbers Greater Than the Average
+// Question: Return numbers greater than the array average.
+// Example: [10, 20, 30, 40, 50]
+// Output: [40, 50]
+
+const numbers653 = [10, 20, 30, 40, 50];
+
+const average653 =
+  numbers653.reduce((sum, num) => sum + num, 0) / numbers653.length;
+
+const result653 = numbers653.filter((num) => num > average653);
+
+console.log(result653);
+
+// ==================================================
+// 654. Check Whether a String Is a Pangram
+// Question: Check whether a sentence contains every English alphabet letter.
+// Example: "The quick brown fox jumps over the lazy dog"
+// Output: true
+
+const sentence654 = "The quick brown fox jumps over the lazy dog";
+
+const alphabet654 = new Set(
+  sentence654.toLowerCase().match(/[a-z]/g)
+);
+
+const result654 = alphabet654.size === 26;
+
+console.log(result654);
+
+// ==================================================
+// 655. Move All Zeros to the End
+// Question: Move all zeros to the end while preserving other elements.
+// Example: [0, 1, 0, 3, 12]
+// Output: [1, 3, 12, 0, 0]
+
+const numbers655 = [0, 1, 0, 3, 12];
+
+const result655 = [
+  ...numbers655.filter((num) => num !== 0),
+  ...numbers655.filter((num) => num === 0),
+];
+
+console.log(result655);
+
+// ==================================================
+// 656. Find the Longest Consecutive Sequence
+// Question: Find the length of the longest consecutive number sequence.
+// Example: [100, 4, 200, 1, 3, 2]
+// Output: 4 (Sequence: 1, 2, 3, 4)
+
+const numbers656 = [100, 4, 200, 1, 3, 2];
+
+const numberSet656 = new Set(numbers656);
+
+let longest656 = 0;
+
+for (const num of numberSet656) {
+  if (!numberSet656.has(num - 1)) {
+    let current656 = num;
+    let length656 = 1;
+
+    while (numberSet656.has(current656 + 1)) {
+      current656++;
+      length656++;
+    }
+
+    longest656 = Math.max(longest656, length656);
+  }
+}
+
+console.log(longest656);
+
+// ==================================================
+// 657. Find the Difference Between Two Strings
+// Question: Find the character that exists in the second string but not the first.
+// Example: "abcd", "abcde"
+// Output: "e"
+
+const strA657 = "abcd";
+const strB657 = "abcde";
+
+const result657 = [...strB657].find(
+  (char) => !strA657.includes(char)
+);
+
+console.log(result657);
+
+// ==================================================
+// 658. Create an Object from Two Arrays
+// Question: Use one array for keys and another for values.
+// Example: ["name", "age", "city"], ["Rabbi", 29, "Dhaka"]
+// Output: { name: "Rabbi", age: 29, city: "Dhaka" }
+
+const keys658 = ["name", "age", "city"];
+const values658 = ["Rabbi", 29, "Dhaka"];
+
+const result658 = Object.fromEntries(
+  keys658.map((key, index) => [key, values658[index]])
+);
+
+console.log(result658);
+
+// ==================================================
+// 659. Find the Most Frequent Character
+// Question: Find the character that appears most frequently.
+// Example: "javascript"
+// Output: "a"
+
+const text659 = "javascript";
+
+const frequency659 = [...text659].reduce((count, char) => {
+  count[char] = (count[char] || 0) + 1;
+  return count;
+}, {});
+
+const result659 = Object.keys(frequency659).reduce((a, b) =>
+  frequency659[a] > frequency659[b] ? a : b
+);
+
+console.log(result659);
+
+// ==================================================
+// 660. Rotate an Array by K Positions
+// Question: Rotate an array to the right by K positions.
+// Example: array = [1, 2, 3, 4, 5], k = 2
+// Output: [4, 5, 1, 2, 3]
+
+const numbers660 = [1, 2, 3, 4, 5];
+const k660 = 2;
+
+const rotation660 = k660 % numbers660.length;
+
+const result660 = [
+  ...numbers660.slice(-rotation660),
+  ...numbers660.slice(0, -rotation660),
+];
+
+console.log(result660);
