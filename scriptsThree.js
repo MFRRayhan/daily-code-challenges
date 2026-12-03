@@ -597,3 +597,151 @@ const result640 = numbers640.reduce(
 );
 
 console.log(result640);
+
+
+// ==================================================
+// 641. Find the Second Smallest Number
+// Question: Find the second smallest unique number.
+// Example: [10, 5, 20, 8, 5, 15]
+// Output: 8
+
+const numbers641 = [10, 5, 20, 8, 5, 15];
+
+const uniqueNumbers641 = [...new Set(numbers641)].sort((a, b) => a - b);
+
+const result641 = uniqueNumbers641[1];
+
+console.log(result641);
+
+// ==================================================
+// 642. Count Vowels in a String
+// Question: Count the total number of vowels in a string.
+// Example: "JavaScript Developer"
+// Output: 7
+
+const text642 = "JavaScript Developer";
+
+const result642 = (text642.match(/[aeiou]/gi) || []).length;
+
+console.log(result642);
+
+// ==================================================
+// 643. Find the Sum of Positive Numbers
+// Question: Calculate the sum of all positive numbers.
+// Example: [-5, 10, -2, 8, 0, 4]
+// Output: 22
+
+const numbers643 = [-5, 10, -2, 8, 0, 4];
+
+const result643 = numbers643
+  .filter((num) => num > 0)
+  .reduce((sum, num) => sum + num, 0);
+
+console.log(result643);
+
+// ==================================================
+// 644. Remove All Spaces from a String
+// Question: Remove all whitespace characters from a string.
+// Example: "JavaScript is awesome"
+// Output: "JavaScriptisawesome"
+
+const text644 = "JavaScript is awesome";
+
+const result644 = text644.replace(/\s/g, "");
+
+console.log(result644);
+
+// ==================================================
+// 645. Find the First Duplicate Number
+// Question: Find the first number that appears more than once.
+// Example: [1, 3, 4, 2, 3, 5, 1]
+// Output: 3
+
+const numbers645 = [1, 3, 4, 2, 3, 5, 1];
+
+const seen645 = new Set();
+
+const result645 = numbers645.find((num) => {
+  if (seen645.has(num)) return true;
+
+  seen645.add(num);
+  return false;
+});
+
+console.log(result645);
+
+// ==================================================
+// 646. Check Whether a Number Is a Prime Number
+// Question: Determine whether a number is prime.
+// Example: 17
+// Output: true
+
+const number646 = 17;
+
+const isPrime646 = (num) => {
+  if (num <= 1) return false;
+
+  for (let i = 2; i <= Math.sqrt(num); i++) {
+    if (num % i === 0) return false;
+  }
+
+  return true;
+};
+
+console.log(isPrime646(number646));
+
+// ==================================================
+// 647. Merge Two Arrays Without Duplicates
+// Question: Merge two arrays and remove duplicate values.
+// Example: [1, 2, 3], [3, 4, 5]
+// Output: [1, 2, 3, 4, 5]
+
+const arrayA647 = [1, 2, 3];
+const arrayB647 = [3, 4, 5];
+
+const result647 = [...new Set([...arrayA647, ...arrayB647])];
+
+console.log(result647);
+
+// ==================================================
+// 648. Find the Number of Occurrences of Each Word
+// Question: Count how many times each word appears.
+// Example: "apple banana apple orange banana apple"
+// Output: { apple: 3, banana: 2, orange: 1 }
+
+const sentence648 = "apple banana apple orange banana apple";
+
+const result648 = sentence648.split(" ").reduce((count, word) => {
+  count[word] = (count[word] || 0) + 1;
+  return count;
+}, {});
+
+console.log(result648);
+
+// ==================================================
+// 649. Convert Celsius to Fahrenheit
+// Question: Convert a Celsius temperature into Fahrenheit.
+// Example: 25
+// Output: 77
+
+const celsius649 = 25;
+
+const fahrenheit649 = (celsius649 * 9) / 5 + 32;
+
+console.log(fahrenheit649);
+
+// ==================================================
+// 650. Find the Intersection of Multiple Arrays
+// Question: Find elements that exist in all three arrays.
+// Example: [1, 2, 3, 4], [2, 3, 5], [3, 2, 6]
+// Output: [2, 3]
+
+const arrayA650 = [1, 2, 3, 4];
+const arrayB650 = [2, 3, 5];
+const arrayC650 = [3, 2, 6];
+
+const result650 = arrayA650.filter(
+  (num) => arrayB650.includes(num) && arrayC650.includes(num)
+);
+
+console.log(result650);
