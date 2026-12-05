@@ -911,3 +911,197 @@ const result660 = [
 ];
 
 console.log(result660);
+
+
+// ==================================================
+// 661. Find the Pair with a Given Sum
+// Question: Find two numbers whose sum equals the target.
+// Example: numbers = [2, 7, 11, 15], target = 9
+// Output: [2, 7]
+
+const numbers661 = [2, 7, 11, 15];
+const target661 = 9;
+
+const seen661 = new Set();
+
+const result661 = numbers661.find((num) => {
+  const complement = target661 - num;
+
+  if (seen661.has(complement)) return true;
+
+  seen661.add(num);
+  return false;
+});
+
+const pair661 =
+  result661 !== undefined
+    ? [target661 - result661, result661]
+    : null;
+
+console.log(pair661);
+
+// ==================================================
+// 662. Find the Difference Between Adjacent Elements
+// Question: Calculate the difference between consecutive elements.
+// Example: [10, 15, 8, 20]
+// Output: [5, -7, 12]
+
+const numbers662 = [10, 15, 8, 20];
+
+const result662 = numbers662.slice(1).map(
+  (num, index) => num - numbers662[index]
+);
+
+console.log(result662);
+
+// ==================================================
+// 663. Convert an Array into Chunks
+// Question: Divide an array into smaller arrays of a given size.
+// Example: numbers = [1, 2, 3, 4, 5, 6, 7], size = 3
+// Output: [[1, 2, 3], [4, 5, 6], [7]]
+
+const numbers663 = [1, 2, 3, 4, 5, 6, 7];
+const size663 = 3;
+
+const result663 = [];
+
+for (let i = 0; i < numbers663.length; i += size663) {
+  result663.push(numbers663.slice(i, i + size663));
+}
+
+console.log(result663);
+
+// ==================================================
+// 664. Find the First Repeated Word
+// Question: Find the first word that appears more than once.
+// Example: "apple banana orange banana apple"
+// Output: "banana"
+
+const sentence664 = "apple banana orange banana apple";
+
+const seen664 = new Set();
+
+const result664 = sentence664.split(" ").find((word) => {
+  if (seen664.has(word)) return true;
+
+  seen664.add(word);
+  return false;
+});
+
+console.log(result664);
+
+// ==================================================
+// 665. Find the Median of an Array
+// Question: Find the middle value of a sorted array.
+// Example: [7, 1, 3, 5, 9]
+// Output: 5
+
+const numbers665 = [7, 1, 3, 5, 9];
+
+const sorted665 = [...numbers665].sort((a, b) => a - b);
+
+const middle665 = Math.floor(sorted665.length / 2);
+
+const result665 =
+  sorted665.length % 2 === 0
+    ? (sorted665[middle665 - 1] + sorted665[middle665]) / 2
+    : sorted665[middle665];
+
+console.log(result665);
+
+// ==================================================
+// 666. Check Whether Two Arrays Are Equal
+// Question: Check whether two arrays contain the same elements in the same order.
+// Example: [1, 2, 3], [1, 2, 3]
+// Output: true
+
+const arrayA666 = [1, 2, 3];
+const arrayB666 = [1, 2, 3];
+
+const result666 =
+  arrayA666.length === arrayB666.length &&
+  arrayA666.every((value, index) => value === arrayB666[index]);
+
+console.log(result666);
+
+// ==================================================
+// 667. Find All Pairs with a Given Sum
+// Question: Find all unique pairs whose sum equals the target.
+// Example: numbers = [1, 2, 3, 4, 5], target = 6
+// Output: [[1, 5], [2, 4]]
+
+const numbers667 = [1, 2, 3, 4, 5];
+const target667 = 6;
+
+const seen667 = new Set();
+const result667 = [];
+
+for (const num of numbers667) {
+  const complement = target667 - num;
+
+  if (seen667.has(complement)) {
+    result667.push([complement, num]);
+  }
+
+  seen667.add(num);
+}
+
+console.log(result667);
+
+// ==================================================
+// 668. Find the Longest Word Length
+// Question: Find the length of the longest word in a sentence.
+// Example: "I love programming in JavaScript"
+// Output: 10
+
+const sentence668 = "I love programming in JavaScript";
+
+const result668 = sentence668
+  .split(" ")
+  .reduce((max, word) => Math.max(max, word.length), 0);
+
+console.log(result668);
+
+// ==================================================
+// 669. Group Words by Their Length
+// Question: Group words according to their character count.
+// Example: ["cat", "dog", "apple", "bat", "banana"]
+// Output: { 3: ["cat", "dog", "bat"], 5: ["apple"], 6: ["banana"] }
+
+const words669 = ["cat", "dog", "apple", "bat", "banana"];
+
+const result669 = words669.reduce((groups, word) => {
+  const length = word.length;
+
+  if (!groups[length]) {
+    groups[length] = [];
+  }
+
+  groups[length].push(word);
+
+  return groups;
+}, {});
+
+console.log(result669);
+
+// ==================================================
+// 670. Find the Maximum Sum of a Subarray
+// Question: Find the maximum sum of a contiguous subarray.
+// Example: [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+// Output: 6 (Subarray: [4, -1, 2, 1])
+
+const numbers670 = [-2, 1, -3, 4, -1, 2, 1, -5, 4];
+
+let currentSum670 = numbers670[0];
+let maxSum670 = numbers670[0];
+
+for (let i = 1; i < numbers670.length; i++) {
+  currentSum670 = Math.max(
+    numbers670[i],
+    currentSum670 + numbers670[i]
+  );
+
+  maxSum670 = Math.max(maxSum670, currentSum670);
+}
+
+console.log(maxSum670);
