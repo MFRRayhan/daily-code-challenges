@@ -1105,3 +1105,181 @@ for (let i = 1; i < numbers670.length; i++) {
 }
 
 console.log(maxSum670);
+
+
+// ==================================================
+// 671. Find the Missing Elements in an Array
+// Question: Find all missing numbers between the minimum and maximum.
+// Example: [1, 2, 4, 6]
+// Output: [3, 5]
+
+const numbers671 = [1, 2, 4, 6];
+
+const result671 = [];
+
+for (
+  let i = Math.min(...numbers671);
+  i <= Math.max(...numbers671);
+  i++
+) {
+  if (!numbers671.includes(i)) {
+    result671.push(i);
+  }
+}
+
+console.log(result671);
+
+// ==================================================
+// 672. Find the Sum of Digits
+// Question: Calculate the sum of all digits in a number.
+// Example: 12345
+// Output: 15
+
+const number672 = 12345;
+
+const result672 = String(number672)
+  .split("")
+  .reduce((sum, digit) => sum + Number(digit), 0);
+
+console.log(result672);
+
+// ==================================================
+// 673. Find the Power of a Number
+// Question: Calculate a number raised to a given power.
+// Example: base = 2, exponent = 5
+// Output: 32
+
+const base673 = 2;
+const exponent673 = 5;
+
+const result673 = Math.pow(base673, exponent673);
+
+console.log(result673);
+
+// ==================================================
+// 674. Check Whether Two Strings Are Rotations
+// Question: Check whether one string is a rotation of another.
+// Example: "abcd", "cdab"
+// Output: true
+
+const strA674 = "abcd";
+const strB674 = "cdab";
+
+const result674 =
+  strA674.length === strB674.length &&
+  (strA674 + strA674).includes(strB674);
+
+console.log(result674);
+
+// ==================================================
+// 675. Find the First Element Greater Than a Target
+// Question: Find the first number greater than the target.
+// Example: numbers = [2, 5, 8, 12, 15], target = 7
+// Output: 8
+
+const numbers675 = [2, 5, 8, 12, 15];
+const target675 = 7;
+
+const result675 = numbers675.find((num) => num > target675);
+
+console.log(result675);
+
+// ==================================================
+// 676. Count the Frequency of Each Number
+// Question: Count how many times each number appears.
+// Example: [1, 2, 2, 3, 1, 2]
+// Output: { 1: 2, 2: 3, 3: 1 }
+
+const numbers676 = [1, 2, 2, 3, 1, 2];
+
+const result676 = numbers676.reduce((frequency, num) => {
+  frequency[num] = (frequency[num] || 0) + 1;
+  return frequency;
+}, {});
+
+console.log(result676);
+
+// ==================================================
+// 677. Find the Longest Palindromic Word
+// Question: Find the longest word that reads the same forward and backward.
+// Example: ["level", "hello", "radar", "world"]
+// Output: "level" (first longest palindrome)
+
+const words677 = ["level", "hello", "radar", "world"];
+
+const isPalindrome677 = (word) =>
+  word === word.split("").reverse().join("");
+
+const result677 = words677.reduce((longest, word) => {
+  if (isPalindrome677(word) && word.length > longest.length) {
+    return word;
+  }
+
+  return longest;
+}, "");
+
+console.log(result677);
+
+// ==================================================
+// 678. Find the Common Prefix of Two Strings
+// Question: Find the longest common prefix between two strings.
+// Example: "javascript", "java"
+// Output: "java"
+
+const strA678 = "javascript";
+const strB678 = "java";
+
+let result678 = "";
+
+for (let i = 0; i < Math.min(strA678.length, strB678.length); i++) {
+  if (strA678[i] !== strB678[i]) break;
+
+  result678 += strA678[i];
+}
+
+console.log(result678);
+
+// ==================================================
+// 679. Remove Duplicates from an Array of Objects
+// Question: Remove objects with duplicate IDs.
+// Example: [{id: 1}, {id: 2}, {id: 1}, {id: 3}]
+// Output: [{id: 1}, {id: 2}, {id: 3}]
+
+const users679 = [
+  { id: 1, name: "Rabbi" },
+  { id: 2, name: "John" },
+  { id: 1, name: "Rabbi Updated" },
+  { id: 3, name: "Alex" },
+];
+
+const seen679 = new Set();
+
+const result679 = users679.filter((user) => {
+  if (seen679.has(user.id)) return false;
+
+  seen679.add(user.id);
+  return true;
+});
+
+console.log(result679);
+
+// ==================================================
+// 680. Find the Maximum Product of Two Numbers
+// Question: Find the maximum product of any two numbers.
+// Example: [-10, -3, 5, 6, 2]
+// Output: 30
+
+const numbers680 = [-10, -3, 5, 6, 2];
+
+const sorted680 = [...numbers680].sort((a, b) => a - b);
+
+const productA680 =
+  sorted680[0] * sorted680[1];
+
+const productB680 =
+  sorted680[sorted680.length - 1] *
+  sorted680[sorted680.length - 2];
+
+const result680 = Math.max(productA680, productB680);
+
+console.log(result680);
