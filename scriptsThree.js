@@ -1283,3 +1283,182 @@ const productB680 =
 const result680 = Math.max(productA680, productB680);
 
 console.log(result680);
+
+
+// ==================================================
+// 681. Find the Smallest Positive Missing Number
+// Question: Find the smallest missing positive integer.
+// Example: [3, 4, -1, 1]
+// Output: 2
+
+const numbers681 = [3, 4, -1, 1];
+
+const numberSet681 = new Set(numbers681);
+
+let result681 = 1;
+
+while (numberSet681.has(result681)) {
+  result681++;
+}
+
+console.log(result681);
+
+// ==================================================
+// 682. Find the First Unique Number
+// Question: Find the first number that appears only once.
+// Example: [4, 5, 1, 2, 0, 4, 1, 2]
+// Output: 5
+
+const numbers682 = [4, 5, 1, 2, 0, 4, 1, 2];
+
+const frequency682 = numbers682.reduce((count, num) => {
+  count[num] = (count[num] || 0) + 1;
+  return count;
+}, {});
+
+const result682 = numbers682.find(
+  (num) => frequency682[num] === 1
+);
+
+console.log(result682);
+
+// ==================================================
+// 683. Find the Sum of Numbers in a Nested Array
+// Question: Calculate the sum of all numbers in a nested array.
+// Example: [1, [2, 3], [4, [5, 6]]]
+// Output: 21
+
+const numbers683 = [1, [2, 3], [4, [5, 6]]];
+
+const result683 = numbers683
+  .flat(Infinity)
+  .reduce((sum, num) => sum + num, 0);
+
+console.log(result683);
+
+// ==================================================
+// 684. Check Whether an Object Is Empty
+// Question: Check whether an object contains any own enumerable properties.
+// Example: {}
+// Output: true
+
+const user684 = {};
+
+const result684 = Object.keys(user684).length === 0;
+
+console.log(result684);
+
+// ==================================================
+// 685. Find the Longest Substring Without Repeating Characters
+// Question: Find the length of the longest substring without duplicate characters.
+// Example: "abcabcbb"
+// Output: 3 (Substring: "abc")
+
+const text685 = "abcabcbb";
+
+let left685 = 0;
+let maxLength685 = 0;
+
+const seen685 = new Set();
+
+for (let right = 0; right < text685.length; right++) {
+  while (seen685.has(text685[right])) {
+    seen685.delete(text685[left]);
+    left685++;
+  }
+
+  seen685.add(text685[right]);
+
+  maxLength685 = Math.max(
+    maxLength685,
+    right - left685 + 1
+  );
+}
+
+console.log(maxLength685);
+
+// ==================================================
+// 686. Sort an Array of Objects by Age
+// Question: Sort users by age in ascending order.
+// Example: [{name: "John", age: 30}, {name: "Alex", age: 20}]
+// Output: [{name: "Alex", age: 20}, {name: "John", age: 30}]
+
+const users686 = [
+  { name: "John", age: 30 },
+  { name: "Alex", age: 20 },
+  { name: "Rabbi", age: 25 },
+];
+
+const result686 = [...users686].sort(
+  (a, b) => a.age - b.age
+);
+
+console.log(result686);
+
+// ==================================================
+// 687. Find the Intersection of Two Arrays Without Duplicates
+// Question: Find unique elements that exist in both arrays.
+// Example: [1, 2, 2, 3, 4], [2, 2, 4, 5]
+// Output: [2, 4]
+
+const arrayA687 = [1, 2, 2, 3, 4];
+const arrayB687 = [2, 2, 4, 5];
+
+const result687 = [
+  ...new Set(arrayA687.filter((num) => arrayB687.includes(num))),
+];
+
+console.log(result687);
+
+// ==================================================
+// 688. Convert a Sentence into Kebab Case
+// Question: Convert a sentence into lowercase words separated by hyphens.
+// Example: "JavaScript Is Very Powerful"
+// Output: "javascript-is-very-powerful"
+
+const text688 = "JavaScript Is Very Powerful";
+
+const result688 = text688
+  .trim()
+  .toLowerCase()
+  .split(/\s+/)
+  .join("-");
+
+console.log(result688);
+
+// ==================================================
+// 689. Find the Maximum Consecutive Ones
+// Question: Find the maximum number of consecutive 1s in an array.
+// Example: [1, 1, 0, 1, 1, 1, 0, 1]
+// Output: 3
+
+const numbers689 = [1, 1, 0, 1, 1, 1, 0, 1];
+
+let currentCount689 = 0;
+let maxCount689 = 0;
+
+for (const num of numbers689) {
+  if (num === 1) {
+    currentCount689++;
+    maxCount689 = Math.max(maxCount689, currentCount689);
+  } else {
+    currentCount689 = 0;
+  }
+}
+
+console.log(maxCount689);
+
+// ==================================================
+// 690. Find the Top K Largest Numbers
+// Question: Find the K largest numbers in an array.
+// Example: numbers = [3, 1, 5, 12, 2, 11], k = 3
+// Output: [12, 11, 5]
+
+const numbers690 = [3, 1, 5, 12, 2, 11];
+const k690 = 3;
+
+const result690 = [...numbers690]
+  .sort((a, b) => b - a)
+  .slice(0, k690);
+
+console.log(result690);
