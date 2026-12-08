@@ -1462,3 +1462,224 @@ const result690 = [...numbers690]
   .slice(0, k690);
 
 console.log(result690);
+
+
+
+// ==================================================
+// 691. Find the Most Frequent Word
+// Question: Find the word that appears most frequently in a sentence.
+// Example: "apple banana apple orange banana apple"
+// Output: "apple"
+
+const sentence691 = "apple banana apple orange banana apple";
+
+const words691 = sentence691.toLowerCase().split(/\s+/);
+
+const frequency691 = words691.reduce((count, word) => {
+  count[word] = (count[word] || 0) + 1;
+  return count;
+}, {});
+
+const result691 = Object.keys(frequency691).reduce((a, b) =>
+  frequency691[a] > frequency691[b] ? a : b
+);
+
+console.log(result691);
+
+// ==================================================
+// 692. Find the Second Largest Unique Number
+// Question: Find the second largest distinct number without sorting.
+// Example: [10, 5, 20, 8, 20, 15]
+// Output: 15
+
+const numbers692 = [10, 5, 20, 8, 20, 15];
+
+let largest692 = -Infinity;
+let secondLargest692 = -Infinity;
+
+for (const num of numbers692) {
+  if (num > largest692) {
+    secondLargest692 = largest692;
+    largest692 = num;
+  } else if (num > secondLargest692 && num < largest692) {
+    secondLargest692 = num;
+  }
+}
+
+const result692 =
+  secondLargest692 === -Infinity ? null : secondLargest692;
+
+console.log(result692);
+
+// ==================================================
+// 693. Find the Intersection of Three Arrays
+// Question: Find unique elements that exist in all three arrays.
+// Example: [1, 2, 3, 4], [2, 3, 5], [3, 2, 6]
+// Output: [2, 3]
+
+const arrayA693 = [1, 2, 3, 4];
+const arrayB693 = [2, 3, 5];
+const arrayC693 = [3, 2, 6];
+
+const result693 = [
+  ...new Set(
+    arrayA693.filter(
+      (num) => arrayB693.includes(num) && arrayC693.includes(num)
+    )
+  ),
+];
+
+console.log(result693);
+
+// ==================================================
+// 694. Capitalize the First Letter of a String
+// Question: Capitalize only the first letter of a string.
+// Example: "javascript"
+// Output: "Javascript"
+
+const text694 = "javascript";
+
+const result694 =
+  text694.charAt(0).toUpperCase() + text694.slice(1);
+
+console.log(result694);
+
+// ==================================================
+// 695. Calculate the Sum Using Recursion
+// Question: Calculate the sum of numbers from 1 to n using recursion.
+// Example: 5
+// Output: 15
+
+const number695 = 5;
+
+function sum695(n) {
+  if (n <= 0) return 0;
+
+  return n + sum695(n - 1);
+}
+
+const result695 = sum695(number695);
+
+console.log(result695);
+
+// ==================================================
+// 696. Find the Majority Element
+// Question: Find the element that appears more than n / 2 times.
+// Example: [2, 2, 1, 1, 2, 2, 2]
+// Output: 2
+
+const numbers696 = [2, 2, 1, 1, 2, 2, 2];
+
+let candidate696 = null;
+let count696 = 0;
+
+for (const num of numbers696) {
+  if (count696 === 0) {
+    candidate696 = num;
+  }
+
+  count696 += num === candidate696 ? 1 : -1;
+}
+
+const frequency696 = numbers696.filter(
+  (num) => num === candidate696
+).length;
+
+const result696 =
+  frequency696 > numbers696.length / 2 ? candidate696 : null;
+
+console.log(result696);
+
+// ==================================================
+// 697. Find the Longest Common Suffix
+// Question: Find the longest common ending among multiple strings.
+// Example: ["running", "jogging", "walking"]
+// Output: "ing"
+
+const words697 = ["running", "jogging", "walking"];
+
+let result697 = "";
+
+const shortest697 = Math.min(
+  ...words697.map((word) => word.length)
+);
+
+for (let i = 1; i <= shortest697; i++) {
+  const suffix697 = words697[0].slice(-i);
+
+  if (words697.every((word) => word.endsWith(suffix697))) {
+    result697 = suffix697;
+  } else {
+    break;
+  }
+}
+
+console.log(result697);
+
+// ==================================================
+// 698. Find the Missing Number Using XOR
+// Question: Find the missing number from a sequence between 0 and n.
+// Example: [3, 0, 1]
+// Output: 2
+
+const numbers698 = [3, 0, 1];
+
+let result698 = numbers698.length;
+
+for (let i = 0; i < numbers698.length; i++) {
+  result698 ^= i ^ numbers698[i];
+}
+
+console.log(result698);
+
+// ==================================================
+// 699. Flatten an Array Without Using flat()
+// Question: Convert a nested array into a single-level array using recursion.
+// Example: [1, [2, [3, 4]], 5]
+// Output: [1, 2, 3, 4, 5]
+
+const nested699 = [1, [2, [3, 4]], 5];
+
+function flatten699(array) {
+  const result = [];
+
+  for (const item of array) {
+    if (Array.isArray(item)) {
+      result.push(...flatten699(item));
+    } else {
+      result.push(item);
+    }
+  }
+
+  return result;
+}
+
+const result699 = flatten699(nested699);
+
+console.log(result699);
+
+// ==================================================
+// 700. Find the Maximum Difference Between Two Elements
+// Question: Find the maximum difference where the larger element
+// appears after the smaller element.
+// Example: [7, 1, 5, 3, 6, 4]
+// Output: 5 (6 - 1)
+
+const numbers700 = [7, 1, 5, 3, 6, 4];
+
+let minValue700 = numbers700[0];
+let maxDifference700 = -Infinity;
+
+for (let i = 1; i < numbers700.length; i++) {
+  maxDifference700 = Math.max(
+    maxDifference700,
+    numbers700[i] - minValue700
+  );
+
+  minValue700 = Math.min(minValue700, numbers700[i]);
+}
+
+const result700 =
+  maxDifference700 > 0 ? maxDifference700 : null;
+
+console.log(result700);
