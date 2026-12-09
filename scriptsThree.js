@@ -1683,3 +1683,224 @@ const result700 =
   maxDifference700 > 0 ? maxDifference700 : null;
 
 console.log(result700);
+
+
+// ==================================================
+// 701. Find the First Missing Positive Number
+// Question: Find the smallest missing positive integer.
+// Example: [1, 2, 0]
+// Output: 3
+
+const numbers701 = [1, 2, 0];
+
+const numberSet701 = new Set(numbers701);
+
+let result701 = 1;
+
+while (numberSet701.has(result701)) {
+  result701++;
+}
+
+console.log(result701);
+
+// ==================================================
+// 702. Find the Longest Word in an Array
+// Question: Find the longest word from an array of strings.
+// Example: ["HTML", "JavaScript", "React", "Next.js"]
+// Output: "JavaScript"
+
+const words702 = ["HTML", "JavaScript", "React", "Next.js"];
+
+const result702 = words702.reduce((longest, word) =>
+  word.length > longest.length ? word : longest
+);
+
+console.log(result702);
+
+// ==================================================
+// 703. Find the Sum of Even and Odd Numbers Separately
+// Question: Calculate the sum of even and odd numbers.
+// Example: [1, 2, 3, 4, 5, 6]
+// Output: { even: 12, odd: 9 }
+
+const numbers703 = [1, 2, 3, 4, 5, 6];
+
+const result703 = numbers703.reduce(
+  (sums, num) => {
+    if (num % 2 === 0) {
+      sums.even += num;
+    } else {
+      sums.odd += num;
+    }
+
+    return sums;
+  },
+  { even: 0, odd: 0 }
+);
+
+console.log(result703);
+
+// ==================================================
+// 704. Check Whether a String Has Balanced Parentheses
+// Question: Check whether all opening and closing parentheses match.
+// Example: "(())()"
+// Output: true
+
+const text704 = "(())()";
+
+let balance704 = 0;
+let isBalanced704 = true;
+
+for (const char of text704) {
+  if (char === "(") {
+    balance704++;
+  } else if (char === ")") {
+    balance704--;
+
+    if (balance704 < 0) {
+      isBalanced704 = false;
+      break;
+    }
+  }
+}
+
+const result704 = isBalanced704 && balance704 === 0;
+
+console.log(result704);
+
+// ==================================================
+// 705. Find the Cartesian Product of Two Arrays
+// Question: Generate all possible pairs from two arrays.
+// Example: [1, 2], ["a", "b"]
+// Output: [[1, "a"], [1, "b"], [2, "a"], [2, "b"]]
+
+const arrayA705 = [1, 2];
+const arrayB705 = ["a", "b"];
+
+const result705 = arrayA705.flatMap((a) =>
+  arrayB705.map((b) => [a, b])
+);
+
+console.log(result705);
+
+// ==================================================
+// 706. Find the Longest Consecutive Repeating Character
+// Question: Find the character with the longest consecutive repetition.
+// Example: "aaabbccccdd"
+// Output: { character: "c", count: 4 }
+
+const text706 = "aaabbccccdd";
+
+let currentChar706 = "";
+let currentCount706 = 0;
+let maxChar706 = "";
+let maxCount706 = 0;
+
+for (const char of text706) {
+  if (char === currentChar706) {
+    currentCount706++;
+  } else {
+    currentChar706 = char;
+    currentCount706 = 1;
+  }
+
+  if (currentCount706 > maxCount706) {
+    maxCount706 = currentCount706;
+    maxChar706 = char;
+  }
+}
+
+const result706 = {
+  character: maxChar706,
+  count: maxCount706,
+};
+
+console.log(result706);
+
+// ==================================================
+// 707. Group Objects by a Property
+// Question: Group users according to their role.
+// Example: [{name: "A", role: "admin"}, {name: "B", role: "user"}]
+// Output: { admin: [...], user: [...] }
+
+const users707 = [
+  { name: "Rabbi", role: "admin" },
+  { name: "John", role: "user" },
+  { name: "Alex", role: "user" },
+  { name: "David", role: "admin" },
+];
+
+const result707 = users707.reduce((groups, user) => {
+  if (!groups[user.role]) {
+    groups[user.role] = [];
+  }
+
+  groups[user.role].push(user);
+
+  return groups;
+}, {});
+
+console.log(result707);
+
+// ==================================================
+// 708. Find the GCD of Two Numbers
+// Question: Find the greatest common divisor using recursion.
+// Example: 48, 18
+// Output: 6
+
+const numberA708 = 48;
+const numberB708 = 18;
+
+function gcd708(a, b) {
+  if (b === 0) return a;
+
+  return gcd708(b, a % b);
+}
+
+const result708 = gcd708(numberA708, numberB708);
+
+console.log(result708);
+
+// ==================================================
+// 709. Find All Subarrays of an Array
+// Question: Generate every possible non-empty contiguous subarray.
+// Example: [1, 2, 3]
+// Output: [[1], [1, 2], [1, 2, 3], [2], [2, 3], [3]]
+
+const numbers709 = [1, 2, 3];
+
+const result709 = [];
+
+for (let start = 0; start < numbers709.length; start++) {
+  for (let end = start + 1; end <= numbers709.length; end++) {
+    result709.push(numbers709.slice(start, end));
+  }
+}
+
+console.log(result709);
+
+// ==================================================
+// 710. Find the First Non-Repeating Word
+// Question: Find the first word that appears exactly once.
+// Example: ["apple", "banana", "apple", "orange", "banana", "grape"]
+// Output: "orange"
+
+const words710 = [
+  "apple",
+  "banana",
+  "apple",
+  "orange",
+  "banana",
+  "grape",
+];
+
+const frequency710 = words710.reduce((count, word) => {
+  count[word] = (count[word] || 0) + 1;
+  return count;
+}, {});
+
+const result710 = words710.find(
+  (word) => frequency710[word] === 1
+);
+
+console.log(result710);
