@@ -1904,3 +1904,305 @@ const result710 = words710.find(
 );
 
 console.log(result710);
+
+
+// ==================================================
+// 711. Find the First Pair with a Given Difference
+// Question: Find two numbers whose absolute difference equals the target.
+// Example: numbers = [1, 5, 3, 4, 2], target = 2
+// Output: [1, 3]
+
+const numbers711 = [1, 5, 3, 4, 2];
+const target711 = 2;
+
+const seen711 = new Set();
+let result711 = null;
+
+for (const num of numbers711) {
+  if (
+    seen711.has(num - target711) ||
+    seen711.has(num + target711)
+  ) {
+    result711 = [
+      num - target711,
+      num,
+    ].filter((value) => seen711.has(value));
+
+    if (result711.length === 0) {
+      result711 = [num, num + target711];
+    }
+
+    break;
+  }
+
+  seen711.add(num);
+}
+
+console.log(result711);
+
+// ==================================================
+// 712. Find the Length of the Longest Palindromic Substring
+// Question: Find the length of the longest substring that is a palindrome.
+// Example: "babad"
+// Output: 3 ("bab" or "aba")
+
+const text712 = "babad";
+
+let maxLength712 = 0;
+
+function expandAroundCenter712(left, right) {
+  while (
+    left >= 0 &&
+    right < text712.length &&
+    text712[left] === text712[right]
+  ) {
+    left--;
+    right++;
+  }
+
+  return right - left - 1;
+}
+
+for (let i = 0; i < text712.length; i++) {
+  const oddLength712 = expandAroundCenter712(i, i);
+  const evenLength712 = expandAroundCenter712(i, i + 1);
+
+  maxLength712 = Math.max(
+    maxLength712,
+    oddLength712,
+    evenLength712
+  );
+}
+
+console.log(maxLength712);
+
+// ==================================================
+// 713. Find the Product of All Elements Except Self
+// Question: Create an array where each element is the product
+// of all other elements without using division.
+// Example: [1, 2, 3, 4]
+// Output: [24, 12, 8, 6]
+
+const numbers713 = [1, 2, 3, 4];
+
+const result713 = Array(numbers713.length).fill(1);
+
+let prefix713 = 1;
+
+for (let i = 0; i < numbers713.length; i++) {
+  result713[i] = prefix713;
+  prefix713 *= numbers713[i];
+}
+
+let suffix713 = 1;
+
+for (let i = numbers713.length - 1; i >= 0; i--) {
+  result713[i] *= suffix713;
+  suffix713 *= numbers713[i];
+}
+
+console.log(result713);
+
+// ==================================================
+// 714. Find the Duplicate Number
+// Question: Find the duplicate number using Floyd's Cycle Detection.
+// Example: [1, 3, 4, 2, 2]
+// Output: 2
+
+const numbers714 = [1, 3, 4, 2, 2];
+
+let slow714 = numbers714[0];
+let fast714 = numbers714[0];
+
+do {
+  slow714 = numbers714[slow714];
+  fast714 = numbers714[numbers714[fast714]];
+} while (slow714 !== fast714);
+
+slow714 = numbers714[0];
+
+while (slow714 !== fast714) {
+  slow714 = numbers714[slow714];
+  fast714 = numbers714[fast714];
+}
+
+const result714 = slow714;
+
+console.log(result714);
+
+// ==================================================
+// 715. Find the Minimum Number of Coins
+// Question: Find the minimum number of coins needed to make an amount.
+// Example: coins = [1, 2, 5], amount = 11
+// Output: 3 (5 + 5 + 1)
+
+const coins715 = [1, 2, 5];
+const amount715 = 11;
+
+const dp715 = Array(amount715 + 1).fill(Infinity);
+dp715[0] = 0;
+
+for (const coin of coins715) {
+  for (let i = coin; i <= amount715; i++) {
+    dp715[i] = Math.min(
+      dp715[i],
+      dp715[i - coin] + 1
+    );
+  }
+}
+
+const result715 =
+  dp715[amount715] === Infinity ? -1 : dp715[amount715];
+
+console.log(result715);
+
+// ==================================================
+// 716. Find the Maximum Depth of a Nested Array
+// Question: Find the maximum nesting depth of an array.
+// Example: [1, [2, [3, [4]]]]
+// Output: 4
+
+const nested716 = [1, [2, [3, [4]]]];
+
+function maxDepth716(array) {
+  if (!Array.isArray(array) || array.length === 0) {
+    return 0;
+  }
+
+  return 1 + Math.max(
+    0,
+    ...array.map((item) =>
+      Array.isArray(item) ? maxDepth716(item) : 0
+    )
+  );
+}
+
+const result716 = maxDepth716(nested716);
+
+console.log(result716);
+
+// ==================================================
+// 717. Check Whether Two Strings Are Isomorphic
+// Question: Check whether characters in one string can be
+// consistently mapped to characters in another string.
+// Example: "egg", "add"
+// Output: true
+
+const strA717 = "egg";
+const strB717 = "add";
+
+function isIsomorphic717(str1, str2) {
+  if (str1.length !== str2.length) return false;
+
+  const mapA717 = new Map();
+  const mapB717 = new Map();
+
+  for (let i = 0; i < str1.length; i++) {
+    const charA = str1[i];
+    const charB = str2[i];
+
+    if (
+      (mapA717.has(charA) && mapA717.get(charA) !== charB) ||
+      (mapB717.has(charB) && mapB717.get(charB) !== charA)
+    ) {
+      return false;
+    }
+
+    mapA717.set(charA, charB);
+    mapB717.set(charB, charA);
+  }
+
+  return true;
+}
+
+const result717 = isIsomorphic717(strA717, strB717);
+
+console.log(result717);
+
+// ==================================================
+// 718. Find the Longest Increasing Subsequence
+// Question: Find the length of the longest strictly increasing subsequence.
+// Example: [10, 9, 2, 5, 3, 7, 101, 18]
+// Output: 4 (Subsequence: [2, 3, 7, 18])
+
+const numbers718 = [10, 9, 2, 5, 3, 7, 101, 18];
+
+const dp718 = Array(numbers718.length).fill(1);
+
+for (let i = 0; i < numbers718.length; i++) {
+  for (let j = 0; j < i; j++) {
+    if (numbers718[i] > numbers718[j]) {
+      dp718[i] = Math.max(dp718[i], dp718[j] + 1);
+    }
+  }
+}
+
+const result718 = Math.max(...dp718);
+
+console.log(result718);
+
+// ==================================================
+// 719. Find the Minimum Size Subarray Sum
+// Question: Find the minimum length of a contiguous subarray
+// whose sum is greater than or equal to the target.
+// Example: target = 7, numbers = [2, 3, 1, 2, 4, 3]
+// Output: 2 (Subarray: [4, 3])
+
+const target719 = 7;
+const numbers719 = [2, 3, 1, 2, 4, 3];
+
+let left719 = 0;
+let sum719 = 0;
+let minLength719 = Infinity;
+
+for (let right = 0; right < numbers719.length; right++) {
+  sum719 += numbers719[right];
+
+  while (sum719 >= target719) {
+    minLength719 = Math.min(
+      minLength719,
+      right - left719 + 1
+    );
+
+    sum719 -= numbers719[left719];
+    left719++;
+  }
+}
+
+const result719 =
+  minLength719 === Infinity ? 0 : minLength719;
+
+console.log(result719);
+
+// ==================================================
+// 720. Find the Maximum Area of Water Container
+// Question: Find two lines that can hold the maximum amount of water.
+// Example: [1, 8, 6, 2, 5, 4, 8, 3, 7]
+// Output: 49
+
+const heights720 = [1, 8, 6, 2, 5, 4, 8, 3, 7];
+
+let left720 = 0;
+let right720 = heights720.length - 1;
+let maxArea720 = 0;
+
+while (left720 < right720) {
+  const width720 = right720 - left720;
+
+  const height720 = Math.min(
+    heights720[left720],
+    heights720[right720]
+  );
+
+  const area720 = width720 * height720;
+
+  maxArea720 = Math.max(maxArea720, area720);
+
+  if (heights720[left720] < heights720[right720]) {
+    left720++;
+  } else {
+    right720--;
+  }
+}
+
+console.log(maxArea720);
