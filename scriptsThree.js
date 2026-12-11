@@ -2206,3 +2206,246 @@ while (left720 < right720) {
 }
 
 console.log(maxArea720);
+
+
+// 721. Find the First Repeating Character
+// Example: "programming"
+// Expected Output: "r"
+
+const findFirstRepeatingChar721 = (str721) => {
+  const seen721 = new Set();
+
+  for (const char721 of str721) {
+    if (seen721.has(char721)) {
+      return char721;
+    }
+
+    seen721.add(char721);
+  }
+
+  return null;
+};
+
+console.log(findFirstRepeatingChar721("programming")); // "r"
+
+
+// 722. Find the Second Most Frequent Element
+// Example: [1, 2, 2, 3, 3, 3, 4]
+// Expected Output: 2
+
+const findSecondMostFrequent722 = (numbers722) => {
+  const frequency722 = {};
+
+  for (const number722 of numbers722) {
+    frequency722[number722] = (frequency722[number722] || 0) + 1;
+  }
+
+  const sorted722 = Object.entries(frequency722).sort(
+    (a722, b722) => b722[1] - a722[1]
+  );
+
+  return sorted722.length < 2 ? null : Number(sorted722[1][0]);
+};
+
+console.log(findSecondMostFrequent722([1, 2, 2, 3, 3, 3, 4])); // 2
+
+
+// 723. Check Whether Two Arrays Are Equal
+// Example: [1, 2, 3], [3, 2, 1]
+// Expected Output: true
+
+const areArraysEqual723 = (arr1_723, arr2_723) => {
+  if (arr1_723.length !== arr2_723.length) {
+    return false;
+  }
+
+  const frequency723 = {};
+
+  for (const value723 of arr1_723) {
+    frequency723[value723] = (frequency723[value723] || 0) + 1;
+  }
+
+  for (const value723 of arr2_723) {
+    if (!frequency723[value723]) {
+      return false;
+    }
+
+    frequency723[value723]--;
+  }
+
+  return true;
+};
+
+console.log(areArraysEqual723([1, 2, 3], [3, 2, 1])); // true
+console.log(areArraysEqual723([1, 2, 2], [1, 2, 3])); // false
+
+
+// 724. Find the Longest Common Substring
+// Example: "javascript", "typescript"
+// Expected Output: "script"
+
+const longestCommonSubstring724 = (str1_724, str2_724) => {
+  let longest724 = "";
+
+  for (let i724 = 0; i724 < str1_724.length; i724++) {
+    for (let j724 = i724 + 1; j724 <= str1_724.length; j724++) {
+      const substring724 = str1_724.slice(i724, j724);
+
+      if (
+        str2_724.includes(substring724) &&
+        substring724.length > longest724.length
+      ) {
+        longest724 = substring724;
+      }
+    }
+  }
+
+  return longest724;
+};
+
+console.log(longestCommonSubstring724("javascript", "typescript")); // "script"
+
+
+// 725. Move All Zeros to the End
+// Example: [0, 1, 0, 3, 12]
+// Expected Output: [1, 3, 12, 0, 0]
+
+const moveZerosToEnd725 = (numbers725) => {
+  const nonZeros725 = numbers725.filter((number725) => number725 !== 0);
+  const zeroCount725 = numbers725.length - nonZeros725.length;
+
+  return [...nonZeros725, ...Array(zeroCount725).fill(0)];
+};
+
+console.log(moveZerosToEnd725([0, 1, 0, 3, 12])); // [1, 3, 12, 0, 0]
+
+
+// 726. Find All Pairs with a Given Sum
+// Example: [1, 5, 7, -1, 5], target = 6
+// Expected Output: [[1, 5], [7, -1], [1, 5]]
+
+const findPairsWithSum726 = (numbers726, target726) => {
+  const seen726 = new Set();
+  const pairs726 = [];
+
+  for (const number726 of numbers726) {
+    const complement726 = target726 - number726;
+
+    if (seen726.has(complement726)) {
+      pairs726.push([complement726, number726]);
+    }
+
+    seen726.add(number726);
+  }
+
+  return pairs726;
+};
+
+console.log(findPairsWithSum726([1, 5, 7, -1, 5], 6));
+// [[1, 5], [7, -1], [1, 5]]
+
+
+// 727. Find the Longest Word in a Sentence
+// Example: "I am learning JavaScript programming"
+// Expected Output: "programming"
+
+const findLongestWord727 = (sentence727) => {
+  const words727 = sentence727.trim().split(/\s+/);
+  let longest727 = "";
+
+  for (const word727 of words727) {
+    const cleaned727 = word727.replace(/[^\p{L}\p{N}]/gu, "");
+
+    if (cleaned727.length > longest727.length) {
+      longest727 = cleaned727;
+    }
+  }
+
+  return longest727;
+};
+
+console.log(findLongestWord727("I am learning JavaScript programming"));
+// "programming"
+
+
+// 728. Rotate an Array to the Left by K Positions
+// Example: [1, 2, 3, 4, 5], k = 2
+// Expected Output: [3, 4, 5, 1, 2]
+
+const rotateArrayLeft728 = (numbers728, k728) => {
+  if (numbers728.length === 0) {
+    return [];
+  }
+
+  const rotations728 =
+    ((k728 % numbers728.length) + numbers728.length) % numbers728.length;
+
+  return [
+    ...numbers728.slice(rotations728),
+    ...numbers728.slice(0, rotations728),
+  ];
+};
+
+console.log(rotateArrayLeft728([1, 2, 3, 4, 5], 2));
+// [3, 4, 5, 1, 2]
+
+
+// 729. Find the Intersection of Two Arrays Including Duplicates
+// Example: [1, 2, 2, 3], [2, 2, 4]
+// Expected Output: [2, 2]
+
+const intersectionWithDuplicates729 = (arr1_729, arr2_729) => {
+  const frequency729 = {};
+  const result729 = [];
+
+  for (const number729 of arr1_729) {
+    frequency729[number729] = (frequency729[number729] || 0) + 1;
+  }
+
+  for (const number729 of arr2_729) {
+    if (frequency729[number729] > 0) {
+      result729.push(number729);
+      frequency729[number729]--;
+    }
+  }
+
+  return result729;
+};
+
+console.log(
+  intersectionWithDuplicates729([1, 2, 2, 3], [2, 2, 4])
+); // [2, 2]
+
+
+// 730. Find the Maximum Sum of a Circular Subarray
+// Example: [5, -3, 5]
+// Expected Output: 10
+
+const maxCircularSubarraySum730 = (numbers730) => {
+  let total730 = 0;
+
+  let currentMax730 = 0;
+  let maxSum730 = -Infinity;
+
+  let currentMin730 = 0;
+  let minSum730 = Infinity;
+
+  for (const number730 of numbers730) {
+    total730 += number730;
+
+    currentMax730 = Math.max(number730, currentMax730 + number730);
+    maxSum730 = Math.max(maxSum730, currentMax730);
+
+    currentMin730 = Math.min(number730, currentMin730 + number730);
+    minSum730 = Math.min(minSum730, currentMin730);
+  }
+
+  if (maxSum730 < 0) {
+    return maxSum730;
+  }
+
+  return Math.max(maxSum730, total730 - minSum730);
+};
+
+console.log(maxCircularSubarraySum730([5, -3, 5])); // 10
+console.log(maxCircularSubarraySum730([-3, -2, -5])); // -2
