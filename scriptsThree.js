@@ -2449,3 +2449,275 @@ const maxCircularSubarraySum730 = (numbers730) => {
 
 console.log(maxCircularSubarraySum730([5, -3, 5])); // 10
 console.log(maxCircularSubarraySum730([-3, -2, -5])); // -2
+
+
+
+// 731. Find the First Non-Repeating Character in a String
+// Example: "aabbcdd"
+// Expected Output: "c"
+
+const firstNonRepeatingChar731 = (str731) => {
+  const frequency731 = {};
+
+  for (const char731 of str731) {
+    frequency731[char731] = (frequency731[char731] || 0) + 1;
+  }
+
+  for (const char731 of str731) {
+    if (frequency731[char731] === 1) {
+      return char731;
+    }
+  }
+
+  return null;
+};
+
+console.log(firstNonRepeatingChar731("aabbcdd")); // "c"
+
+
+// 732. Find the Maximum Product of Three Numbers
+// Example: [1, 10, -5, 1, -100]
+// Expected Output: 5000
+
+const maximumProductOfThree732 = (numbers732) => {
+  const sorted732 = [...numbers732].sort((a732, b732) => a732 - b732);
+  const length732 = sorted732.length;
+
+  if (length732 < 3) {
+    return null;
+  }
+
+  const productA732 =
+    sorted732[length732 - 1] *
+    sorted732[length732 - 2] *
+    sorted732[length732 - 3];
+
+  const productB732 =
+    sorted732[0] *
+    sorted732[1] *
+    sorted732[length732 - 1];
+
+  return Math.max(productA732, productB732);
+};
+
+console.log(maximumProductOfThree732([1, 10, -5, 1, -100])); // 5000
+
+
+// 733. Check Whether a String Is a Rotation of Another String
+// Example: "waterbottle", "erbottlewat"
+// Expected Output: true
+
+const isStringRotation733 = (str1_733, str2_733) => {
+  if (str1_733.length !== str2_733.length) {
+    return false;
+  }
+
+  return (str1_733 + str1_733).includes(str2_733);
+};
+
+console.log(isStringRotation733("waterbottle", "erbottlewat")); // true
+
+
+// 734. Find the Missing Ranges in a Sorted Array
+// Example: [0, 1, 3, 50, 75], lower = 0, upper = 99
+// Expected Output: ["2", "4->49", "51->74", "76->99"]
+
+const findMissingRanges734 = (numbers734, lower734, upper734) => {
+  const result734 = [];
+  let previous734 = lower734 - 1;
+
+  for (let i734 = 0; i734 <= numbers734.length; i734++) {
+    const current734 =
+      i734 === numbers734.length ? upper734 + 1 : numbers734[i734];
+
+    if (current734 - previous734 > 1) {
+      const start734 = previous734 + 1;
+      const end734 = current734 - 1;
+
+      result734.push(
+        start734 === end734 ? `${start734}` : `${start734}->${end734}`
+      );
+    }
+
+    previous734 = current734;
+  }
+
+  return result734;
+};
+
+console.log(findMissingRanges734([0, 1, 3, 50, 75], 0, 99));
+// ["2", "4->49", "51->74", "76->99"]
+
+
+// 735. Find the Minimum Difference Between Two Elements
+// Example: [8, 1, 5, 12, 3]
+// Expected Output: 2
+
+const minimumDifference735 = (numbers735) => {
+  if (numbers735.length < 2) {
+    return null;
+  }
+
+  const sorted735 = [...numbers735].sort((a735, b735) => a735 - b735);
+  let minimum735 = Infinity;
+
+  for (let i735 = 1; i735 < sorted735.length; i735++) {
+    const difference735 = sorted735[i735] - sorted735[i735 - 1];
+
+    minimum735 = Math.min(minimum735, difference735);
+  }
+
+  return minimum735;
+};
+
+console.log(minimumDifference735([8, 1, 5, 12, 3])); // 2
+
+
+// 736. Group Anagrams Together
+// Example: ["eat", "tea", "tan", "ate", "nat", "bat"]
+// Expected Output: [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]
+
+const groupAnagrams736 = (words736) => {
+  const groups736 = {};
+
+  for (const word736 of words736) {
+    const key736 = word736.split("").sort().join("");
+
+    if (!groups736[key736]) {
+      groups736[key736] = [];
+    }
+
+    groups736[key736].push(word736);
+  }
+
+  return Object.values(groups736);
+};
+
+console.log(
+  groupAnagrams736(["eat", "tea", "tan", "ate", "nat", "bat"])
+);
+// [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]
+
+
+// 737. Find the Longest Increasing Contiguous Subarray
+// Example: [1, 2, 3, 2, 4, 5, 6, 1]
+// Expected Output: [2, 4, 5, 6]
+
+const longestIncreasingContiguous737 = (numbers737) => {
+  if (numbers737.length === 0) {
+    return [];
+  }
+
+  let current737 = [numbers737[0]];
+  let longest737 = [numbers737[0]];
+
+  for (let i737 = 1; i737 < numbers737.length; i737++) {
+    if (numbers737[i737] > numbers737[i737 - 1]) {
+      current737.push(numbers737[i737]);
+    } else {
+      current737 = [numbers737[i737]];
+    }
+
+    if (current737.length > longest737.length) {
+      longest737 = [...current737];
+    }
+  }
+
+  return longest737;
+};
+
+console.log(longestIncreasingContiguous737([1, 2, 3, 2, 4, 5, 6, 1]));
+// [2, 4, 5, 6]
+
+
+// 738. Find the Majority Element Using Hash Map
+// Example: [2, 2, 1, 1, 2, 2, 2]
+// Expected Output: 2
+
+const findMajorityElement738 = (numbers738) => {
+  const frequency738 = {};
+  const threshold738 = Math.floor(numbers738.length / 2);
+
+  for (const number738 of numbers738) {
+    frequency738[number738] = (frequency738[number738] || 0) + 1;
+
+    if (frequency738[number738] > threshold738) {
+      return number738;
+    }
+  }
+
+  return null;
+};
+
+console.log(findMajorityElement738([2, 2, 1, 1, 2, 2, 2])); // 2
+
+
+// 739. Find the Maximum Depth of a Nested Object
+// Example: { a: { b: { c: 1 } }, d: 2 }
+// Expected Output: 3
+
+const maximumObjectDepth739 = (object739) => {
+  if (
+    object739 === null ||
+    typeof object739 !== "object" ||
+    Array.isArray(object739)
+  ) {
+    return 0;
+  }
+
+  const depths739 = Object.values(object739).map((value739) =>
+    maximumObjectDepth739(value739)
+  );
+
+  return 1 + Math.max(0, ...depths739);
+};
+
+console.log(
+  maximumObjectDepth739({ a: { b: { c: 1 } }, d: 2 })
+); // 3
+
+
+// 740. Find the Minimum Number of Jumps to Reach the End
+// Example: [2, 3, 1, 1, 4]
+// Expected Output: 2
+
+const minimumJumps740 = (numbers740) => {
+  const length740 = numbers740.length;
+
+  if (length740 <= 1) {
+    return 0;
+  }
+
+  let jumps740 = 0;
+  let currentEnd740 = 0;
+  let farthest740 = 0;
+
+  for (let i740 = 0; i740 < length740 - 1; i740++) {
+    if (i740 > farthest740) {
+      return -1;
+    }
+
+    farthest740 = Math.max(
+      farthest740,
+      i740 + numbers740[i740]
+    );
+
+    if (i740 === currentEnd740) {
+      if (farthest740 === currentEnd740) {
+        return -1;
+      }
+
+      jumps740++;
+      currentEnd740 = farthest740;
+
+      if (currentEnd740 >= length740 - 1) {
+        return jumps740;
+      }
+    }
+  }
+
+  return -1;
+};
+
+console.log(minimumJumps740([2, 3, 1, 1, 4])); // 2
+console.log(minimumJumps740([3, 2, 1, 0, 4])); // -1
