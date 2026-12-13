@@ -2721,3 +2721,237 @@ const minimumJumps740 = (numbers740) => {
 
 console.log(minimumJumps740([2, 3, 1, 1, 4])); // 2
 console.log(minimumJumps740([3, 2, 1, 0, 4])); // -1
+
+
+
+// 741. Find the First Duplicate Number
+// Example: [2, 1, 3, 5, 3, 2]
+// Expected Output: 3
+
+const firstDuplicate741 = (numbers741) => {
+  const seen741 = new Set();
+
+  for (const number741 of numbers741) {
+    if (seen741.has(number741)) {
+      return number741;
+    }
+
+    seen741.add(number741);
+  }
+
+  return null;
+};
+
+console.log(firstDuplicate741([2, 1, 3, 5, 3, 2])); // 3
+
+
+// 742. Find the Longest Word Without Repeating Characters
+// Example: ["hello", "world", "javascript", "cat"]
+// Expected Output: "world"
+
+const longestUniqueWord742 = (words742) => {
+  let longest742 = "";
+
+  for (const word742 of words742) {
+    const uniqueChars742 = new Set(word742);
+
+    if (
+      uniqueChars742.size === word742.length &&
+      word742.length > longest742.length
+    ) {
+      longest742 = word742;
+    }
+  }
+
+  return longest742;
+};
+
+console.log(longestUniqueWord742(["hello", "world", "javascript", "cat"]));
+// "world"
+
+
+// 743. Find the Difference Between Two Arrays
+// Example: [1, 2, 3, 4], [3, 4, 5, 6]
+// Expected Output: { onlyInFirst: [1, 2], onlyInSecond: [5, 6] }
+
+const arrayDifference743 = (arr1_743, arr2_743) => {
+  const set1_743 = new Set(arr1_743);
+  const set2_743 = new Set(arr2_743);
+
+  return {
+    onlyInFirst: [...set1_743].filter((value743) => !set2_743.has(value743)),
+    onlyInSecond: [...set2_743].filter((value743) => !set1_743.has(value743)),
+  };
+};
+
+console.log(arrayDifference743([1, 2, 3, 4], [3, 4, 5, 6]));
+// { onlyInFirst: [1, 2], onlyInSecond: [5, 6] }
+
+
+// 744. Find the Longest Consecutive Sequence
+// Example: [100, 4, 200, 1, 3, 2]
+// Expected Output: 4
+
+const longestConsecutiveSequence744 = (numbers744) => {
+  const numberSet744 = new Set(numbers744);
+  let longest744 = 0;
+
+  for (const number744 of numberSet744) {
+    if (!numberSet744.has(number744 - 1)) {
+      let current744 = number744;
+      let length744 = 1;
+
+      while (numberSet744.has(current744 + 1)) {
+        current744++;
+        length744++;
+      }
+
+      longest744 = Math.max(longest744, length744);
+    }
+  }
+
+  return longest744;
+};
+
+console.log(longestConsecutiveSequence744([100, 4, 200, 1, 3, 2]));
+// 4
+
+
+// 745. Check Whether a String Has All Unique Characters
+// Example: "developer"
+// Expected Output: false
+
+const hasAllUniqueCharacters745 = (str745) => {
+  return new Set(str745).size === str745.length;
+};
+
+console.log(hasAllUniqueCharacters745("developer")); // false
+console.log(hasAllUniqueCharacters745("world")); // true
+
+
+// 746. Find the Top K Frequent Numbers
+// Example: [1, 1, 1, 2, 2, 3], k = 2
+// Expected Output: [1, 2]
+
+const topKFrequentNumbers746 = (numbers746, k746) => {
+  const frequency746 = {};
+
+  for (const number746 of numbers746) {
+    frequency746[number746] = (frequency746[number746] || 0) + 1;
+  }
+
+  return Object.entries(frequency746)
+    .sort((a746, b746) => {
+      return b746[1] - a746[1] || Number(a746[0]) - Number(b746[0]);
+    })
+    .slice(0, k746)
+    .map((entry746) => Number(entry746[0]));
+};
+
+console.log(topKFrequentNumbers746([1, 1, 1, 2, 2, 3], 2));
+// [1, 2]
+
+
+// 747. Find the Maximum Difference Between Two Elements
+// The larger element must appear after the smaller element.
+// Example: [7, 1, 5, 3, 6, 4]
+// Expected Output: 5
+
+const maximumDifference747 = (numbers747) => {
+  if (numbers747.length < 2) {
+    return null;
+  }
+
+  let minimum747 = numbers747[0];
+  let maximum747 = -Infinity;
+
+  for (let i747 = 1; i747 < numbers747.length; i747++) {
+    maximum747 = Math.max(maximum747, numbers747[i747] - minimum747);
+    minimum747 = Math.min(minimum747, numbers747[i747]);
+  }
+
+  return maximum747 > 0 ? maximum747 : -1;
+};
+
+console.log(maximumDifference747([7, 1, 5, 3, 6, 4])); // 5
+
+
+// 748. Find the First Missing Positive Integer
+// Example: [3, 4, -1, 1]
+// Expected Output: 2
+
+const firstMissingPositive748 = (numbers748) => {
+  const numberSet748 = new Set(numbers748);
+
+  let missing748 = 1;
+
+  while (numberSet748.has(missing748)) {
+    missing748++;
+  }
+
+  return missing748;
+};
+
+console.log(firstMissingPositive748([3, 4, -1, 1])); // 2
+
+
+// 749. Merge Overlapping Intervals
+// Example: [[1, 3], [2, 6], [8, 10], [9, 12]]
+// Expected Output: [[1, 6], [8, 12]]
+
+const mergeIntervals749 = (intervals749) => {
+  if (intervals749.length === 0) {
+    return [];
+  }
+
+  const sorted749 = intervals749
+    .map((interval749) => [...interval749])
+    .sort((a749, b749) => a749[0] - b749[0]);
+
+  const merged749 = [sorted749[0]];
+
+  for (let i749 = 1; i749 < sorted749.length; i749++) {
+    const current749 = sorted749[i749];
+    const last749 = merged749[merged749.length - 1];
+
+    if (current749[0] <= last749[1]) {
+      last749[1] = Math.max(last749[1], current749[1]);
+    } else {
+      merged749.push(current749);
+    }
+  }
+
+  return merged749;
+};
+
+console.log(mergeIntervals749([[1, 3], [2, 6], [8, 10], [9, 12]]));
+// [[1, 6], [8, 12]]
+
+
+// 750. Find the Maximum Subarray Sum of Size K
+// Example: [2, 1, 5, 1, 3, 2], k = 3
+// Expected Output: 9
+
+const maximumSubarraySum750 = (numbers750, k750) => {
+  if (k750 <= 0 || k750 > numbers750.length) {
+    return null;
+  }
+
+  let currentSum750 = 0;
+
+  for (let i750 = 0; i750 < k750; i750++) {
+    currentSum750 += numbers750[i750];
+  }
+
+  let maximumSum750 = currentSum750;
+
+  for (let i750 = k750; i750 < numbers750.length; i750++) {
+    currentSum750 += numbers750[i750] - numbers750[i750 - k750];
+
+    maximumSum750 = Math.max(maximumSum750, currentSum750);
+  }
+
+  return maximumSum750;
+};
+
+console.log(maximumSubarraySum750([2, 1, 5, 1, 3, 2], 3)); // 9
