@@ -2955,3 +2955,437 @@ const maximumSubarraySum750 = (numbers750, k750) => {
 };
 
 console.log(maximumSubarraySum750([2, 1, 5, 1, 3, 2], 3)); // 9
+
+
+// 751. Find the Longest Subarray with Equal 0s and 1s
+// Example: [0, 1, 0, 0, 1, 1, 0]
+// Expected Output: 6
+// Explanation: [1, 0, 0, 1, 1, 0] has equal 0s and 1s.
+
+const longestEqualZeroOne751 = (numbers751) => {
+  const firstSeen751 = new Map();
+  firstSeen751.set(0, -1);
+
+  let balance751 = 0;
+  let maximumLength751 = 0;
+
+  for (let i751 = 0; i751 < numbers751.length; i751++) {
+    balance751 += numbers751[i751] === 1 ? 1 : -1;
+
+    if (firstSeen751.has(balance751)) {
+      maximumLength751 = Math.max(
+        maximumLength751,
+        i751 - firstSeen751.get(balance751)
+      );
+    } else {
+      firstSeen751.set(balance751, i751);
+    }
+  }
+
+  return maximumLength751;
+};
+
+console.log(longestEqualZeroOne751([0, 1, 0, 0, 1, 1, 0])); // 6
+
+
+// 752. Find the Minimum Window Substring
+// Example: str = "ADOBECODEBANC", target = "ABC"
+// Expected Output: "BANC"
+
+const minimumWindowSubstring752 = (str752, target752) => {
+  if (target752.length === 0 || str752.length < target752.length) {
+    return "";
+  }
+
+  const frequency752 = {};
+
+  for (const char752 of target752) {
+    frequency752[char752] = (frequency752[char752] || 0) + 1;
+  }
+
+  let left752 = 0;
+  let required752 = target752.length;
+  let minimumLength752 = Infinity;
+  let start752 = 0;
+
+  for (let right752 = 0; right752 < str752.length; right752++) {
+    const rightChar752 = str752[right752];
+
+    if (frequency752[rightChar752] > 0) {
+      required752--;
+    }
+
+    frequency752[rightChar752] =
+      (frequency752[rightChar752] || 0) - 1;
+
+    while (required752 === 0) {
+      const currentLength752 = right752 - left752 + 1;
+
+      if (currentLength752 < minimumLength752) {
+        minimumLength752 = currentLength752;
+        start752 = left752;
+      }
+
+      const leftChar752 = str752[left752];
+
+      frequency752[leftChar752]++;
+
+      if (frequency752[leftChar752] > 0) {
+        required752++;
+      }
+
+      left752++;
+    }
+  }
+
+  return minimumLength752 === Infinity
+    ? ""
+    : str752.slice(start752, start752 + minimumLength752);
+};
+
+console.log(minimumWindowSubstring752("ADOBECODEBANC", "ABC")); // "BANC"
+
+
+// 753. Find the Product of the Two Largest Distinct Numbers
+// Example: [10, 5, 10, 8, 3]
+// Expected Output: 80
+
+const productOfTwoLargestDistinct753 = (numbers753) => {
+  let largest753 = -Infinity;
+  let secondLargest753 = -Infinity;
+
+  for (const number753 of numbers753) {
+    if (number753 > largest753) {
+      secondLargest753 = largest753;
+      largest753 = number753;
+    } else if (
+      number753 > secondLargest753 &&
+      number753 !== largest753
+    ) {
+      secondLargest753 = number753;
+    }
+  }
+
+  if (secondLargest753 === -Infinity) {
+    return null;
+  }
+
+  return largest753 * secondLargest753;
+};
+
+console.log(productOfTwoLargestDistinct753([10, 5, 10, 8, 3])); // 80
+
+
+// 754. Sort an Array of Objects by Multiple Properties
+// Example: [
+//   { name: "Rahim", age: 25 },
+//   { name: "Karim", age: 20 },
+//   { name: "Abir", age: 25 }
+// ]
+// Expected Output:
+// [
+//   { name: "Abir", age: 25 },
+//   { name: "Rahim", age: 25 },
+//   { name: "Karim", age: 20 }
+// ]
+
+const sortObjectsByMultipleProperties754 = (people754) => {
+  return [...people754].sort((a754, b754) => {
+    if (b754.age !== a754.age) {
+      return b754.age - a754.age;
+    }
+
+    return a754.name.localeCompare(b754.name);
+  });
+};
+
+console.log(
+  sortObjectsByMultipleProperties754([
+    { name: "Rahim", age: 25 },
+    { name: "Karim", age: 20 },
+    { name: "Abir", age: 25 },
+  ])
+);
+
+
+// 755. Find All Unique Triplets That Sum to Zero
+// Example: [-1, 0, 1, 2, -1, -4]
+// Expected Output: [[-1, -1, 2], [-1, 0, 1]]
+
+const threeSum755 = (numbers755) => {
+  const sorted755 = [...numbers755].sort((a755, b755) => a755 - b755);
+  const result755 = [];
+
+  for (let i755 = 0; i755 < sorted755.length - 2; i755++) {
+    if (i755 > 0 && sorted755[i755] === sorted755[i755 - 1]) {
+      continue;
+    }
+
+    let left755 = i755 + 1;
+    let right755 = sorted755.length - 1;
+
+    while (left755 < right755) {
+      const sum755 =
+        sorted755[i755] + sorted755[left755] + sorted755[right755];
+
+      if (sum755 === 0) {
+        result755.push([
+          sorted755[i755],
+          sorted755[left755],
+          sorted755[right755],
+        ]);
+
+        left755++;
+        right755--;
+
+        while (
+          left755 < right755 &&
+          sorted755[left755] === sorted755[left755 - 1]
+        ) {
+          left755++;
+        }
+
+        while (
+          left755 < right755 &&
+          sorted755[right755] === sorted755[right755 + 1]
+        ) {
+          right755--;
+        }
+      } else if (sum755 < 0) {
+        left755++;
+      } else {
+        right755--;
+      }
+    }
+  }
+
+  return result755;
+};
+
+console.log(threeSum755([-1, 0, 1, 2, -1, -4]));
+// [[-1, -1, 2], [-1, 0, 1]]
+
+
+// 756. Find the Longest Valid Parentheses Substring
+// Example: "(()())"
+// Expected Output: 6
+
+const longestValidParentheses756 = (str756) => {
+  const stack756 = [-1];
+  let maximumLength756 = 0;
+
+  for (let i756 = 0; i756 < str756.length; i756++) {
+    if (str756[i756] === "(") {
+      stack756.push(i756);
+    } else {
+      stack756.pop();
+
+      if (stack756.length === 0) {
+        stack756.push(i756);
+      } else {
+        maximumLength756 = Math.max(
+          maximumLength756,
+          i756 - stack756[stack756.length - 1]
+        );
+      }
+    }
+  }
+
+  return maximumLength756;
+};
+
+console.log(longestValidParentheses756("(()())")); // 6
+console.log(longestValidParentheses756(")()())")); // 4
+
+
+// 757. Find the Maximum Profit from Multiple Stock Transactions
+// Example: [7, 1, 5, 3, 6, 4]
+// Expected Output: 7
+// Explanation: Buy at 1, sell at 5, buy at 3, sell at 6.
+
+const maximumStockProfit757 = (prices757) => {
+  let profit757 = 0;
+
+  for (let i757 = 1; i757 < prices757.length; i757++) {
+    if (prices757[i757] > prices757[i757 - 1]) {
+      profit757 += prices757[i757] - prices757[i757 - 1];
+    }
+  }
+
+  return profit757;
+};
+
+console.log(maximumStockProfit757([7, 1, 5, 3, 6, 4])); // 7
+
+
+// 758. Find the Kth Largest Element Without Sorting
+// Example: [3, 2, 1, 5, 6, 4], k = 2
+// Expected Output: 5
+
+const kthLargestElement758 = (numbers758, k758) => {
+  if (k758 < 1 || k758 > numbers758.length) {
+    return null;
+  }
+
+  const heap758 = [];
+
+  const swap758 = (i758, j758) => {
+    [heap758[i758], heap758[j758]] = [
+      heap758[j758],
+      heap758[i758],
+    ];
+  };
+
+  const heapify758 = (index758) => {
+    let largest758 = index758;
+    const left758 = 2 * index758 + 1;
+    const right758 = 2 * index758 + 2;
+
+    if (
+      left758 < heap758.length &&
+      heap758[left758] > heap758[largest758]
+    ) {
+      largest758 = left758;
+    }
+
+    if (
+      right758 < heap758.length &&
+      heap758[right758] > heap758[largest758]
+    ) {
+      largest758 = right758;
+    }
+
+    if (largest758 !== index758) {
+      swap758(index758, largest758);
+      heapify758(largest758);
+    }
+  };
+
+  for (const number758 of numbers758) {
+    heap758.push(number758);
+
+    let index758 = heap758.length - 1;
+
+    while (index758 > 0) {
+      const parent758 = Math.floor((index758 - 1) / 2);
+
+      if (heap758[parent758] >= heap758[index758]) {
+        break;
+      }
+
+      swap758(parent758, index758);
+      index758 = parent758;
+    }
+  }
+
+  for (let i758 = 1; i758 < k758; i758++) {
+    heap758[0] = heap758.pop();
+    heapify758(0);
+  }
+
+  return heap758[0];
+};
+
+console.log(kthLargestElement758([3, 2, 1, 5, 6, 4], 2)); // 5
+
+
+// 759. Find the Number of Islands in a 2D Grid
+// 1 represents land and 0 represents water.
+// Example: [
+//   [1, 1, 0],
+//   [0, 1, 0],
+//   [1, 0, 1]
+// ]
+// Expected Output: 3
+
+const numberOfIslands759 = (grid759) => {
+  if (grid759.length === 0) {
+    return 0;
+  }
+
+  const rows759 = grid759.length;
+  const cols759 = grid759[0].length;
+  let islands759 = 0;
+
+  const explore759 = (row759, col759) => {
+    if (
+      row759 < 0 ||
+      col759 < 0 ||
+      row759 >= rows759 ||
+      col759 >= cols759 ||
+      grid759[row759][col759] !== 1
+    ) {
+      return;
+    }
+
+    grid759[row759][col759] = 0;
+
+    explore759(row759 - 1, col759);
+    explore759(row759 + 1, col759);
+    explore759(row759, col759 - 1);
+    explore759(row759, col759 + 1);
+  };
+
+  for (let row759 = 0; row759 < rows759; row759++) {
+    for (let col759 = 0; col759 < cols759; col759++) {
+      if (grid759[row759][col759] === 1) {
+        islands759++;
+        explore759(row759, col759);
+      }
+    }
+  }
+
+  return islands759;
+};
+
+console.log(
+  numberOfIslands759([
+    [1, 1, 0],
+    [0, 1, 0],
+    [1, 0, 1],
+  ])
+); // 3
+
+
+// 760. Find the Minimum Path Sum in a Grid
+// You can only move right or down.
+// Example: [
+//   [1, 3, 1],
+//   [1, 5, 1],
+//   [4, 2, 1]
+// ]
+// Expected Output: 7
+
+const minimumPathSum760 = (grid760) => {
+  if (grid760.length === 0 || grid760[0].length === 0) {
+    return 0;
+  }
+
+  const rows760 = grid760.length;
+  const cols760 = grid760[0].length;
+
+  const dp760 = Array(cols760).fill(Infinity);
+  dp760[0] = 0;
+
+  for (let row760 = 0; row760 < rows760; row760++) {
+    for (let col760 = 0; col760 < cols760; col760++) {
+      if (col760 === 0) {
+        dp760[col760] += grid760[row760][col760];
+      } else {
+        dp760[col760] =
+          Math.min(dp760[col760], dp760[col760 - 1]) +
+          grid760[row760][col760];
+      }
+    }
+  }
+
+  return dp760[cols760 - 1];
+};
+
+console.log(
+  minimumPathSum760([
+    [1, 3, 1],
+    [1, 5, 1],
+    [4, 2, 1],
+  ])
+); // 7
