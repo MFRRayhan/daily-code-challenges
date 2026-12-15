@@ -3389,3 +3389,411 @@ console.log(
     [4, 2, 1],
   ])
 ); // 7
+
+
+// 761. Search for an Element in a Rotated Sorted Array
+// Example: numbers = [4, 5, 6, 7, 0, 1, 2], target = 0
+// Expected Output: 4
+// Explanation: Target 0 is located at index 4.
+
+const searchRotatedArray761 = (numbers761, target761) => {
+  let left761 = 0;
+  let right761 = numbers761.length - 1;
+
+  while (left761 <= right761) {
+    const middle761 = Math.floor((left761 + right761) / 2);
+
+    if (numbers761[middle761] === target761) {
+      return middle761;
+    }
+
+    if (numbers761[left761] <= numbers761[middle761]) {
+      if (
+        target761 >= numbers761[left761] &&
+        target761 < numbers761[middle761]
+      ) {
+        right761 = middle761 - 1;
+      } else {
+        left761 = middle761 + 1;
+      }
+    } else {
+      if (
+        target761 > numbers761[middle761] &&
+        target761 <= numbers761[right761]
+      ) {
+        left761 = middle761 + 1;
+      } else {
+        right761 = middle761 - 1;
+      }
+    }
+  }
+
+  return -1;
+};
+
+console.log(searchRotatedArray761([4, 5, 6, 7, 0, 1, 2], 0)); // 4
+console.log(searchRotatedArray761([4, 5, 6, 7, 0, 1, 2], 3)); // -1
+
+
+// 762. Generate All Possible Subsets of an Array
+// Example: [1, 2]
+// Expected Output: [[], [1], [1, 2], [2]]
+
+const generateSubsets762 = (numbers762) => {
+  const result762 = [];
+
+  const backtrack762 = (index762, current762) => {
+    if (index762 === numbers762.length) {
+      result762.push([...current762]);
+      return;
+    }
+
+    // Exclude the current element
+    backtrack762(index762 + 1, current762);
+
+    // Include the current element
+    current762.push(numbers762[index762]);
+    backtrack762(index762 + 1, current762);
+    current762.pop();
+  };
+
+  backtrack762(0, []);
+
+  return result762;
+};
+
+console.log(generateSubsets762([1, 2]));
+// [[], [2], [1], [1, 2]]
+
+
+// 763. Find the Number of Ways to Climb Stairs
+// You can climb either 1 or 2 steps at a time.
+// Example: n = 5
+// Expected Output: 8
+
+const countStairWays763 = (n763) => {
+  if (n763 <= 0) {
+    return n763 === 0 ? 1 : 0;
+  }
+
+  let previous763 = 1;
+  let current763 = 1;
+
+  for (let i763 = 2; i763 <= n763; i763++) {
+    const next763 = previous763 + current763;
+
+    previous763 = current763;
+    current763 = next763;
+  }
+
+  return current763;
+};
+
+console.log(countStairWays763(5)); // 8
+
+
+// 764. Find the Lowest Common Ancestor in a Binary Search Tree
+// Example:
+//       6
+//      / \
+//     2   8
+//    / \ / \
+//   0  4 7  9
+//
+// p = 2, q = 8
+// Expected Output: 6
+
+const lowestCommonAncestor764 = (root764, p764, q764) => {
+  let current764 = root764;
+
+  while (current764 !== null) {
+    if (p764 < current764.value && q764 < current764.value) {
+      current764 = current764.left;
+    } else if (
+      p764 > current764.value &&
+      q764 > current764.value
+    ) {
+      current764 = current764.right;
+    } else {
+      return current764.value;
+    }
+  }
+
+  return null;
+};
+
+const tree764 = {
+  value: 6,
+  left: {
+    value: 2,
+    left: { value: 0, left: null, right: null },
+    right: { value: 4, left: null, right: null },
+  },
+  right: {
+    value: 8,
+    left: { value: 7, left: null, right: null },
+    right: { value: 9, left: null, right: null },
+  },
+};
+
+console.log(lowestCommonAncestor764(tree764, 2, 8)); // 6
+
+
+// 765. Find All Permutations of an Array
+// Example: [1, 2, 3]
+// Expected Output: All 6 possible arrangements
+
+const generatePermutations765 = (numbers765) => {
+  const result765 = [];
+
+  const backtrack765 = (current765, remaining765) => {
+    if (remaining765.length === 0) {
+      result765.push([...current765]);
+      return;
+    }
+
+    for (let i765 = 0; i765 < remaining765.length; i765++) {
+      const nextCurrent765 = [
+        ...current765,
+        remaining765[i765],
+      ];
+
+      const nextRemaining765 = [
+        ...remaining765.slice(0, i765),
+        ...remaining765.slice(i765 + 1),
+      ];
+
+      backtrack765(nextCurrent765, nextRemaining765);
+    }
+  };
+
+  backtrack765([], numbers765);
+
+  return result765;
+};
+
+console.log(generatePermutations765([1, 2, 3]));
+// [
+//   [1, 2, 3], [1, 3, 2],
+//   [2, 1, 3], [2, 3, 1],
+//   [3, 1, 2], [3, 2, 1]
+// ]
+
+
+// 766. Find the Shortest Path in an Unweighted Graph
+// Example:
+// graph = {
+//   A: ["B", "C"],
+//   B: ["A", "D"],
+//   C: ["A", "D"],
+//   D: ["B", "C", "E"],
+//   E: ["D"]
+// }
+// start = "A", end = "E"
+// Expected Output: ["A", "B", "D", "E"]
+
+const shortestPath766 = (graph766, start766, end766) => {
+  const queue766 = [[start766]];
+  const visited766 = new Set([start766]);
+
+  while (queue766.length > 0) {
+    const path766 = queue766.shift();
+    const current766 = path766[path766.length - 1];
+
+    if (current766 === end766) {
+      return path766;
+    }
+
+    for (const neighbor766 of graph766[current766] || []) {
+      if (!visited766.has(neighbor766)) {
+        visited766.add(neighbor766);
+        queue766.push([...path766, neighbor766]);
+      }
+    }
+  }
+
+  return null;
+};
+
+const graph766 = {
+  A: ["B", "C"],
+  B: ["A", "D"],
+  C: ["A", "D"],
+  D: ["B", "C", "E"],
+  E: ["D"],
+};
+
+console.log(shortestPath766(graph766, "A", "E"));
+// ["A", "B", "D", "E"]
+
+
+// 767. Check Whether a Binary Tree Is Height-Balanced
+// A tree is balanced if the height difference between
+// left and right subtrees is not greater than 1.
+// Example:
+//       1
+//      / \
+//     2   3
+//    /
+//   4
+// Expected Output: true
+
+const isBalancedTree767 = (root767) => {
+  const getHeight767 = (node767) => {
+    if (node767 === null) {
+      return 0;
+    }
+
+    const leftHeight767 = getHeight767(node767.left);
+
+    if (leftHeight767 === -1) {
+      return -1;
+    }
+
+    const rightHeight767 = getHeight767(node767.right);
+
+    if (rightHeight767 === -1) {
+      return -1;
+    }
+
+    if (Math.abs(leftHeight767 - rightHeight767) > 1) {
+      return -1;
+    }
+
+    return 1 + Math.max(leftHeight767, rightHeight767);
+  };
+
+  return getHeight767(root767) !== -1;
+};
+
+const tree767 = {
+  value: 1,
+  left: {
+    value: 2,
+    left: { value: 4, left: null, right: null },
+    right: null,
+  },
+  right: { value: 3, left: null, right: null },
+};
+
+console.log(isBalancedTree767(tree767)); // true
+
+
+// 768. Find the Minimum Number of Coins for a Target Amount
+// Each coin can be used unlimited times.
+// Example: coins = [1, 2, 5], amount = 11
+// Expected Output: 3
+// Explanation: 5 + 5 + 1 = 11
+
+const minimumCoins768 = (coins768, amount768) => {
+  const dp768 = Array(amount768 + 1).fill(Infinity);
+  dp768[0] = 0;
+
+  for (let current768 = 1; current768 <= amount768; current768++) {
+    for (const coin768 of coins768) {
+      if (coin768 <= current768) {
+        dp768[current768] = Math.min(
+          dp768[current768],
+          dp768[current768 - coin768] + 1
+        );
+      }
+    }
+  }
+
+  return dp768[amount768] === Infinity ? -1 : dp768[amount768];
+};
+
+console.log(minimumCoins768([1, 2, 5], 11)); // 3
+
+
+// 769. Find the Maximum Width of a Binary Tree
+// Width means the maximum number of nodes at any level.
+// Example:
+//       1
+//      / \
+//     3   2
+//    / \   \
+//   5   3   9
+// Expected Output: 3
+
+const maximumTreeWidth769 = (root769) => {
+  if (root769 === null) {
+    return 0;
+  }
+
+  const queue769 = [root769];
+  let maximumWidth769 = 0;
+
+  while (queue769.length > 0) {
+    const levelSize769 = queue769.length;
+    maximumWidth769 = Math.max(maximumWidth769, levelSize769);
+
+    for (let i769 = 0; i769 < levelSize769; i769++) {
+      const node769 = queue769.shift();
+
+      if (node769.left !== null) {
+        queue769.push(node769.left);
+      }
+
+      if (node769.right !== null) {
+        queue769.push(node769.right);
+      }
+    }
+  }
+
+  return maximumWidth769;
+};
+
+const tree769 = {
+  value: 1,
+  left: {
+    value: 3,
+    left: { value: 5, left: null, right: null },
+    right: { value: 3, left: null, right: null },
+  },
+  right: {
+    value: 2,
+    left: null,
+    right: { value: 9, left: null, right: null },
+  },
+};
+
+console.log(maximumTreeWidth769(tree769)); // 3
+
+
+// 770. Find the Longest Palindromic Subsequence
+// Example: "bbbab"
+// Expected Output: 4
+// Explanation: "bbbb" is the longest palindromic subsequence.
+
+const longestPalindromicSubsequence770 = (str770) => {
+  const length770 = str770.length;
+
+  if (length770 === 0) {
+    return 0;
+  }
+
+  const dp770 = Array.from(
+    { length: length770 },
+    () => Array(length770).fill(0)
+  );
+
+  for (let i770 = length770 - 1; i770 >= 0; i770--) {
+    dp770[i770][i770] = 1;
+
+    for (let j770 = i770 + 1; j770 < length770; j770++) {
+      if (str770[i770] === str770[j770]) {
+        dp770[i770][j770] = 2 + dp770[i770 + 1][j770 - 1];
+      } else {
+        dp770[i770][j770] = Math.max(
+          dp770[i770 + 1][j770],
+          dp770[i770][j770 - 1]
+        );
+      }
+    }
+  }
+
+  return dp770[0][length770 - 1];
+};
+
+console.log(longestPalindromicSubsequence770("bbbab")); // 4
