@@ -3797,3 +3797,376 @@ const longestPalindromicSubsequence770 = (str770) => {
 };
 
 console.log(longestPalindromicSubsequence770("bbbab")); // 4
+
+
+// 771. Find the First Missing Number in a Sorted Array
+// Example: [1, 2, 3, 5, 6]
+// Expected Output: 4
+
+const firstMissingSorted771 = (numbers771) => {
+  let left771 = 0;
+  let right771 = numbers771.length - 1;
+
+  while (left771 <= right771) {
+    const middle771 = Math.floor((left771 + right771) / 2);
+
+    if (numbers771[middle771] === middle771 + 1) {
+      left771 = middle771 + 1;
+    } else {
+      right771 = middle771 - 1;
+    }
+  }
+
+  return left771 + 1;
+};
+
+console.log(firstMissingSorted771([1, 2, 3, 5, 6])); // 4
+
+
+// 772. Convert a Roman Numeral to an Integer
+// Example: "MCMXCIV"
+// Expected Output: 1994
+
+const romanToInteger772 = (roman772) => {
+  const values772 = {
+    I: 1,
+    V: 5,
+    X: 10,
+    L: 50,
+    C: 100,
+    D: 500,
+    M: 1000,
+  };
+
+  let result772 = 0;
+
+  for (let i772 = 0; i772 < roman772.length; i772++) {
+    const current772 = values772[roman772[i772]];
+    const next772 = values772[roman772[i772 + 1]] || 0;
+
+    if (current772 < next772) {
+      result772 -= current772;
+    } else {
+      result772 += current772;
+    }
+  }
+
+  return result772;
+};
+
+console.log(romanToInteger772("MCMXCIV")); // 1994
+
+
+// 773. Find the Maximum Sum of a Non-Adjacent Subsequence
+// You cannot select two neighboring elements.
+// Example: [2, 7, 9, 3, 1]
+// Expected Output: 12
+// Explanation: 2 + 9 + 1 = 12
+
+const maximumNonAdjacentSum773 = (numbers773) => {
+  let previousTwo773 = 0;
+  let previousOne773 = 0;
+
+  for (const number773 of numbers773) {
+    const current773 = Math.max(
+      previousOne773,
+      previousTwo773 + number773
+    );
+
+    previousTwo773 = previousOne773;
+    previousOne773 = current773;
+  }
+
+  return previousOne773;
+};
+
+console.log(maximumNonAdjacentSum773([2, 7, 9, 3, 1])); // 12
+
+
+// 774. Find the Right Side View of a Binary Tree
+// Example:
+//       1
+//      / \
+//     2   3
+//      \   \
+//       5   4
+// Expected Output: [1, 3, 4]
+
+const rightSideView774 = (root774) => {
+  if (root774 === null) {
+    return [];
+  }
+
+  const queue774 = [root774];
+  const result774 = [];
+
+  while (queue774.length > 0) {
+    const levelSize774 = queue774.length;
+
+    for (let i774 = 0; i774 < levelSize774; i774++) {
+      const node774 = queue774.shift();
+
+      if (i774 === levelSize774 - 1) {
+        result774.push(node774.value);
+      }
+
+      if (node774.left !== null) {
+        queue774.push(node774.left);
+      }
+
+      if (node774.right !== null) {
+        queue774.push(node774.right);
+      }
+    }
+  }
+
+  return result774;
+};
+
+const tree774 = {
+  value: 1,
+  left: {
+    value: 2,
+    left: null,
+    right: { value: 5, left: null, right: null },
+  },
+  right: {
+    value: 3,
+    left: null,
+    right: { value: 4, left: null, right: null },
+  },
+};
+
+console.log(rightSideView774(tree774)); // [1, 3, 4]
+
+
+// 775. Generate All Valid Combinations of N Pairs of Parentheses
+// Example: n = 3
+// Expected Output:
+// ["((()))", "(()())", "(())()", "()(())", "()()()"]
+
+const generateParentheses775 = (n775) => {
+  const result775 = [];
+
+  const backtrack775 = (current775, open775, close775) => {
+    if (current775.length === n775 * 2) {
+      result775.push(current775);
+      return;
+    }
+
+    if (open775 < n775) {
+      backtrack775(current775 + "(", open775 + 1, close775);
+    }
+
+    if (close775 < open775) {
+      backtrack775(current775 + ")", open775, close775 + 1);
+    }
+  };
+
+  backtrack775("", 0, 0);
+
+  return result775;
+};
+
+console.log(generateParentheses775(3));
+// ["((()))", "(()())", "(())()", "()(())", "()()()"]
+
+
+// 776. Find the Diameter of a Binary Tree
+// Diameter means the longest path between any two nodes.
+// Example:
+//       1
+//      / \
+//     2   3
+//    / \
+//   4   5
+// Expected Output: 3
+// Explanation: The longest path is 4 -> 2 -> 1 -> 3.
+
+const diameterOfBinaryTree776 = (root776) => {
+  let diameter776 = 0;
+
+  const getHeight776 = (node776) => {
+    if (node776 === null) {
+      return 0;
+    }
+
+    const leftHeight776 = getHeight776(node776.left);
+    const rightHeight776 = getHeight776(node776.right);
+
+    diameter776 = Math.max(
+      diameter776,
+      leftHeight776 + rightHeight776
+    );
+
+    return 1 + Math.max(leftHeight776, rightHeight776);
+  };
+
+  getHeight776(root776);
+
+  return diameter776;
+};
+
+const tree776 = {
+  value: 1,
+  left: {
+    value: 2,
+    left: { value: 4, left: null, right: null },
+    right: { value: 5, left: null, right: null },
+  },
+  right: { value: 3, left: null, right: null },
+};
+
+console.log(diameterOfBinaryTree776(tree776)); // 3
+
+
+// 777. Find the Number of Connected Components in an Undirected Graph
+// Example:
+// n = 5
+// edges = [[0, 1], [1, 2], [3, 4]]
+// Expected Output: 2
+
+const countComponents777 = (n777, edges777) => {
+  const graph777 = Array.from(
+    { length: n777 },
+    () => []
+  );
+
+  for (const [nodeA777, nodeB777] of edges777) {
+    graph777[nodeA777].push(nodeB777);
+    graph777[nodeB777].push(nodeA777);
+  }
+
+  const visited777 = new Set();
+  let components777 = 0;
+
+  const dfs777 = (node777) => {
+    visited777.add(node777);
+
+    for (const neighbor777 of graph777[node777]) {
+      if (!visited777.has(neighbor777)) {
+        dfs777(neighbor777);
+      }
+    }
+  };
+
+  for (let i777 = 0; i777 < n777; i777++) {
+    if (!visited777.has(i777)) {
+      components777++;
+      dfs777(i777);
+    }
+  }
+
+  return components777;
+};
+
+console.log(
+  countComponents777(5, [[0, 1], [1, 2], [3, 4]])
+); // 2
+
+
+// 778. Find the Longest Arithmetic Subsequence
+// An arithmetic subsequence has a constant difference.
+// Example: [3, 6, 9, 12]
+// Expected Output: 4
+
+const longestArithmeticSubsequence778 = (numbers778) => {
+  const length778 = numbers778.length;
+
+  if (length778 <= 2) {
+    return length778;
+  }
+
+  const dp778 = Array.from(
+    { length: length778 },
+    () => new Map()
+  );
+
+  let maximum778 = 2;
+
+  for (let i778 = 0; i778 < length778; i778++) {
+    for (let j778 = 0; j778 < i778; j778++) {
+      const difference778 = numbers778[i778] - numbers778[j778];
+
+      const currentLength778 =
+        (dp778[j778].get(difference778) || 1) + 1;
+
+      dp778[i778].set(difference778, currentLength778);
+
+      maximum778 = Math.max(maximum778, currentLength778);
+    }
+  }
+
+  return maximum778;
+};
+
+console.log(longestArithmeticSubsequence778([3, 6, 9, 12])); // 4
+console.log(longestArithmeticSubsequence778([9, 4, 7, 2, 10])); // 3
+
+
+// 779. Find the Minimum Number of Deletions to Make Two Strings Equal
+// Example: str1 = "sea", str2 = "eat"
+// Expected Output: 2
+// Explanation: Delete "s" from "sea" and "t" from "eat".
+
+const minimumDeletionsToEqual779 = (str1_779, str2_779) => {
+  const length1_779 = str1_779.length;
+  const length2_779 = str2_779.length;
+
+  const dp779 = Array.from(
+    { length: length1_779 + 1 },
+    () => Array(length2_779 + 1).fill(0)
+  );
+
+  for (let i779 = 1; i779 <= length1_779; i779++) {
+    for (let j779 = 1; j779 <= length2_779; j779++) {
+      if (str1_779[i779 - 1] === str2_779[j779 - 1]) {
+        dp779[i779][j779] = dp779[i779 - 1][j779 - 1] + 1;
+      } else {
+        dp779[i779][j779] = Math.max(
+          dp779[i779 - 1][j779],
+          dp779[i779][j779 - 1]
+        );
+      }
+    }
+  }
+
+  const longestCommonSubsequence779 =
+    dp779[length1_779][length2_779];
+
+  return (
+    length1_779 +
+    length2_779 -
+    2 * longestCommonSubsequence779
+  );
+};
+
+console.log(minimumDeletionsToEqual779("sea", "eat")); // 2
+
+
+// 780. Find the Maximum Length of a Chain of Pairs
+// A pair [a, b] can follow [c, d] if b < c.
+// Example: [[1, 2], [2, 3], [3, 4]]
+// Expected Output: 2
+
+const maximumPairChain780 = (pairs780) => {
+  const sorted780 = [...pairs780].sort(
+    (a780, b780) => a780[1] - b780[1]
+  );
+
+  let count780 = 0;
+  let previousEnd780 = -Infinity;
+
+  for (const pair780 of sorted780) {
+    if (pair780[0] > previousEnd780) {
+      count780++;
+      previousEnd780 = pair780[1];
+    }
+  }
+
+  return count780;
+};
+
+console.log(
+  maximumPairChain780([[1, 2], [2, 3], [3, 4]])
+); // 2
