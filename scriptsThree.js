@@ -4170,3 +4170,393 @@ const maximumPairChain780 = (pairs780) => {
 console.log(
   maximumPairChain780([[1, 2], [2, 3], [3, 4]])
 ); // 2
+
+
+// 781. Find the Median of Two Sorted Arrays
+// Example: [1, 3], [2]
+// Expected Output: 2
+
+const medianOfTwoSortedArrays781 = (arr1_781, arr2_781) => {
+  const merged781 = [...arr1_781, ...arr2_781].sort(
+    (a781, b781) => a781 - b781
+  );
+
+  const middle781 = Math.floor(merged781.length / 2);
+
+  if (merged781.length === 0) {
+    return null;
+  }
+
+  if (merged781.length % 2 === 0) {
+    return (
+      (merged781[middle781 - 1] + merged781[middle781]) / 2
+    );
+  }
+
+  return merged781[middle781];
+};
+
+console.log(medianOfTwoSortedArrays781([1, 3], [2])); // 2
+console.log(medianOfTwoSortedArrays781([1, 2], [3, 4])); // 2.5
+
+
+// 782. Find the Next Greater Element for Every Array Element
+// Example: [4, 5, 2, 10, 8]
+// Expected Output: [5, 10, 10, -1, -1]
+
+const nextGreaterElements782 = (numbers782) => {
+  const result782 = Array(numbers782.length).fill(-1);
+  const stack782 = [];
+
+  for (let i782 = 0; i782 < numbers782.length; i782++) {
+    while (
+      stack782.length > 0 &&
+      numbers782[i782] > numbers782[stack782[stack782.length - 1]]
+    ) {
+      const index782 = stack782.pop();
+      result782[index782] = numbers782[i782];
+    }
+
+    stack782.push(i782);
+  }
+
+  return result782;
+};
+
+console.log(nextGreaterElements782([4, 5, 2, 10, 8]));
+// [5, 10, 10, -1, -1]
+
+
+// 783. Find the Maximum Rectangle Area in a Histogram
+// Example: [2, 1, 5, 6, 2, 3]
+// Expected Output: 10
+
+const largestRectangleArea783 = (heights783) => {
+  const stack783 = [];
+  let maximumArea783 = 0;
+
+  for (let i783 = 0; i783 <= heights783.length; i783++) {
+    const currentHeight783 =
+      i783 === heights783.length ? 0 : heights783[i783];
+
+    while (
+      stack783.length > 0 &&
+      currentHeight783 < heights783[stack783[stack783.length - 1]]
+    ) {
+      const height783 = heights783[stack783.pop()];
+
+      const width783 =
+        stack783.length === 0
+          ? i783
+          : i783 - stack783[stack783.length - 1] - 1;
+
+      maximumArea783 = Math.max(
+        maximumArea783,
+        height783 * width783
+      );
+    }
+
+    stack783.push(i783);
+  }
+
+  return maximumArea783;
+};
+
+console.log(largestRectangleArea783([2, 1, 5, 6, 2, 3])); // 10
+
+
+// 784. Find the Shortest Distance Between Two Words
+// Example: ["practice", "makes", "perfect", "coding", "makes"]
+// word1 = "coding", word2 = "practice"
+// Expected Output: 3
+
+const shortestWordDistance784 = (words784, word1_784, word2_784) => {
+  let index1_784 = -1;
+  let index2_784 = -1;
+  let minimumDistance784 = Infinity;
+
+  for (let i784 = 0; i784 < words784.length; i784++) {
+    if (words784[i784] === word1_784) {
+      index1_784 = i784;
+    }
+
+    if (words784[i784] === word2_784) {
+      index2_784 = i784;
+    }
+
+    if (index1_784 !== -1 && index2_784 !== -1) {
+      minimumDistance784 = Math.min(
+        minimumDistance784,
+        Math.abs(index1_784 - index2_784)
+      );
+    }
+  }
+
+  return minimumDistance784 === Infinity ? -1 : minimumDistance784;
+};
+
+console.log(
+  shortestWordDistance784(
+    ["practice", "makes", "perfect", "coding", "makes"],
+    "coding",
+    "practice"
+  )
+); // 3
+
+
+// 785. Find the Minimum Number of Platforms Required
+// Example:
+// arrivals = [900, 940, 950, 1100, 1500, 1800]
+// departures = [910, 1200, 1120, 1130, 1900, 2000]
+// Expected Output: 3
+
+const minimumPlatforms785 = (arrivals785, departures785) => {
+  if (arrivals785.length === 0) {
+    return 0;
+  }
+
+  const sortedArrivals785 = [...arrivals785].sort(
+    (a785, b785) => a785 - b785
+  );
+
+  const sortedDepartures785 = [...departures785].sort(
+    (a785, b785) => a785 - b785
+  );
+
+  let arrivalIndex785 = 1;
+  let departureIndex785 = 0;
+
+  let platforms785 = 1;
+  let maximumPlatforms785 = 1;
+
+  while (arrivalIndex785 < sortedArrivals785.length) {
+    if (
+      sortedArrivals785[arrivalIndex785] <=
+      sortedDepartures785[departureIndex785]
+    ) {
+      platforms785++;
+      arrivalIndex785++;
+    } else {
+      platforms785--;
+      departureIndex785++;
+    }
+
+    maximumPlatforms785 = Math.max(
+      maximumPlatforms785,
+      platforms785
+    );
+  }
+
+  return maximumPlatforms785;
+};
+
+console.log(
+  minimumPlatforms785(
+    [900, 940, 950, 1100, 1500, 1800],
+    [910, 1200, 1120, 1130, 1900, 2000]
+  )
+); // 3
+
+
+// 786. Find the Minimum Number of Refueling Stops
+// Example:
+// target = 100, startFuel = 10
+// stations = [[10, 60], [20, 30], [30, 30], [60, 40]]
+// Expected Output: 2
+
+const minimumRefuelStops786 = (target786, startFuel786, stations786) => {
+  const fuel786 = Array(stations786.length + 1).fill(0);
+  fuel786[0] = startFuel786;
+
+  for (let i786 = 0; i786 < stations786.length; i786++) {
+    const [position786, capacity786] = stations786[i786];
+
+    for (let stops786 = i786; stops786 >= 0; stops786--) {
+      if (fuel786[stops786] >= position786) {
+        fuel786[stops786 + 1] = Math.max(
+          fuel786[stops786 + 1],
+          fuel786[stops786] + capacity786
+        );
+      }
+    }
+  }
+
+  for (let stops786 = 0; stops786 < fuel786.length; stops786++) {
+    if (fuel786[stops786] >= target786) {
+      return stops786;
+    }
+  }
+
+  return -1;
+};
+
+console.log(
+  minimumRefuelStops786(
+    100,
+    10,
+    [[10, 60], [20, 30], [30, 30], [60, 40]]
+  )
+); // 2
+
+
+// 787. Find the Minimum Edit Distance Between Two Strings
+// Operations allowed: Insert, Delete, Replace.
+// Example: "horse", "ros"
+// Expected Output: 3
+
+const editDistance787 = (word1_787, word2_787) => {
+  const rows787 = word1_787.length + 1;
+  const cols787 = word2_787.length + 1;
+
+  const dp787 = Array.from(
+    { length: rows787 },
+    () => Array(cols787).fill(0)
+  );
+
+  for (let i787 = 0; i787 < rows787; i787++) {
+    dp787[i787][0] = i787;
+  }
+
+  for (let j787 = 0; j787 < cols787; j787++) {
+    dp787[0][j787] = j787;
+  }
+
+  for (let i787 = 1; i787 < rows787; i787++) {
+    for (let j787 = 1; j787 < cols787; j787++) {
+      if (word1_787[i787 - 1] === word2_787[j787 - 1]) {
+        dp787[i787][j787] = dp787[i787 - 1][j787 - 1];
+      } else {
+        dp787[i787][j787] =
+          1 +
+          Math.min(
+            dp787[i787 - 1][j787],     // Delete
+            dp787[i787][j787 - 1],     // Insert
+            dp787[i787 - 1][j787 - 1]  // Replace
+          );
+      }
+    }
+  }
+
+  return dp787[rows787 - 1][cols787 - 1];
+};
+
+console.log(editDistance787("horse", "ros")); // 3
+
+
+// 788. Find the Maximum Sum Rectangle in a 2D Matrix
+// Example:
+// [
+//   [1, 2, -1],
+//   [-3, 4, 5],
+//   [2, -1, 3]
+// ]
+// Expected Output: 13
+
+const maximumSumRectangle788 = (matrix788) => {
+  if (matrix788.length === 0 || matrix788[0].length === 0) {
+    return 0;
+  }
+
+  const rows788 = matrix788.length;
+  const cols788 = matrix788[0].length;
+
+  let maximumSum788 = -Infinity;
+
+  for (let left788 = 0; left788 < cols788; left788++) {
+    const rowSums788 = Array(rows788).fill(0);
+
+    for (let right788 = left788; right788 < cols788; right788++) {
+      for (let row788 = 0; row788 < rows788; row788++) {
+        rowSums788[row788] += matrix788[row788][right788];
+      }
+
+      let currentSum788 = rowSums788[0];
+      let bestSum788 = rowSums788[0];
+
+      for (let row788 = 1; row788 < rows788; row788++) {
+        currentSum788 = Math.max(
+          rowSums788[row788],
+          currentSum788 + rowSums788[row788]
+        );
+
+        bestSum788 = Math.max(bestSum788, currentSum788);
+      }
+
+      maximumSum788 = Math.max(maximumSum788, bestSum788);
+    }
+  }
+
+  return maximumSum788;
+};
+
+console.log(
+  maximumSumRectangle788([
+    [1, 2, -1],
+    [-3, 4, 5],
+    [2, -1, 3],
+  ])
+); // 13
+
+
+// 789. Find the Lexicographically Smallest String After Removing K Characters
+// Example: str = "cbacd", k = 2
+// Expected Output: "acd"
+
+const smallestStringAfterRemoving789 = (str789, k789) => {
+  const stack789 = [];
+  let remaining789 = k789;
+
+  for (const char789 of str789) {
+    while (
+      remaining789 > 0 &&
+      stack789.length > 0 &&
+      stack789[stack789.length - 1] > char789
+    ) {
+      stack789.pop();
+      remaining789--;
+    }
+
+    stack789.push(char789);
+  }
+
+  while (remaining789 > 0) {
+    stack789.pop();
+    remaining789--;
+  }
+
+  return stack789.join("");
+};
+
+console.log(smallestStringAfterRemoving789("cbacd", 2)); // "acd"
+
+
+// 790. Find the Maximum XOR of Two Numbers in an Array
+// Example: [3, 10, 5, 25, 2, 8]
+// Expected Output: 28
+// Explanation: 5 XOR 25 = 28
+
+const maximumXOR790 = (numbers790) => {
+  let maximum790 = 0;
+  let mask790 = 0;
+
+  for (let bit790 = 31; bit790 >= 0; bit790--) {
+    mask790 |= (1 << bit790);
+
+    const prefixes790 = new Set(
+      numbers790.map((number790) => number790 & mask790)
+    );
+
+    const candidate790 = maximum790 | (1 << bit790);
+
+    for (const prefix790 of prefixes790) {
+      if (prefixes790.has(candidate790 ^ prefix790)) {
+        maximum790 = candidate790;
+        break;
+      }
+    }
+  }
+
+  return maximum790 >>> 0;
+};
+
+console.log(maximumXOR790([3, 10, 5, 25, 2, 8])); // 28
