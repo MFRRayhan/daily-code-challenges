@@ -4560,3 +4560,794 @@ const maximumXOR790 = (numbers790) => {
 };
 
 console.log(maximumXOR790([3, 10, 5, 25, 2, 8])); // 28
+
+
+/* =====================================================
+   JavaScript Daily Challenges: 791–800
+   ===================================================== */
+
+
+/* =====================================================
+   Challenge 791: Implement a Trie (Prefix Tree)
+
+   Description:
+   একটি Trie data structure তৈরি করুন যেখানে তিনটি
+   operation থাকবে:
+   1. insert(word): নতুন word যোগ করবে।
+   2. search(word): সম্পূর্ণ word আছে কি না দেখবে।
+   3. startsWith(prefix): কোনো word নির্দিষ্ট prefix দিয়ে
+      শুরু হয়েছে কি না দেখবে।
+
+   Example:
+   insert("apple")
+   search("apple")     → true
+   search("app")       → false
+   startsWith("app")   → true
+   ===================================================== */
+
+class Trie791 {
+  constructor() {
+    this.children791 = {};
+    this.isEnd791 = false;
+  }
+
+  insert(word791) {
+    let current791 = this;
+
+    for (const char791 of word791) {
+      if (!current791.children791[char791]) {
+        current791.children791[char791] = new Trie791();
+      }
+
+      current791 = current791.children791[char791];
+    }
+
+    current791.isEnd791 = true;
+  }
+
+  search(word791) {
+    let current791 = this;
+
+    for (const char791 of word791) {
+      if (!current791.children791[char791]) {
+        return false;
+      }
+
+      current791 = current791.children791[char791];
+    }
+
+    return current791.isEnd791;
+  }
+
+  startsWith(prefix791) {
+    let current791 = this;
+
+    for (const char791 of prefix791) {
+      if (!current791.children791[char791]) {
+        return false;
+      }
+
+      current791 = current791.children791[char791];
+    }
+
+    return true;
+  }
+}
+
+const trie791 = new Trie791();
+
+trie791.insert("apple");
+
+console.log(trie791.search("apple"));     // true
+console.log(trie791.search("app"));       // false
+console.log(trie791.startsWith("app"));   // true
+
+
+/* =====================================================
+   Challenge 792: Topological Sort
+
+   Description:
+   একটি Directed Acyclic Graph (DAG) দেওয়া আছে।
+   Topological sorting ব্যবহার করে এমন একটি ordering
+   তৈরি করুন যেখানে প্রতিটি node তার dependent node-এর
+   আগে থাকবে।
+
+   এখানে Kahn's Algorithm ব্যবহার করতে হবে।
+
+   Example:
+   Nodes = 4
+   Edges = [[0,1], [0,2], [1,3], [2,3]]
+
+   Expected Output:
+   [0, 1, 2, 3]
+   ===================================================== */
+
+function topologicalSort792(nodes792, edges792) {
+  const graph792 = Array.from(
+    { length: nodes792 },
+    () => []
+  );
+
+  const indegree792 = Array(nodes792).fill(0);
+
+  for (const [from792, to792] of edges792) {
+    graph792[from792].push(to792);
+    indegree792[to792]++;
+  }
+
+  const queue792 = [];
+
+  for (let i792 = 0; i792 < nodes792; i792++) {
+    if (indegree792[i792] === 0) {
+      queue792.push(i792);
+    }
+  }
+
+  const result792 = [];
+  let front792 = 0;
+
+  while (front792 < queue792.length) {
+    const current792 = queue792[front792++];
+
+    result792.push(current792);
+
+    for (const neighbor792 of graph792[current792]) {
+      indegree792[neighbor792]--;
+
+      if (indegree792[neighbor792] === 0) {
+        queue792.push(neighbor792);
+      }
+    }
+  }
+
+  // সব node process না হলে graph-এ cycle আছে।
+  return result792.length === nodes792 ? result792 : [];
+}
+
+console.log(
+  topologicalSort792(4, [
+    [0, 1],
+    [0, 2],
+    [1, 3],
+    [2, 3]
+  ])
+);
+
+// Expected Output: [0, 1, 2, 3]
+
+
+/* =====================================================
+   Challenge 793: Check Whether a Graph Is Bipartite
+
+   Description:
+   একটি undirected graph দেওয়া আছে।
+   Graph-টি দুইটি group-এ ভাগ করা সম্ভব কি না
+   পরীক্ষা করুন, যেন একই group-এর দুটি node-এর মধ্যে
+   কোনো edge না থাকে।
+
+   BFS এবং two-coloring ব্যবহার করুন।
+
+   Example:
+   Graph = [
+     [1, 3],
+     [0, 2],
+     [1, 3],
+     [0, 2]
+   ]
+
+   Expected Output:
+   true
+   ===================================================== */
+
+function isBipartite793(graph793) {
+  const colors793 = Array(graph793.length).fill(-1);
+
+  for (
+    let start793 = 0;
+    start793 < graph793.length;
+    start793++
+  ) {
+    if (colors793[start793] !== -1) {
+      continue;
+    }
+
+    const queue793 = [start793];
+    let front793 = 0;
+
+    colors793[start793] = 0;
+
+    while (front793 < queue793.length) {
+      const current793 = queue793[front793++];
+
+      for (const neighbor793 of graph793[current793]) {
+        if (colors793[neighbor793] === -1) {
+          colors793[neighbor793] = 1 - colors793[current793];
+          queue793.push(neighbor793);
+        } else if (
+          colors793[neighbor793] === colors793[current793]
+        ) {
+          return false;
+        }
+      }
+    }
+  }
+
+  return true;
+}
+
+console.log(
+  isBipartite793([
+    [1, 3],
+    [0, 2],
+    [1, 3],
+    [0, 2]
+  ])
+);
+
+// Expected Output: true
+
+
+/* =====================================================
+   Challenge 794: Kth Smallest Element in a Sorted Matrix
+
+   Description:
+   একটি matrix দেওয়া আছে যেখানে প্রতিটি row এবং column
+   ascending order-এ sorted।
+
+   Matrix-এর kth smallest element বের করুন।
+
+   Binary search ব্যবহার করে সমাধান করুন।
+
+   Example:
+   Matrix = [
+     [1, 5, 9],
+     [10, 11, 13],
+     [12, 13, 15]
+   ]
+
+   k = 8
+
+   Expected Output:
+   13
+   ===================================================== */
+
+function kthSmallest794(matrix794, k794) {
+  const size794 = matrix794.length;
+
+  if (
+    size794 === 0 ||
+    k794 < 1 ||
+    k794 > size794 * size794
+  ) {
+    return null;
+  }
+
+  let low794 = matrix794[0][0];
+  let high794 = matrix794[size794 - 1][size794 - 1];
+
+  while (low794 < high794) {
+    const mid794 = Math.floor(
+      (low794 + high794) / 2
+    );
+
+    let count794 = 0;
+
+    for (const row794 of matrix794) {
+      let left794 = 0;
+      let right794 = row794.length;
+
+      // Row-তে mid-এর সমান বা ছোট element গণনা।
+      while (left794 < right794) {
+        const middle794 = Math.floor(
+          (left794 + right794) / 2
+        );
+
+        if (row794[middle794] <= mid794) {
+          left794 = middle794 + 1;
+        } else {
+          right794 = middle794;
+        }
+      }
+
+      count794 += left794;
+    }
+
+    if (count794 < k794) {
+      low794 = mid794 + 1;
+    } else {
+      high794 = mid794;
+    }
+  }
+
+  return low794;
+}
+
+console.log(
+  kthSmallest794(
+    [
+      [1, 5, 9],
+      [10, 11, 13],
+      [12, 13, 15]
+    ],
+    8
+  )
+);
+
+// Expected Output: 13
+
+
+/* =====================================================
+   Challenge 795: Count Distinct Subsequences
+
+   Description:
+   দুটি string দেওয়া আছে। প্রথম string থেকে character
+   delete করে দ্বিতীয় string কতভাবে তৈরি করা যায়,
+   তা বের করুন।
+
+   Character-এর order পরিবর্তন করা যাবে না।
+
+   Dynamic Programming ব্যবহার করুন।
+
+   Example:
+   Source = "rabbbit"
+   Target = "rabbit"
+
+   Expected Output:
+   3
+   ===================================================== */
+
+function countSubsequences795(source795, target795) {
+  const dp795 = Array(target795.length + 1).fill(0);
+
+  dp795[0] = 1;
+
+  for (const char795 of source795) {
+    for (
+      let j795 = target795.length;
+      j795 >= 1;
+      j795--
+    ) {
+      if (char795 === target795[j795 - 1]) {
+        dp795[j795] += dp795[j795 - 1];
+      }
+    }
+  }
+
+  return dp795[target795.length];
+}
+
+console.log(
+  countSubsequences795("rabbbit", "rabbit")
+);
+
+// Expected Output: 3
+
+
+/* =====================================================
+   Challenge 796: Decode Ways
+
+   Description:
+   একটি numeric string দেওয়া আছে।
+   নিচের mapping অনুযায়ী কতভাবে decode করা যায় বের করুন:
+
+   A = 1, B = 2, C = 3 ... Z = 26
+
+   Dynamic Programming ব্যবহার করুন।
+
+   Example:
+   Input = "226"
+
+   Possible decodings:
+   2 2 6   → BBF
+   22 6    → VF
+   2 26    → BZ
+
+   Expected Output:
+   3
+   ===================================================== */
+
+function decodeWays796(number796) {
+  if (
+    number796.length === 0 ||
+    number796[0] === "0"
+  ) {
+    return 0;
+  }
+
+  const dp796 = Array(number796.length + 1).fill(0);
+
+  dp796[0] = 1;
+  dp796[1] = 1;
+
+  for (let i796 = 2; i796 <= number796.length; i796++) {
+    const oneDigit796 = Number(
+      number796.slice(i796 - 1, i796)
+    );
+
+    const twoDigits796 = Number(
+      number796.slice(i796 - 2, i796)
+    );
+
+    if (oneDigit796 >= 1 && oneDigit796 <= 9) {
+      dp796[i796] += dp796[i796 - 1];
+    }
+
+    if (twoDigits796 >= 10 && twoDigits796 <= 26) {
+      dp796[i796] += dp796[i796 - 2];
+    }
+  }
+
+  return dp796[number796.length];
+}
+
+console.log(decodeWays796("226")); // 3
+console.log(decodeWays796("06"));  // 0
+
+// Expected Output:
+// 3
+// 0
+
+
+/* =====================================================
+   Challenge 797: Minimum Window Subsequence
+
+   Description:
+   দুটি string S এবং T দেওয়া আছে।
+   S-এর মধ্যে এমন সবচেয়ে ছোট substring খুঁজুন,
+   যেখানে T-এর সব character একই order-এ থাকবে।
+
+   Character পাশাপাশি থাকা বাধ্যতামূলক নয়।
+
+   Example:
+   S = "abcdebdde"
+   T = "bde"
+
+   Expected Output:
+   "bcde"
+   ===================================================== */
+
+function minimumWindowSubsequence797(s797, t797) {
+  let start797 = 0;
+  let minLength797 = Infinity;
+  let minStart797 = -1;
+
+  while (start797 < s797.length) {
+    let i797 = start797;
+    let j797 = 0;
+
+    // সামনে গিয়ে T-এর সব character match করুন।
+    while (i797 < s797.length && j797 < t797.length) {
+      if (s797[i797] === t797[j797]) {
+        j797++;
+      }
+
+      i797++;
+    }
+
+    // সম্পূর্ণ subsequence পাওয়া যায়নি।
+    if (j797 !== t797.length) {
+      break;
+    }
+
+    const end797 = i797 - 1;
+
+    // পেছন থেকে ছোট window বের করুন।
+    j797 = t797.length - 1;
+    i797 = end797;
+
+    while (i797 >= start797) {
+      if (s797[i797] === t797[j797]) {
+        j797--;
+      }
+
+      if (j797 < 0) {
+        break;
+      }
+
+      i797--;
+    }
+
+    const currentStart797 = i797;
+    const currentLength797 = end797 - currentStart797 + 1;
+
+    if (currentLength797 < minLength797) {
+      minLength797 = currentLength797;
+      minStart797 = currentStart797;
+    }
+
+    start797 = currentStart797 + 1;
+  }
+
+  return minStart797 === -1
+    ? ""
+    : s797.slice(
+        minStart797,
+        minStart797 + minLength797
+      );
+}
+
+console.log(
+  minimumWindowSubsequence797("abcdebdde", "bde")
+);
+
+// Expected Output: "bcde"
+
+
+/* =====================================================
+   Challenge 798: Serialize and Deserialize Binary Tree
+
+   Description:
+   একটি binary tree-কে string-এ convert করুন।
+   আবার সেই string থেকে original binary tree তৈরি করুন।
+
+   Serialize করার সময় preorder traversal এবং "#"
+   দিয়ে null node নির্দেশ করুন।
+
+   Example Tree:
+
+          1
+         / \
+        2   3
+           / \
+          4   5
+
+   Expected Serialized Output:
+   "1,2,#,#,3,4,#,#,5,#,#"
+
+   Deserialize করলে একই tree ফিরে পাওয়া যাবে।
+   ===================================================== */
+
+function serialize798(root798) {
+  const values798 = [];
+
+  function traverse798(node798) {
+    if (node798 === null) {
+      values798.push("#");
+      return;
+    }
+
+    values798.push(node798.value);
+
+    traverse798(node798.left);
+    traverse798(node798.right);
+  }
+
+  traverse798(root798);
+
+  return values798.join(",");
+}
+
+function deserialize798(data798) {
+  const values798 = data798.split(",");
+  let index798 = 0;
+
+  function build798() {
+    const value798 = values798[index798++];
+
+    if (value798 === "#") {
+      return null;
+    }
+
+    const node798 = {
+      value: Number(value798),
+      left: null,
+      right: null
+    };
+
+    node798.left = build798();
+    node798.right = build798();
+
+    return node798;
+  }
+
+  return build798();
+}
+
+const tree798 = {
+  value: 1,
+  left: {
+    value: 2,
+    left: null,
+    right: null
+  },
+  right: {
+    value: 3,
+    left: {
+      value: 4,
+      left: null,
+      right: null
+    },
+    right: {
+      value: 5,
+      left: null,
+      right: null
+    }
+  }
+};
+
+const serialized798 = serialize798(tree798);
+const restored798 = deserialize798(serialized798);
+
+console.log(serialized798);
+// Expected: "1,2,#,#,3,4,#,#,5,#,#"
+
+console.log(restored798.value);
+// Expected: 1
+
+console.log(restored798.right.left.value);
+// Expected: 4
+
+
+/* =====================================================
+   Challenge 799: Implement an LRU Cache
+
+   Description:
+   একটি LRU (Least Recently Used) Cache তৈরি করুন।
+
+   দুটি method থাকবে:
+
+   get(key):
+   - Key পাওয়া গেলে তার value return করবে।
+   - Key না পাওয়া গেলে -1 return করবে।
+   - ব্যবহৃত key-টি most recently used হবে।
+
+   put(key, value):
+   - নতুন key/value যোগ করবে।
+   - Capacity অতিক্রম করলে least recently used
+     key remove করবে।
+
+   JavaScript Map ব্যবহার করুন।
+
+   Example:
+   Capacity = 2
+
+   put(1, 1)
+   put(2, 2)
+   get(1)    → 1
+   put(3, 3) → key 2 removed
+   get(2)    → -1
+   put(4, 4) → key 1 removed
+   get(1)    → -1
+   get(3)    → 3
+   get(4)    → 4
+
+   Expected Output:
+   [1, -1, -1, 3, 4]
+   ===================================================== */
+
+class LRUCache799 {
+  constructor(capacity799) {
+    this.capacity799 = capacity799;
+    this.cache799 = new Map();
+  }
+
+  get(key799) {
+    if (!this.cache799.has(key799)) {
+      return -1;
+    }
+
+    const value799 = this.cache799.get(key799);
+
+    // Key-টি শেষে নিয়ে গিয়ে recently used হিসেবে রাখুন।
+    this.cache799.delete(key799);
+    this.cache799.set(key799, value799);
+
+    return value799;
+  }
+
+  put(key799, value799) {
+    if (this.cache799.has(key799)) {
+      this.cache799.delete(key799);
+    }
+
+    this.cache799.set(key799, value799);
+
+    if (this.cache799.size > this.capacity799) {
+      const oldestKey799 = this.cache799.keys().next().value;
+
+      this.cache799.delete(oldestKey799);
+    }
+  }
+}
+
+const cache799 = new LRUCache799(2);
+const output799 = [];
+
+cache799.put(1, 1);
+cache799.put(2, 2);
+
+output799.push(cache799.get(1));
+
+cache799.put(3, 3);
+
+output799.push(cache799.get(2));
+
+cache799.put(4, 4);
+
+output799.push(cache799.get(1));
+output799.push(cache799.get(3));
+output799.push(cache799.get(4));
+
+console.log(output799);
+
+// Expected Output: [1, -1, -1, 3, 4]
+
+
+/* =====================================================
+   Challenge 800: Minimum Cost to Cut a Stick
+
+   Description:
+   একটি stick-এর length এবং কিছু cutting position দেওয়া আছে।
+
+   প্রতিবার stick কাটার cost হবে কাটার সময় stick-এর
+   বর্তমান length।
+
+   সবগুলো cut সম্পন্ন করতে minimum total cost বের করুন।
+
+   Dynamic Programming এবং interval DP ব্যবহার করুন।
+
+   Example:
+   Stick Length = 7
+   Cuts = [1, 3, 4, 5]
+
+   Expected Output:
+   16
+   ===================================================== */
+
+function minCostToCut800(length800, cuts800) {
+  const positions800 = [
+    0,
+    ...cuts800.slice().sort((a800, b800) => a800 - b800),
+    length800
+  ];
+
+  const size800 = positions800.length;
+
+  const dp800 = Array.from(
+    { length: size800 },
+    () => Array(size800).fill(0)
+  );
+
+  // gap = দুই boundary-এর মাঝখানে interval size।
+  for (let gap800 = 2; gap800 < size800; gap800++) {
+    for (
+      let left800 = 0;
+      left800 + gap800 < size800;
+      left800++
+    ) {
+      const right800 = left800 + gap800;
+
+      dp800[left800][right800] = Infinity;
+
+      for (
+        let cut800 = left800 + 1;
+        cut800 < right800;
+        cut800++
+      ) {
+        const currentCost800 =
+          positions800[right800] -
+          positions800[left800] +
+          dp800[left800][cut800] +
+          dp800[cut800][right800];
+
+        dp800[left800][right800] = Math.min(
+          dp800[left800][right800],
+          currentCost800
+        );
+      }
+
+      // কোনো cut না থাকলে cost শূন্য থাকবে।
+      if (dp800[left800][right800] === Infinity) {
+        dp800[left800][right800] = 0;
+      }
+    }
+  }
+
+  return dp800[0][size800 - 1];
+}
+
+console.log(
+  minCostToCut800(7, [1, 3, 4, 5])
+);
+
+// Expected Output: 16
