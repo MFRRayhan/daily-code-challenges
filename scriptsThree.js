@@ -5351,3 +5351,895 @@ console.log(
 );
 
 // Expected Output: 16
+
+
+/* =====================================================
+   JavaScript Daily Challenges: 801–810
+   ===================================================== */
+
+
+/* =====================================================
+   Challenge 801: Find the Celebrity
+
+   Description:
+   একটি party-তে n জন মানুষ আছে। একটি matrix দেওয়া
+   হয়েছে যেখানে knows[a][b] = 1 মানে ব্যক্তি a,
+   ব্যক্তি b-কে চেনেন।
+
+   Celebrity এমন একজন ব্যক্তি:
+   1. তিনি কাউকে চেনেন না।
+   2. সবাই তাকে চেনে।
+
+   Celebrity থাকলে তার index return করুন।
+   না থাকলে -1 return করুন।
+
+   Example:
+   knows = [
+     [0, 1, 1],
+     [0, 0, 1],
+     [0, 0, 0]
+   ]
+
+   Expected Output:
+   2
+   ===================================================== */
+
+function findCelebrity801(knows801) {
+  const n801 = knows801.length;
+
+  if (n801 === 0) return -1;
+
+  let candidate801 = 0;
+
+  // প্রথমে সম্ভাব্য celebrity বের করুন।
+  for (let i801 = 1; i801 < n801; i801++) {
+    if (knows801[candidate801][i801] === 1) {
+      candidate801 = i801;
+    }
+  }
+
+  // Candidate সত্যিকারের celebrity কি না যাচাই করুন।
+  for (let i801 = 0; i801 < n801; i801++) {
+    if (i801 === candidate801) continue;
+
+    if (
+      knows801[candidate801][i801] === 1 ||
+      knows801[i801][candidate801] === 0
+    ) {
+      return -1;
+    }
+  }
+
+  return candidate801;
+}
+
+console.log(
+  findCelebrity801([
+    [0, 1, 1],
+    [0, 0, 1],
+    [0, 0, 0]
+  ])
+);
+
+// Expected Output: 2
+
+
+/* =====================================================
+   Challenge 802: Word Search in a Grid
+
+   Description:
+   একটি 2D character board এবং একটি word দেওয়া আছে।
+
+   Board-এর পাশাপাশি থাকা character ব্যবহার করে word
+   তৈরি করা সম্ভব কি না খুঁজে বের করুন।
+
+   পাশাপাশি বলতে up, down, left, right বোঝানো হয়েছে।
+
+   একই cell একটি word তৈরিতে একাধিকবার ব্যবহার করা যাবে না।
+
+   Example:
+   board = [
+     ["A", "B", "C", "E"],
+     ["S", "F", "C", "S"],
+     ["A", "D", "E", "E"]
+   ]
+
+   word = "ABCCED"
+
+   Expected Output:
+   true
+   ===================================================== */
+
+function wordSearch802(board802, word802) {
+  const rows802 = board802.length;
+
+  if (rows802 === 0) return false;
+
+  const cols802 = board802[0].length;
+
+  if (word802.length > rows802 * cols802) {
+    return false;
+  }
+
+  function dfs802(row802, col802, index802) {
+    if (index802 === word802.length) {
+      return true;
+    }
+
+    if (
+      row802 < 0 ||
+      col802 < 0 ||
+      row802 >= rows802 ||
+      col802 >= cols802 ||
+      board802[row802][col802] !== word802[index802]
+    ) {
+      return false;
+    }
+
+    // একই cell পুনরায় ব্যবহার বন্ধ করুন।
+    const original802 = board802[row802][col802];
+    board802[row802][col802] = null;
+
+    const found802 =
+      dfs802(row802 - 1, col802, index802 + 1) ||
+      dfs802(row802 + 1, col802, index802 + 1) ||
+      dfs802(row802, col802 - 1, index802 + 1) ||
+      dfs802(row802, col802 + 1, index802 + 1);
+
+    // Original character ফিরিয়ে দিন।
+    board802[row802][col802] = original802;
+
+    return found802;
+  }
+
+  for (let row802 = 0; row802 < rows802; row802++) {
+    for (let col802 = 0; col802 < cols802; col802++) {
+      if (dfs802(row802, col802, 0)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+console.log(
+  wordSearch802(
+    [
+      ["A", "B", "C", "E"],
+      ["S", "F", "C", "S"],
+      ["A", "D", "E", "E"]
+    ],
+    "ABCCED"
+  )
+);
+
+// Expected Output: true
+
+
+/* =====================================================
+   Challenge 803: Solve the N-Queens Problem
+
+   Description:
+   একটি N x N chessboard-এ Nটি queen বসাতে হবে।
+
+   এমনভাবে queen বসাতে হবে যেন:
+   1. একই row-তে একাধিক queen না থাকে।
+   2. একই column-এ একাধিক queen না থাকে।
+   3. একই diagonal-এ একাধিক queen না থাকে।
+
+   সব possible valid arrangement return করুন।
+
+   Example:
+   n = 4
+
+   Expected Output:
+   [
+     [".Q..", "...Q", "Q...", "..Q."],
+     ["..Q.", "Q...", "...Q", ".Q.."]
+   ]
+   ===================================================== */
+
+function solveNQueens803(n803) {
+  const results803 = [];
+  const board803 = Array.from(
+    { length: n803 },
+    () => Array(n803).fill(".")
+  );
+
+  const columns803 = new Set();
+  const diagonals1803 = new Set();
+  const diagonals2803 = new Set();
+
+  function backtrack803(row803) {
+    if (row803 === n803) {
+      results803.push(
+        board803.map((row803) => row803.join(""))
+      );
+
+      return;
+    }
+
+    for (let col803 = 0; col803 < n803; col803++) {
+      const diagonal1803 = row803 - col803;
+      const diagonal2803 = row803 + col803;
+
+      if (
+        columns803.has(col803) ||
+        diagonals1803.has(diagonal1803) ||
+        diagonals2803.has(diagonal2803)
+      ) {
+        continue;
+      }
+
+      board803[row803][col803] = "Q";
+
+      columns803.add(col803);
+      diagonals1803.add(diagonal1803);
+      diagonals2803.add(diagonal2803);
+
+      backtrack803(row803 + 1);
+
+      // Backtracking: আগের অবস্থায় ফিরে যাওয়া।
+      board803[row803][col803] = ".";
+
+      columns803.delete(col803);
+      diagonals1803.delete(diagonal1803);
+      diagonals2803.delete(diagonal2803);
+    }
+  }
+
+  backtrack803(0);
+
+  return results803;
+}
+
+console.log(solveNQueens803(4));
+
+// Expected Output:
+// [
+//   [".Q..", "...Q", "Q...", "..Q."],
+//   ["..Q.", "Q...", "...Q", ".Q.."]
+// ]
+
+
+/* =====================================================
+   Challenge 804: Find Median from Data Stream
+
+   Description:
+   একটি data stream-এ একের পর এক number আসবে।
+
+   প্রতিবার নতুন number যোগ করার পর median বের করতে হবে।
+
+   Median:
+   - Odd সংখ্যক element হলে middle value।
+   - Even সংখ্যক element হলে middle দুইটির average।
+
+   দুটি heap ব্যবহার করে efficient solution তৈরি করুন।
+
+   Example:
+   addNum(5)
+   addNum(10)
+   findMedian() → 7.5
+   addNum(15)
+   findMedian() → 10
+
+   Expected Output:
+   7.5
+   10
+   ===================================================== */
+
+// Max Heap এবং Min Heap-এর জন্য reusable class।
+
+class BinaryHeap804 {
+  constructor(compare804) {
+    this.values804 = [];
+    this.compare804 = compare804;
+  }
+
+  size() {
+    return this.values804.length;
+  }
+
+  peek() {
+    return this.values804[0];
+  }
+
+  push(value804) {
+    this.values804.push(value804);
+
+    let index804 = this.values804.length - 1;
+
+    while (index804 > 0) {
+      const parent804 = Math.floor((index804 - 1) / 2);
+
+      if (
+        !this.compare804(
+          this.values804[index804],
+          this.values804[parent804]
+        )
+      ) {
+        break;
+      }
+
+      [
+        this.values804[index804],
+        this.values804[parent804]
+      ] = [
+        this.values804[parent804],
+        this.values804[index804]
+      ];
+
+      index804 = parent804;
+    }
+  }
+
+  pop() {
+    if (this.values804.length === 0) {
+      return undefined;
+    }
+
+    const root804 = this.values804[0];
+    const last804 = this.values804.pop();
+
+    if (this.values804.length > 0) {
+      this.values804[0] = last804;
+
+      let index804 = 0;
+
+      while (true) {
+        const left804 = index804 * 2 + 1;
+        const right804 = index804 * 2 + 2;
+
+        let best804 = index804;
+
+        if (
+          left804 < this.values804.length &&
+          this.compare804(
+            this.values804[left804],
+            this.values804[best804]
+          )
+        ) {
+          best804 = left804;
+        }
+
+        if (
+          right804 < this.values804.length &&
+          this.compare804(
+            this.values804[right804],
+            this.values804[best804]
+          )
+        ) {
+          best804 = right804;
+        }
+
+        if (best804 === index804) {
+          break;
+        }
+
+        [
+          this.values804[index804],
+          this.values804[best804]
+        ] = [
+          this.values804[best804],
+          this.values804[index804]
+        ];
+
+        index804 = best804;
+      }
+    }
+
+    return root804;
+  }
+}
+
+class MedianFinder804 {
+  constructor() {
+    // Lower half: Max Heap
+    this.lower804 = new BinaryHeap804(
+      (a804, b804) => a804 > b804
+    );
+
+    // Upper half: Min Heap
+    this.upper804 = new BinaryHeap804(
+      (a804, b804) => a804 < b804
+    );
+  }
+
+  addNum(num804) {
+    if (
+      this.lower804.size() === 0 ||
+      num804 <= this.lower804.peek()
+    ) {
+      this.lower804.push(num804);
+    } else {
+      this.upper804.push(num804);
+    }
+
+    // দুই heap-এর size balance করুন।
+    if (
+      this.lower804.size() > this.upper804.size() + 1
+    ) {
+      this.upper804.push(this.lower804.pop());
+    }
+
+    if (this.upper804.size() > this.lower804.size()) {
+      this.lower804.push(this.upper804.pop());
+    }
+  }
+
+  findMedian() {
+    if (
+      this.lower804.size() === this.upper804.size()
+    ) {
+      return (
+        this.lower804.peek() +
+        this.upper804.peek()
+      ) / 2;
+    }
+
+    return this.lower804.peek();
+  }
+}
+
+const medianFinder804 = new MedianFinder804();
+
+medianFinder804.addNum(5);
+medianFinder804.addNum(10);
+
+console.log(medianFinder804.findMedian());
+// Expected Output: 7.5
+
+medianFinder804.addNum(15);
+
+console.log(medianFinder804.findMedian());
+// Expected Output: 10
+
+
+/* =====================================================
+   Challenge 805: Maximum Width Ramp
+
+   Description:
+   একটি array দেওয়া আছে।
+
+   এমন দুটি index i এবং j খুঁজুন যেখানে:
+   i < j এবং nums[i] <= nums[j]
+
+   তাদের difference j - i যত বড় সম্ভব,
+   সেই maximum width return করুন।
+
+   Example:
+   nums = [6, 0, 8, 2, 1, 5]
+
+   Best pair:
+   i = 1, j = 5
+
+   Expected Output:
+   4
+   ===================================================== */
+
+function maxWidthRamp805(nums805) {
+  const stack805 = [];
+
+  // Decreasing values-এর index stack তৈরি করুন।
+  for (let i805 = 0; i805 < nums805.length; i805++) {
+    if (
+      stack805.length === 0 ||
+      nums805[i805] < nums805[stack805[stack805.length - 1]]
+    ) {
+      stack805.push(i805);
+    }
+  }
+
+  let maxWidth805 = 0;
+
+  // ডান দিক থেকে index পরীক্ষা করুন।
+  for (
+    let j805 = nums805.length - 1;
+    j805 >= 0;
+    j805--
+  ) {
+    while (
+      stack805.length > 0 &&
+      nums805[j805] >= nums805[stack805[stack805.length - 1]]
+    ) {
+      const i805 = stack805.pop();
+
+      maxWidth805 = Math.max(
+        maxWidth805,
+        j805 - i805
+      );
+    }
+  }
+
+  return maxWidth805;
+}
+
+console.log(
+  maxWidthRamp805([6, 0, 8, 2, 1, 5])
+);
+
+// Expected Output: 4
+
+
+/* =====================================================
+   Challenge 806: Longest Mountain in an Array
+
+   Description:
+   একটি array-তে mountain হলো এমন একটি contiguous
+   subarray যেখানে:
+
+   1. প্রথমে values strictly increasing।
+   2. এরপর values strictly decreasing।
+   3. Peak-এর আগে এবং পরে অন্তত একটি element থাকবে।
+
+   সবচেয়ে বড় mountain-এর length বের করুন।
+
+   Example:
+   nums = [2, 1, 4, 7, 3, 2, 5]
+
+   Mountain = [1, 4, 7, 3, 2]
+
+   Expected Output:
+   5
+   ===================================================== */
+
+function longestMountain806(nums806) {
+  const n806 = nums806.length;
+
+  let maxLength806 = 0;
+  let up806 = 0;
+  let down806 = 0;
+
+  for (let i806 = 1; i806 < n806; i806++) {
+    if (
+      down806 > 0 &&
+      nums806[i806 - 1] < nums806[i806]
+    ) {
+      // নতুন mountain শুরু।
+      up806 = 0;
+      down806 = 0;
+    }
+
+    if (nums806[i806 - 1] < nums806[i806]) {
+      up806++;
+    } else if (nums806[i806 - 1] > nums806[i806]) {
+      down806++;
+    } else {
+      // Equal values mountain ভেঙে দেয়।
+      up806 = 0;
+      down806 = 0;
+    }
+
+    if (up806 > 0 && down806 > 0) {
+      maxLength806 = Math.max(
+        maxLength806,
+        up806 + down806 + 1
+      );
+    }
+  }
+
+  return maxLength806;
+}
+
+console.log(
+  longestMountain806([2, 1, 4, 7, 3, 2, 5])
+);
+
+// Expected Output: 5
+
+
+/* =====================================================
+   Challenge 807: Find the Duplicate Number
+
+   Description:
+   একটি array-তে n + 1টি integer আছে।
+   প্রতিটি number-এর range 1 থেকে n।
+
+   একটি number একাধিকবার এসেছে।
+   Duplicate number খুঁজে বের করুন।
+
+   শর্ত:
+   - Array modify করা যাবে না।
+   - Extra array বা Set ব্যবহার করা যাবে না।
+
+   Floyd's Cycle Detection Algorithm ব্যবহার করুন।
+
+   Example:
+   nums = [1, 3, 4, 2, 2]
+
+   Expected Output:
+   2
+   ===================================================== */
+
+function findDuplicate807(nums807) {
+  let slow807 = nums807[0];
+  let fast807 = nums807[0];
+
+  // প্রথমে cycle-এর ভিতরে meeting point খুঁজুন।
+  do {
+    slow807 = nums807[slow807];
+    fast807 = nums807[nums807[fast807]];
+  } while (slow807 !== fast807);
+
+  // Cycle-এর entrance খুঁজুন।
+  slow807 = nums807[0];
+
+  while (slow807 !== fast807) {
+    slow807 = nums807[slow807];
+    fast807 = nums807[fast807];
+  }
+
+  return slow807;
+}
+
+console.log(
+  findDuplicate807([1, 3, 4, 2, 2])
+);
+
+// Expected Output: 2
+
+
+/* =====================================================
+   Challenge 808: Minimum Swaps to Group All 1s Together
+
+   Description:
+   একটি binary array দেওয়া আছে যেখানে শুধু 0 এবং 1 আছে।
+
+   সবগুলো 1-কে পাশাপাশি আনতে minimum কতগুলো swap
+   প্রয়োজন তা বের করুন।
+
+   যেকোনো দুটি position-এর element swap করা যাবে।
+
+   Sliding Window ব্যবহার করুন।
+
+   Example:
+   nums = [1, 0, 1, 0, 1]
+
+   Total ones = 3
+
+   Expected Output:
+   1
+   ===================================================== */
+
+function minSwapsToGroupOnes808(nums808) {
+  const totalOnes808 = nums808.reduce(
+    (sum808, value808) => sum808 + value808,
+    0
+  );
+
+  if (totalOnes808 <= 1) {
+    return 0;
+  }
+
+  let zeros808 = 0;
+
+  // প্রথম window-এর zeros গণনা।
+  for (let i808 = 0; i808 < totalOnes808; i808++) {
+    if (nums808[i808] === 0) {
+      zeros808++;
+    }
+  }
+
+  let minSwaps808 = zeros808;
+
+  // পরবর্তী window-গুলো পরীক্ষা করুন।
+  for (
+    let right808 = totalOnes808;
+    right808 < nums808.length;
+    right808++
+  ) {
+    const left808 = right808 - totalOnes808;
+
+    if (nums808[left808] === 0) {
+      zeros808--;
+    }
+
+    if (nums808[right808] === 0) {
+      zeros808++;
+    }
+
+    minSwaps808 = Math.min(
+      minSwaps808,
+      zeros808
+    );
+  }
+
+  return minSwaps808;
+}
+
+console.log(
+  minSwapsToGroupOnes808([1, 0, 1, 0, 1])
+);
+
+// Expected Output: 1
+
+
+/* =====================================================
+   Challenge 809: Count Smaller Numbers After Self
+
+   Description:
+   একটি integer array দেওয়া আছে।
+
+   প্রতিটি element-এর জন্য তার ডান পাশে কতগুলো
+   element তার চেয়ে ছোট, তা গণনা করুন।
+
+   Merge Sort ব্যবহার করে efficient solution তৈরি করুন।
+
+   Example:
+   nums = [5, 2, 6, 1]
+
+   Expected Output:
+   [2, 1, 1, 0]
+
+   Explanation:
+   5-এর পরে 2 এবং 1 ছোট।
+   2-এর পরে শুধু 1 ছোট।
+   6-এর পরে শুধু 1 ছোট।
+   1-এর পরে কিছু নেই।
+   ===================================================== */
+
+function countSmaller809(nums809) {
+  const n809 = nums809.length;
+
+  const counts809 = Array(n809).fill(0);
+
+  const indices809 = Array.from(
+    { length: n809 },
+    (_, index809) => index809
+  );
+
+  const temp809 = Array(n809);
+
+  function mergeSort809(left809, right809) {
+    if (left809 >= right809) {
+      return;
+    }
+
+    const middle809 = Math.floor(
+      (left809 + right809) / 2
+    );
+
+    mergeSort809(left809, middle809);
+    mergeSort809(middle809 + 1, right809);
+
+    let i809 = left809;
+    let j809 = middle809 + 1;
+    let k809 = left809;
+
+    let smaller809 = 0;
+
+    while (
+      i809 <= middle809 &&
+      j809 <= right809
+    ) {
+      if (
+        nums809[indices809[j809]] <
+        nums809[indices809[i809]]
+      ) {
+        temp809[k809++] = indices809[j809++];
+        smaller809++;
+      } else {
+        counts809[indices809[i809]] += smaller809;
+
+        temp809[k809++] = indices809[i809++];
+      }
+    }
+
+    while (i809 <= middle809) {
+      counts809[indices809[i809]] += smaller809;
+
+      temp809[k809++] = indices809[i809++];
+    }
+
+    while (j809 <= right809) {
+      temp809[k809++] = indices809[j809++];
+    }
+
+    for (
+      let index809 = left809;
+      index809 <= right809;
+      index809++
+    ) {
+      indices809[index809] = temp809[index809];
+    }
+  }
+
+  mergeSort809(0, n809 - 1);
+
+  return counts809;
+}
+
+console.log(
+  countSmaller809([5, 2, 6, 1])
+);
+
+// Expected Output: [2, 1, 1, 0]
+
+
+/* =====================================================
+   Challenge 810: Burst Balloons
+
+   Description:
+   কিছু balloon দেওয়া আছে। প্রতিটি balloon-এর একটি value আছে।
+
+   কোনো balloon burst করলে পাওয়া যাবে:
+
+   Left balloon value × Current balloon value ×
+   Right balloon value
+
+   Balloon burst হওয়ার পর তার পাশের balloon দুটি
+   নতুন neighbor হয়ে যাবে।
+
+   সব balloon burst করে maximum coins সংগ্রহ করুন।
+
+   Boundary-তে balloon না থাকলে তার value 1 ধরুন।
+
+   Interval Dynamic Programming ব্যবহার করুন।
+
+   Example:
+   nums = [3, 1, 5, 8]
+
+   Expected Output:
+   167
+   ===================================================== */
+
+function maxCoins810(nums810) {
+  const balloons810 = [
+    1,
+    ...nums810,
+    1
+  ];
+
+  const n810 = balloons810.length;
+
+  const dp810 = Array.from(
+    { length: n810 },
+    () => Array(n810).fill(0)
+  );
+
+  // left এবং right-এর মাঝখানে balloon burst করব।
+  for (let gap810 = 2; gap810 < n810; gap810++) {
+    for (
+      let left810 = 0;
+      left810 + gap810 < n810;
+      left810++
+    ) {
+      const right810 = left810 + gap810;
+
+      for (
+        let last810 = left810 + 1;
+        last810 < right810;
+        last810++
+      ) {
+        const coins810 =
+          balloons810[left810] *
+          balloons810[last810] *
+          balloons810[right810];
+
+        const total810 =
+          dp810[left810][last810] +
+          coins810 +
+          dp810[last810][right810];
+
+        dp810[left810][right810] = Math.max(
+          dp810[left810][right810],
+          total810
+        );
+      }
+    }
+  }
+
+  return dp810[0][n810 - 1];
+}
+
+console.log(
+  maxCoins810([3, 1, 5, 8])
+);
+
+// Expected Output: 167
+
+
+/* =====================================================
+   END OF CHALLENGES 801–810
+   ===================================================== */
