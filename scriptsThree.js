@@ -6243,3 +6243,712 @@ console.log(
 /* =====================================================
    END OF CHALLENGES 801–810
    ===================================================== */
+
+
+/* =====================================================
+   JavaScript Daily Challenges: 811–820
+   ===================================================== */
+
+
+/* =====================================================
+   Challenge 811: Find the Shortest Bridge
+
+   Description:
+   একটি binary grid দেওয়া আছে যেখানে:
+   1 = Land
+   0 = Water
+
+   Grid-এ দুটি আলাদা island আছে।
+   একটি island-এর land-কে অন্য island-এর land-এর
+   সাথে connect করতে minimum কতগুলো water cell
+   পরিবর্তন করতে হবে তা বের করুন।
+
+   BFS ব্যবহার করুন।
+
+   Example:
+   grid = [
+     [0, 1],
+     [1, 0]
+   ]
+
+   Expected Output:
+   1
+   ===================================================== */
+
+function shortestBridge811(grid811) {
+  const rows811 = grid811.length;
+  const cols811 = grid811[0].length;
+
+  const queue811 = [];
+  const directions811 = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1]
+  ];
+
+  let found811 = false;
+
+  // প্রথম island-এর সব land খুঁজে বের করুন।
+  function markIsland811(row811, col811) {
+    if (
+      row811 < 0 ||
+      col811 < 0 ||
+      row811 >= rows811 ||
+      col811 >= cols811 ||
+      grid811[row811][col811] !== 1
+    ) {
+      return;
+    }
+
+    grid811[row811][col811] = 2;
+    queue811.push([row811, col811]);
+
+    for (const [dr811, dc811] of directions811) {
+      markIsland811(
+        row811 + dr811,
+        col811 + dc811
+      );
+    }
+  }
+
+  for (let row811 = 0; row811 < rows811; row811++) {
+    for (let col811 = 0; col811 < cols811; col811++) {
+      if (grid811[row811][col811] === 1) {
+        markIsland811(row811, col811);
+        found811 = true;
+        break;
+      }
+    }
+
+    if (found811) break;
+  }
+
+  // প্রথম island থেকে BFS শুরু করুন।
+  let front811 = 0;
+  let distance811 = 0;
+
+  while (front811 < queue811.length) {
+    const levelSize811 = queue811.length - front811;
+
+    for (let i811 = 0; i811 < levelSize811; i811++) {
+      const [row811, col811] = queue811[front811++];
+
+      for (const [dr811, dc811] of directions811) {
+        const nextRow811 = row811 + dr811;
+        const nextCol811 = col811 + dc811;
+
+        if (
+          nextRow811 < 0 ||
+          nextCol811 < 0 ||
+          nextRow811 >= rows811 ||
+          nextCol811 >= cols811
+        ) {
+          continue;
+        }
+
+        if (grid811[nextRow811][nextCol811] === 1) {
+          return distance811;
+        }
+
+        if (grid811[nextRow811][nextCol811] === 0) {
+          grid811[nextRow811][nextCol811] = 2;
+
+          queue811.push([
+            nextRow811,
+            nextCol811
+          ]);
+        }
+      }
+    }
+
+    distance811++;
+  }
+
+  return -1;
+}
+
+console.log(
+  shortestBridge811([
+    [0, 1],
+    [1, 0]
+  ])
+);
+
+// Expected Output: 1
+
+
+/* =====================================================
+   Challenge 812: Partition Equal Subset Sum
+
+   Description:
+   একটি positive integer array দেওয়া আছে।
+
+   Array-টিকে দুটি subset-এ ভাগ করা সম্ভব কি না
+   পরীক্ষা করুন যেন দুটি subset-এর sum সমান হয়।
+
+   Dynamic Programming ব্যবহার করুন।
+
+   Example:
+   nums = [1, 5, 11, 5]
+
+   Possible subsets:
+   [1, 5, 5] = 11
+   [11] = 11
+
+   Expected Output:
+   true
+   ===================================================== */
+
+function canPartition812(nums812) {
+  const total812 = nums812.reduce(
+    (sum812, value812) => sum812 + value812,
+    0
+  );
+
+  if (total812 % 2 !== 0) {
+    return false;
+  }
+
+  const target812 = total812 / 2;
+
+  const dp812 = Array(target812 + 1).fill(false);
+
+  dp812[0] = true;
+
+  for (const num812 of nums812) {
+    for (
+      let sum812 = target812;
+      sum812 >= num812;
+      sum812--
+    ) {
+      dp812[sum812] =
+        dp812[sum812] || dp812[sum812 - num812];
+    }
+  }
+
+  return dp812[target812];
+}
+
+console.log(
+  canPartition812([1, 5, 11, 5])
+);
+
+// Expected Output: true
+
+
+/* =====================================================
+   Challenge 813: Gas Station Circular Tour
+
+   Description:
+   একটি circular route-এ কয়েকটি gas station আছে।
+
+   gas[i] = station i থেকে পাওয়া fuel
+   cost[i] = station i থেকে পরের station-এ যেতে fuel cost
+
+   গাড়ির fuel tank-এর capacity সীমাহীন।
+
+   এমন starting station-এর index বের করুন যেখান থেকে
+   পুরো route ঘুরে আবার শুরুতে ফেরা সম্ভব।
+
+   সম্ভব না হলে -1 return করুন।
+
+   Example:
+   gas  = [1, 2, 3, 4, 5]
+   cost = [3, 4, 5, 1, 2]
+
+   Expected Output:
+   3
+   ===================================================== */
+
+function canCompleteCircuit813(gas813, cost813) {
+  let totalGas813 = 0;
+  let totalCost813 = 0;
+
+  let currentFuel813 = 0;
+  let start813 = 0;
+
+  for (let i813 = 0; i813 < gas813.length; i813++) {
+    totalGas813 += gas813[i813];
+    totalCost813 += cost813[i813];
+
+    currentFuel813 += gas813[i813] - cost813[i813];
+
+    if (currentFuel813 < 0) {
+      start813 = i813 + 1;
+      currentFuel813 = 0;
+    }
+  }
+
+  if (totalGas813 < totalCost813) {
+    return -1;
+  }
+
+  return start813;
+}
+
+console.log(
+  canCompleteCircuit813(
+    [1, 2, 3, 4, 5],
+    [3, 4, 5, 1, 2]
+  )
+);
+
+// Expected Output: 3
+
+
+/* =====================================================
+   Challenge 814: Maximum Sum Circular Subarray
+
+   Description:
+   একটি circular integer array দেওয়া আছে।
+
+   এমন একটি non-empty subarray খুঁজুন যার sum সর্বোচ্চ।
+
+   Circular হওয়ার কারণে শেষ element-এর পর আবার
+   প্রথম element আসতে পারে।
+
+   Example:
+   nums = [5, -3, 5]
+
+   Circular maximum subarray:
+   [5, 5] = 10
+
+   Expected Output:
+   10
+   ===================================================== */
+
+function maxCircularSubarray814(nums814) {
+  let total814 = 0;
+
+  let maxCurrent814 = nums814[0];
+  let maxSum814 = nums814[0];
+
+  let minCurrent814 = nums814[0];
+  let minSum814 = nums814[0];
+
+  total814 = nums814[0];
+
+  for (let i814 = 1; i814 < nums814.length; i814++) {
+    const num814 = nums814[i814];
+
+    total814 += num814;
+
+    maxCurrent814 = Math.max(
+      num814,
+      maxCurrent814 + num814
+    );
+
+    maxSum814 = Math.max(
+      maxSum814,
+      maxCurrent814
+    );
+
+    minCurrent814 = Math.min(
+      num814,
+      minCurrent814 + num814
+    );
+
+    minSum814 = Math.min(
+      minSum814,
+      minCurrent814
+    );
+  }
+
+  // সব element negative হলে circular result ব্যবহার করা যাবে না।
+  if (maxSum814 < 0) {
+    return maxSum814;
+  }
+
+  return Math.max(
+    maxSum814,
+    total814 - minSum814
+  );
+}
+
+console.log(
+  maxCircularSubarray814([5, -3, 5])
+);
+
+// Expected Output: 10
+
+
+/* =====================================================
+   Challenge 815: Minimum Number of Arrows to Burst Balloons
+
+   Description:
+   প্রতিটি balloon একটি horizontal interval দিয়ে
+   represent করা হয়েছে।
+
+   একটি arrow ছুড়লে নির্দিষ্ট position-এর মধ্য দিয়ে
+   যেসব balloon যায়, সব burst হবে।
+
+   সব balloon burst করতে minimum কতগুলো arrow লাগবে?
+
+   Greedy Algorithm ব্যবহার করুন।
+
+   Example:
+   points = [
+     [10, 16],
+     [2, 8],
+     [1, 6],
+     [7, 12]
+   ]
+
+   Expected Output:
+   2
+   ===================================================== */
+
+function findMinArrows815(points815) {
+  if (points815.length === 0) {
+    return 0;
+  }
+
+  const sorted815 = points815
+    .map((point815) => [...point815])
+    .sort((a815, b815) => a815[1] - b815[1]);
+
+  let arrows815 = 1;
+  let arrowPosition815 = sorted815[0][1];
+
+  for (let i815 = 1; i815 < sorted815.length; i815++) {
+    const [start815, end815] = sorted815[i815];
+
+    if (start815 > arrowPosition815) {
+      arrows815++;
+      arrowPosition815 = end815;
+    }
+  }
+
+  return arrows815;
+}
+
+console.log(
+  findMinArrows815([
+    [10, 16],
+    [2, 8],
+    [1, 6],
+    [7, 12]
+  ])
+);
+
+// Expected Output: 2
+
+
+/* =====================================================
+   Challenge 816: Find the Single Number Among Triples
+
+   Description:
+   একটি integer array দেওয়া আছে যেখানে প্রতিটি number
+   তিনবার এসেছে, শুধু একটি number একবার এসেছে।
+
+   সেই single number খুঁজে বের করুন।
+
+   Extra array বা object ব্যবহার করা যাবে না।
+
+   Bit Manipulation ব্যবহার করুন।
+
+   Example:
+   nums = [2, 2, 3, 2]
+
+   Expected Output:
+   3
+   ===================================================== */
+
+function singleNumber816(nums816) {
+  let ones816 = 0;
+  let twos816 = 0;
+
+  for (const num816 of nums816) {
+    ones816 = (ones816 ^ num816) & ~twos816;
+
+    twos816 = (twos816 ^ num816) & ~ones816;
+  }
+
+  return ones816;
+}
+
+console.log(
+  singleNumber816([2, 2, 3, 2])
+);
+
+// Expected Output: 3
+
+
+/* =====================================================
+   Challenge 817: Find All Anagrams in a String
+
+   Description:
+   দুটি string দেওয়া আছে:
+
+   s = main string
+   p = pattern string
+
+   s-এর মধ্যে p-এর সব anagram কোথায় শুরু হয়েছে,
+   সেই index-গুলো return করুন।
+
+   Anagram হলো একই character-এর ভিন্ন arrangement।
+
+   Sliding Window ব্যবহার করুন।
+
+   Example:
+   s = "cbaebabacd"
+   p = "abc"
+
+   Expected Output:
+   [0, 6]
+   ===================================================== */
+
+function findAnagrams817(s817, p817) {
+  if (p817.length > s817.length) {
+    return [];
+  }
+
+  const result817 = [];
+
+  const need817 = Array(26).fill(0);
+  const window817 = Array(26).fill(0);
+
+  for (const char817 of p817) {
+    need817[char817.charCodeAt(0) - 97]++;
+  }
+
+  for (let i817 = 0; i817 < s817.length; i817++) {
+    const current817 = s817.charCodeAt(i817) - 97;
+
+    window817[current817]++;
+
+    // Window-এর size pattern-এর size-এর বেশি হলে
+    // বাম পাশের character সরিয়ে দিন।
+    if (i817 >= p817.length) {
+      const left817 =
+        s817.charCodeAt(i817 - p817.length) - 97;
+
+      window817[left817]--;
+    }
+
+    if (
+      i817 >= p817.length - 1 &&
+      window817.every(
+        (count817, index817) =>
+          count817 === need817[index817]
+      )
+    ) {
+      result817.push(i817 - p817.length + 1);
+    }
+  }
+
+  return result817;
+}
+
+console.log(
+  findAnagrams817("cbaebabacd", "abc")
+);
+
+// Expected Output: [0, 6]
+
+
+/* =====================================================
+   Challenge 818: Longest Repeating Character Replacement
+
+   Description:
+   একটি uppercase string এবং একটি integer k দেওয়া আছে।
+
+   সর্বোচ্চ kটি character পরিবর্তন করে একই character
+   দিয়ে তৈরি করা যায় এমন সবচেয়ে বড় substring-এর
+   length বের করুন।
+
+   Sliding Window ব্যবহার করুন।
+
+   Example:
+   s = "AABABBA"
+   k = 1
+
+   Possible substring:
+   "AABAB" → একটি B পরিবর্তন করে "AAAAA"
+
+   Expected Output:
+   4
+   ===================================================== */
+
+function characterReplacement818(s818, k818) {
+  const frequency818 = Array(26).fill(0);
+
+  let left818 = 0;
+  let maxFrequency818 = 0;
+  let maxLength818 = 0;
+
+  for (let right818 = 0; right818 < s818.length; right818++) {
+    const index818 = s818.charCodeAt(right818) - 65;
+
+    frequency818[index818]++;
+
+    maxFrequency818 = Math.max(
+      maxFrequency818,
+      frequency818[index818]
+    );
+
+    const windowSize818 = right818 - left818 + 1;
+
+    // পরিবর্তনের সংখ্যা k-এর বেশি হলে window ছোট করুন।
+    if (windowSize818 - maxFrequency818 > k818) {
+      const leftIndex818 =
+        s818.charCodeAt(left818) - 65;
+
+      frequency818[leftIndex818]--;
+      left818++;
+    }
+
+    maxLength818 = Math.max(
+      maxLength818,
+      right818 - left818 + 1
+    );
+  }
+
+  return maxLength818;
+}
+
+console.log(
+  characterReplacement818("AABABBA", 1)
+);
+
+// Expected Output: 4
+
+
+/* =====================================================
+   Challenge 819: Maximum Length of Pair Chain
+
+   Description:
+   প্রতিটি pair [a, b] একটি interval নির্দেশ করে।
+
+   একটি pair-এর পর আরেকটি pair যুক্ত করা যাবে যদি
+   আগের pair-এর শেষ value পরের pair-এর প্রথম value-এর
+   চেয়ে ছোট হয়।
+
+   সবচেয়ে বড় chain-এর length বের করুন।
+
+   Greedy Algorithm ব্যবহার করুন।
+
+   Example:
+   pairs = [
+     [1, 2],
+     [2, 3],
+     [3, 4]
+   ]
+
+   Expected Output:
+   2
+
+   Explanation:
+   [1, 2] এবং [3, 4] যুক্ত করা যাবে।
+   ===================================================== */
+
+function findLongestChain819(pairs819) {
+  const sorted819 = pairs819
+    .map((pair819) => [...pair819])
+    .sort((a819, b819) => a819[1] - b819[1]);
+
+  let chainLength819 = 0;
+  let lastEnd819 = -Infinity;
+
+  for (const [start819, end819] of sorted819) {
+    if (start819 > lastEnd819) {
+      chainLength819++;
+      lastEnd819 = end819;
+    }
+  }
+
+  return chainLength819;
+}
+
+console.log(
+  findLongestChain819([
+    [1, 2],
+    [2, 3],
+    [3, 4]
+  ])
+);
+
+// Expected Output: 2
+
+
+/* =====================================================
+   Challenge 820: Minimum Cost For Tickets
+
+   Description:
+   একটি বছরে আপনি কোন কোন দিনে travel করবেন তার list
+   দেওয়া আছে।
+
+   তিন ধরনের travel pass পাওয়া যায়:
+
+   1-day pass
+   7-day pass
+   30-day pass
+
+   প্রতিটি pass-এর আলাদা cost আছে।
+
+   সব travel day cover করতে minimum total cost বের করুন।
+
+   Dynamic Programming ব্যবহার করুন।
+
+   Example:
+   days = [1, 4, 6, 7, 8, 20]
+   costs = [2, 7, 15]
+
+   Expected Output:
+   11
+
+   Explanation:
+   1-day pass: Day 1 = 2
+   7-day pass: Day 4 থেকে Day 10 = 7
+   1-day pass: Day 20 = 2
+
+   Total = 11
+   ===================================================== */
+
+function mincostTickets820(days820, costs820) {
+  const lastDay820 = days820[days820.length - 1];
+
+  const travel820 = new Set(days820);
+
+  const dp820 = Array(lastDay820 + 1).fill(0);
+
+  for (let day820 = 1; day820 <= lastDay820; day820++) {
+    if (!travel820.has(day820)) {
+      dp820[day820] = dp820[day820 - 1];
+      continue;
+    }
+
+    const oneDay820 =
+      dp820[Math.max(0, day820 - 1)] + costs820[0];
+
+    const sevenDays820 =
+      dp820[Math.max(0, day820 - 7)] + costs820[1];
+
+    const thirtyDays820 =
+      dp820[Math.max(0, day820 - 30)] + costs820[2];
+
+    dp820[day820] = Math.min(
+      oneDay820,
+      sevenDays820,
+      thirtyDays820
+    );
+  }
+
+  return dp820[lastDay820];
+}
+
+console.log(
+  mincostTickets820(
+    [1, 4, 6, 7, 8, 20],
+    [2, 7, 15]
+  )
+);
+
+// Expected Output: 11
+
+
+/* =====================================================
+   END OF CHALLENGES 811–820
+   ===================================================== */
+
