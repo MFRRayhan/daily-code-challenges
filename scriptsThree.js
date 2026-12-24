@@ -6952,3 +6952,826 @@ console.log(
    END OF CHALLENGES 811–820
    ===================================================== */
 
+
+
+/* =====================================================
+   JavaScript Daily Challenges: 821–830
+   ===================================================== */
+
+
+/* =====================================================
+   Challenge 821: Find the Minimum in Rotated Sorted Array
+
+   Description:
+   একটি ascending sorted array-কে কয়েকবার rotate করা হয়েছে।
+
+   Array-এর minimum element খুঁজে বের করুন।
+
+   Binary Search ব্যবহার করুন।
+
+   Example:
+   nums = [4, 5, 6, 7, 0, 1, 2]
+
+   Expected Output:
+   0
+   ===================================================== */
+
+function findMin821(nums821) {
+  if (nums821.length === 0) return null;
+
+  let left821 = 0;
+  let right821 = nums821.length - 1;
+
+  while (left821 < right821) {
+    const mid821 = Math.floor(
+      (left821 + right821) / 2
+    );
+
+    if (nums821[mid821] > nums821[right821]) {
+      left821 = mid821 + 1;
+    } else {
+      right821 = mid821;
+    }
+  }
+
+  return nums821[left821];
+}
+
+console.log(
+  findMin821([4, 5, 6, 7, 0, 1, 2])
+);
+
+// Expected Output: 0
+
+
+/* =====================================================
+   Challenge 822: Find Peak Element
+
+   Description:
+   একটি array দেওয়া আছে।
+
+   এমন একটি element-এর index খুঁজুন যেটি তার
+   পাশের element-গুলোর চেয়ে বড়।
+
+   Array-এর বাইরের element-কে negative infinity
+   হিসেবে বিবেচনা করুন।
+
+   Binary Search ব্যবহার করুন।
+
+   Example:
+   nums = [1, 2, 3, 1]
+
+   Expected Output:
+   2
+
+   Explanation:
+   nums[2] = 3, যা তার পাশের element দুটির চেয়ে বড়।
+   ===================================================== */
+
+function findPeakElement822(nums822) {
+  if (nums822.length === 0) return -1;
+
+  let left822 = 0;
+  let right822 = nums822.length - 1;
+
+  while (left822 < right822) {
+    const mid822 = Math.floor(
+      (left822 + right822) / 2
+    );
+
+    if (nums822[mid822] < nums822[mid822 + 1]) {
+      left822 = mid822 + 1;
+    } else {
+      right822 = mid822;
+    }
+  }
+
+  return left822;
+}
+
+console.log(
+  findPeakElement822([1, 2, 3, 1])
+);
+
+// Expected Output: 2
+
+
+/* =====================================================
+   Challenge 823: Find the First and Last Position
+   of an Element in a Sorted Array
+
+   Description:
+   একটি sorted array এবং target দেওয়া আছে।
+
+   Target-এর প্রথম এবং শেষ occurrence-এর index বের করুন।
+
+   Target না থাকলে [-1, -1] return করুন।
+
+   Binary Search ব্যবহার করুন।
+
+   Example:
+   nums = [5, 7, 7, 8, 8, 10]
+   target = 8
+
+   Expected Output:
+   [3, 4]
+   ===================================================== */
+
+function searchRange823(nums823, target823) {
+  function findPosition823(findFirst823) {
+    let left823 = 0;
+    let right823 = nums823.length - 1;
+    let answer823 = -1;
+
+    while (left823 <= right823) {
+      const mid823 = Math.floor(
+        (left823 + right823) / 2
+      );
+
+      if (nums823[mid823] === target823) {
+        answer823 = mid823;
+
+        if (findFirst823) {
+          right823 = mid823 - 1;
+        } else {
+          left823 = mid823 + 1;
+        }
+      } else if (nums823[mid823] < target823) {
+        left823 = mid823 + 1;
+      } else {
+        right823 = mid823 - 1;
+      }
+    }
+
+    return answer823;
+  }
+
+  return [
+    findPosition823(true),
+    findPosition823(false)
+  ];
+}
+
+console.log(
+  searchRange823([5, 7, 7, 8, 8, 10], 8)
+);
+
+// Expected Output: [3, 4]
+
+
+/* =====================================================
+   Challenge 824: Implement a Queue Using Two Stacks
+
+   Description:
+   দুটি Stack ব্যবহার করে একটি Queue তৈরি করুন।
+
+   Queue-তে নিচের operation থাকবে:
+
+   enqueue(value): শেষে element যোগ করবে।
+   dequeue(): প্রথম element remove করে return করবে।
+   peek(): প্রথম element দেখাবে।
+   isEmpty(): Queue খালি কি না জানাবে।
+
+   Example:
+   enqueue(10)
+   enqueue(20)
+   enqueue(30)
+   dequeue()  → 10
+   peek()     → 20
+   isEmpty()  → false
+
+   Expected Output:
+   10
+   20
+   false
+   ===================================================== */
+
+class QueueUsingStacks824 {
+  constructor() {
+    this.inputStack824 = [];
+    this.outputStack824 = [];
+  }
+
+  enqueue(value824) {
+    this.inputStack824.push(value824);
+  }
+
+  moveElements824() {
+    if (this.outputStack824.length === 0) {
+      while (this.inputStack824.length > 0) {
+        this.outputStack824.push(
+          this.inputStack824.pop()
+        );
+      }
+    }
+  }
+
+  dequeue() {
+    this.moveElements824();
+
+    if (this.outputStack824.length === 0) {
+      return null;
+    }
+
+    return this.outputStack824.pop();
+  }
+
+  peek() {
+    this.moveElements824();
+
+    if (this.outputStack824.length === 0) {
+      return null;
+    }
+
+    return this.outputStack824[
+      this.outputStack824.length - 1
+    ];
+  }
+
+  isEmpty() {
+    return (
+      this.inputStack824.length === 0 &&
+      this.outputStack824.length === 0
+    );
+  }
+}
+
+const queue824 = new QueueUsingStacks824();
+
+queue824.enqueue(10);
+queue824.enqueue(20);
+queue824.enqueue(30);
+
+console.log(queue824.dequeue()); // 10
+console.log(queue824.peek());    // 20
+console.log(queue824.isEmpty()); // false
+
+
+/* =====================================================
+   Challenge 825: Find the K Closest Elements
+
+   Description:
+   একটি sorted array, integer k এবং target x দেওয়া আছে।
+
+   Target-এর সবচেয়ে কাছের kটি element return করুন।
+
+   যদি দুইটি element-এর distance সমান হয়,
+   ছোট element-টিকে অগ্রাধিকার দিন।
+
+   Result ascending order-এ থাকতে হবে।
+
+   Example:
+   arr = [1, 2, 3, 4, 5]
+   k = 4
+   x = 3
+
+   Expected Output:
+   [1, 2, 3, 4]
+   ===================================================== */
+
+function findClosestElements825(arr825, k825, x825) {
+  let left825 = 0;
+  let right825 = arr825.length - k825;
+
+  while (left825 < right825) {
+    const mid825 = Math.floor(
+      (left825 + right825) / 2
+    );
+
+    const leftDistance825 =
+      x825 - arr825[mid825];
+
+    const rightDistance825 =
+      arr825[mid825 + k825] - x825;
+
+    if (leftDistance825 > rightDistance825) {
+      left825 = mid825 + 1;
+    } else {
+      right825 = mid825;
+    }
+  }
+
+  return arr825.slice(left825, left825 + k825);
+}
+
+console.log(
+  findClosestElements825([1, 2, 3, 4, 5], 4, 3)
+);
+
+// Expected Output: [1, 2, 3, 4]
+
+
+/* =====================================================
+   Challenge 826: Find the Longest Increasing Subsequence
+
+   Description:
+   একটি integer array দেওয়া আছে।
+
+   এমন একটি subsequence খুঁজুন যেখানে প্রতিটি পরের
+   element আগের element-এর চেয়ে বড়।
+
+   Subsequence-এর element পাশাপাশি থাকা বাধ্যতামূলক নয়।
+
+   সবচেয়ে বড় subsequence-এর length return করুন।
+
+   Binary Search এবং patience sorting technique ব্যবহার করুন।
+
+   Example:
+   nums = [10, 9, 2, 5, 3, 7, 101, 18]
+
+   One LIS:
+   [2, 3, 7, 18]
+
+   Expected Output:
+   4
+   ===================================================== */
+
+function lengthOfLIS826(nums826) {
+  const tails826 = [];
+
+  for (const num826 of nums826) {
+    let left826 = 0;
+    let right826 = tails826.length;
+
+    // প্রথম position খুঁজুন যেখানে value >= num।
+    while (left826 < right826) {
+      const mid826 = Math.floor(
+        (left826 + right826) / 2
+      );
+
+      if (tails826[mid826] < num826) {
+        left826 = mid826 + 1;
+      } else {
+        right826 = mid826;
+      }
+    }
+
+    tails826[left826] = num826;
+  }
+
+  return tails826.length;
+}
+
+console.log(
+  lengthOfLIS826([10, 9, 2, 5, 3, 7, 101, 18])
+);
+
+// Expected Output: 4
+
+
+/* =====================================================
+   Challenge 827: Find the Maximum Sum of Three
+   Non-Overlapping Subarrays
+
+   Description:
+   একটি integer array এবং integer k দেওয়া আছে।
+
+   তিনটি non-overlapping subarray নির্বাচন করুন।
+   প্রতিটি subarray-এর length হবে k।
+
+   তিনটি subarray-এর total sum maximum করুন।
+
+   তাদের starting indices ascending order-এ return করুন।
+
+   Example:
+   nums = [1, 2, 1, 2, 6, 7, 5, 1]
+   k = 2
+
+   Expected Output:
+   [0, 3, 5]
+
+   Explanation:
+   [1, 2] + [2, 6] + [7, 5]
+   = 3 + 8 + 12
+   = 23
+   ===================================================== */
+
+function maxSumOfThreeSubarrays827(nums827, k827) {
+  const n827 = nums827.length;
+
+  const windowSums827 = [];
+
+  let currentSum827 = 0;
+
+  for (let i827 = 0; i827 < n827; i827++) {
+    currentSum827 += nums827[i827];
+
+    if (i827 >= k827) {
+      currentSum827 -= nums827[i827 - k827];
+    }
+
+    if (i827 >= k827 - 1) {
+      windowSums827.push(currentSum827);
+    }
+  }
+
+  const left827 = Array(windowSums827.length).fill(0);
+  const right827 = Array(windowSums827.length).fill(0);
+
+  let bestLeft827 = 0;
+
+  for (
+    let i827 = 0;
+    i827 < windowSums827.length;
+    i827++
+  ) {
+    if (
+      windowSums827[i827] >
+      windowSums827[bestLeft827]
+    ) {
+      bestLeft827 = i827;
+    }
+
+    left827[i827] = bestLeft827;
+  }
+
+  let bestRight827 = windowSums827.length - 1;
+
+  for (
+    let i827 = windowSums827.length - 1;
+    i827 >= 0;
+    i827--
+  ) {
+    if (
+      windowSums827[i827] >=
+      windowSums827[bestRight827]
+    ) {
+      bestRight827 = i827;
+    }
+
+    right827[i827] = bestRight827;
+  }
+
+  let maxTotal827 = -Infinity;
+  let answer827 = [];
+
+  for (
+    let middle827 = k827;
+    middle827 + k827 < windowSums827.length;
+    middle827++
+  ) {
+    const first827 = left827[middle827 - k827];
+    const third827 = right827[middle827 + k827];
+
+    const total827 =
+      windowSums827[first827] +
+      windowSums827[middle827] +
+      windowSums827[third827];
+
+    if (total827 > maxTotal827) {
+      maxTotal827 = total827;
+
+      answer827 = [
+        first827,
+        middle827,
+        third827
+      ];
+    }
+  }
+
+  return answer827;
+}
+
+console.log(
+  maxSumOfThreeSubarrays827(
+    [1, 2, 1, 2, 6, 7, 5, 1],
+    2
+  )
+);
+
+// Expected Output: [0, 3, 5]
+
+
+/* =====================================================
+   Challenge 828: Find the Minimum Number of Refills
+
+   Description:
+   একটি long road-এর পাশে কিছু gas station আছে।
+
+   শুরুতে গাড়ির tank full থাকবে।
+   প্রতিটি gas station-এ fuel নেওয়া যাবে।
+
+   Destination-এ পৌঁছাতে minimum কতবার refill
+   করতে হবে তা বের করুন।
+
+   প্রতিটি station-এর তথ্য:
+   [position, fuel]
+
+   Greedy Algorithm এবং Max Heap ব্যবহার করুন।
+
+   Example:
+   target = 100
+   startFuel = 10
+
+   stations = [
+     [10, 60],
+     [20, 30],
+     [30, 30],
+     [60, 40]
+   ]
+
+   Expected Output:
+   2
+   ===================================================== */
+
+function minRefuelStops828(
+  target828,
+  startFuel828,
+  stations828
+) {
+  const maxHeap828 = [];
+
+  function push828(fuel828) {
+    maxHeap828.push(fuel828);
+
+    let index828 = maxHeap828.length - 1;
+
+    while (index828 > 0) {
+      const parent828 = Math.floor(
+        (index828 - 1) / 2
+      );
+
+      if (
+        maxHeap828[parent828] >=
+        maxHeap828[index828]
+      ) {
+        break;
+      }
+
+      [
+        maxHeap828[parent828],
+        maxHeap828[index828]
+      ] = [
+        maxHeap828[index828],
+        maxHeap828[parent828]
+      ];
+
+      index828 = parent828;
+    }
+  }
+
+  function pop828() {
+    if (maxHeap828.length === 0) {
+      return null;
+    }
+
+    const result828 = maxHeap828[0];
+    const last828 = maxHeap828.pop();
+
+    if (maxHeap828.length > 0) {
+      maxHeap828[0] = last828;
+
+      let index828 = 0;
+
+      while (true) {
+        const left828 = index828 * 2 + 1;
+        const right828 = index828 * 2 + 2;
+
+        let largest828 = index828;
+
+        if (
+          left828 < maxHeap828.length &&
+          maxHeap828[left828] > maxHeap828[largest828]
+        ) {
+          largest828 = left828;
+        }
+
+        if (
+          right828 < maxHeap828.length &&
+          maxHeap828[right828] > maxHeap828[largest828]
+        ) {
+          largest828 = right828;
+        }
+
+        if (largest828 === index828) {
+          break;
+        }
+
+        [
+          maxHeap828[index828],
+          maxHeap828[largest828]
+        ] = [
+          maxHeap828[largest828],
+          maxHeap828[index828]
+        ];
+
+        index828 = largest828;
+      }
+    }
+
+    return result828;
+  }
+
+  let currentFuel828 = startFuel828;
+  let previousPosition828 = 0;
+  let refills828 = 0;
+
+  for (const [position828, fuel828] of stations828) {
+    currentFuel828 -= position828 - previousPosition828;
+
+    while (
+      currentFuel828 < 0 &&
+      maxHeap828.length > 0
+    ) {
+      currentFuel828 += pop828();
+      refills828++;
+    }
+
+    if (currentFuel828 < 0) {
+      return -1;
+    }
+
+    push828(fuel828);
+    previousPosition828 = position828;
+  }
+
+  currentFuel828 -= target828 - previousPosition828;
+
+  while (
+    currentFuel828 < 0 &&
+    maxHeap828.length > 0
+  ) {
+    currentFuel828 += pop828();
+    refills828++;
+  }
+
+  return currentFuel828 >= 0 ? refills828 : -1;
+}
+
+console.log(
+  minRefuelStops828(
+    100,
+    10,
+    [
+      [10, 60],
+      [20, 30],
+      [30, 30],
+      [60, 40]
+    ]
+  )
+);
+
+// Expected Output: 2
+
+
+/* =====================================================
+   Challenge 829: Find the Minimum Number of
+   Taps to Open to Water a Garden
+
+   Description:
+   একটি garden-এর length n দেওয়া আছে।
+
+   Garden-এ n + 1টি tap আছে।
+   প্রতিটি tap-এর একটি range দেওয়া আছে।
+
+   ranges[i] = tap i কত দূর পর্যন্ত পানি দিতে পারে।
+
+   পুরো garden [0, n] cover করতে minimum কতগুলো
+   tap খুলতে হবে তা বের করুন।
+
+   সম্ভব না হলে -1 return করুন।
+
+   Greedy Algorithm ব্যবহার করুন।
+
+   Example:
+   n = 5
+   ranges = [3, 4, 1, 1, 0, 0]
+
+   Expected Output:
+   1
+   ===================================================== */
+
+function minTaps829(n829, ranges829) {
+  const maxReach829 = Array(n829 + 1).fill(0);
+
+  for (let i829 = 0; i829 <= n829; i829++) {
+    const left829 = Math.max(
+      0,
+      i829 - ranges829[i829]
+    );
+
+    const right829 = Math.min(
+      n829,
+      i829 + ranges829[i829]
+    );
+
+    maxReach829[left829] = Math.max(
+      maxReach829[left829],
+      right829
+    );
+  }
+
+  let taps829 = 0;
+  let currentEnd829 = 0;
+  let farthest829 = 0;
+
+  for (let i829 = 0; i829 < n829; i829++) {
+    farthest829 = Math.max(
+      farthest829,
+      maxReach829[i829]
+    );
+
+    if (i829 === currentEnd829) {
+      if (farthest829 <= currentEnd829) {
+        return -1;
+      }
+
+      taps829++;
+      currentEnd829 = farthest829;
+
+      if (currentEnd829 >= n829) {
+        return taps829;
+      }
+    }
+  }
+
+  return currentEnd829 >= n829 ? taps829 : -1;
+}
+
+console.log(
+  minTaps829(5, [3, 4, 1, 1, 0, 0])
+);
+
+// Expected Output: 1
+
+
+/* =====================================================
+   Challenge 830: Find the Minimum Number of
+   Operations to Make Array Continuous
+
+   Description:
+   একটি integer array দেওয়া আছে।
+
+   Array-টিকে continuous করতে minimum কতগুলো
+   element পরিবর্তন করতে হবে তা বের করুন।
+
+   Continuous array-এর শর্ত:
+   1. সব element unique হবে।
+   2. Maximum এবং minimum-এর difference হবে
+      array length - 1।
+
+   Example:
+   nums = [4, 2, 5, 3]
+
+   Array ইতোমধ্যে continuous।
+
+   Expected Output:
+   0
+
+   Another Example:
+   nums = [1, 2, 3, 5, 6]
+
+   Expected Output:
+   1
+   ===================================================== */
+
+function minOperations830(nums830) {
+  const n830 = nums830.length;
+
+  if (n830 <= 1) {
+    return 0;
+  }
+
+  const unique830 = [...new Set(nums830)]
+    .sort((a830, b830) => a830 - b830);
+
+  let maxUnique830 = 0;
+  let right830 = 0;
+
+  for (
+    let left830 = 0;
+    left830 < unique830.length;
+    left830++
+  ) {
+    while (
+      right830 < unique830.length &&
+      unique830[right830] < unique830[left830] + n830
+    ) {
+      right830++;
+    }
+
+    maxUnique830 = Math.max(
+      maxUnique830,
+      right830 - left830
+    );
+  }
+
+  return n830 - maxUnique830;
+}
+
+console.log(
+  minOperations830([4, 2, 5, 3])
+);
+
+// Expected Output: 0
+
+console.log(
+  minOperations830([1, 2, 3, 5, 6])
+);
+
+// Expected Output: 1
+
+
+/* =====================================================
+   END OF CHALLENGES 821–830
+   ===================================================== */
