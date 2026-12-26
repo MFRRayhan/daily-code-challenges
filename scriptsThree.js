@@ -7775,3 +7775,740 @@ console.log(
 /* =====================================================
    END OF CHALLENGES 821–830
    ===================================================== */
+
+
+/*
+========================================================
+JavaScript Daily Challenges: 831–840
+========================================================
+*/
+
+// ------------------------------------------------------
+// 831. Maximum Number of Events That Can Be Attended
+// ------------------------------------------------------
+/*
+Description:
+প্রতিটি event-এর start day এবং end day দেওয়া আছে।
+এক দিনে সর্বোচ্চ একটি event attend করতে পারবেন।
+সর্বোচ্চ কয়টি event attend করা সম্ভব?
+
+Example:
+events831 = [[1,2],[2,3],[3,4]]
+
+Expected Output:
+3
+
+Approach:
+Events start day অনুযায়ী sort করুন।
+যে event-এর end day সবচেয়ে আগে, সেটি আগে attend করুন।
+এজন্য Min Heap ব্যবহার করা হয়েছে।
+*/
+
+class MinHeap831 {
+  constructor() {
+    this.heap831 = [];
+  }
+
+  push831(value831) {
+    this.heap831.push(value831);
+    let index831 = this.heap831.length - 1;
+
+    while (index831 > 0) {
+      let parent831 = Math.floor((index831 - 1) / 2);
+
+      if (this.heap831[parent831] <= this.heap831[index831]) break;
+
+      [this.heap831[parent831], this.heap831[index831]] =
+        [this.heap831[index831], this.heap831[parent831]];
+
+      index831 = parent831;
+    }
+  }
+
+  pop831() {
+    if (this.heap831.length === 0) return null;
+
+    const minimum831 = this.heap831[0];
+    const last831 = this.heap831.pop();
+
+    if (this.heap831.length > 0) {
+      this.heap831[0] = last831;
+      let index831 = 0;
+
+      while (true) {
+        let left831 = index831 * 2 + 1;
+        let right831 = index831 * 2 + 2;
+        let smallest831 = index831;
+
+        if (
+          left831 < this.heap831.length &&
+          this.heap831[left831] < this.heap831[smallest831]
+        ) {
+          smallest831 = left831;
+        }
+
+        if (
+          right831 < this.heap831.length &&
+          this.heap831[right831] < this.heap831[smallest831]
+        ) {
+          smallest831 = right831;
+        }
+
+        if (smallest831 === index831) break;
+
+        [this.heap831[index831], this.heap831[smallest831]] =
+          [this.heap831[smallest831], this.heap831[index831]];
+
+        index831 = smallest831;
+      }
+    }
+
+    return minimum831;
+  }
+
+  size831() {
+    return this.heap831.length;
+  }
+}
+
+function maxEvents831(events831) {
+  events831.sort((a831, b831) => a831[0] - b831[0]);
+
+  const minHeap831 = new MinHeap831();
+  let day831 = 0;
+  let index831 = 0;
+  let attended831 = 0;
+
+  while (index831 < events831.length || minHeap831.size831() > 0) {
+    if (minHeap831.size831() === 0) {
+      day831 = Math.max(day831, events831[index831][0]);
+    }
+
+    while (
+      index831 < events831.length &&
+      events831[index831][0] <= day831
+    ) {
+      minHeap831.push831(events831[index831][1]);
+      index831++;
+    }
+
+    while (
+      minHeap831.size831() > 0 &&
+      minHeap831.heap831[0] < day831
+    ) {
+      minHeap831.pop831();
+    }
+
+    if (minHeap831.size831() > 0) {
+      minHeap831.pop831();
+      attended831++;
+      day831++;
+    }
+  }
+
+  return attended831;
+}
+
+const events831 = [[1, 2], [2, 3], [3, 4]];
+console.log(maxEvents831(events831)); // 3
+
+
+// ------------------------------------------------------
+// 832. Minimum Cost to Connect All Points
+// ------------------------------------------------------
+/*
+Description:
+কিছু points-এর coordinates দেওয়া আছে।
+দুটি point connect করার cost হলো Manhattan distance:
+
+|x1 - x2| + |y1 - y2|
+
+সব points এমনভাবে connect করতে হবে যেন সবগুলো connected থাকে
+এবং total cost সর্বনিম্ন হয়।
+
+Example:
+points832 = [[0,0],[2,2],[3,10],[5,2],[7,0]]
+
+Expected Output:
+20
+
+Approach:
+Prim's Minimum Spanning Tree algorithm ব্যবহার করুন।
+প্রতিবার connected points থেকে সবচেয়ে কম cost-এর
+unconnected point নির্বাচন করুন।
+*/
+
+function minCostConnectPoints832(points832) {
+  const size832 = points832.length;
+
+  if (size832 <= 1) return 0;
+
+  const visited832 = Array(size832).fill(false);
+  const minDistance832 = Array(size832).fill(Infinity);
+
+  minDistance832[0] = 0;
+
+  let totalCost832 = 0;
+
+  for (let count832 = 0; count832 < size832; count832++) {
+    let current832 = -1;
+
+    for (let index832 = 0; index832 < size832; index832++) {
+      if (
+        !visited832[index832] &&
+        (current832 === -1 ||
+          minDistance832[index832] < minDistance832[current832])
+      ) {
+        current832 = index832;
+      }
+    }
+
+    visited832[current832] = true;
+    totalCost832 += minDistance832[current832];
+
+    for (let next832 = 0; next832 < size832; next832++) {
+      if (!visited832[next832]) {
+        const distance832 =
+          Math.abs(points832[current832][0] - points832[next832][0]) +
+          Math.abs(points832[current832][1] - points832[next832][1]);
+
+        minDistance832[next832] = Math.min(
+          minDistance832[next832],
+          distance832
+        );
+      }
+    }
+  }
+
+  return totalCost832;
+}
+
+const points832 = [[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]];
+console.log(minCostConnectPoints832(points832)); // 20
+
+
+// ------------------------------------------------------
+// 833. Find All Bridges in an Undirected Graph
+// ------------------------------------------------------
+/*
+Description:
+একটি undirected graph দেওয়া আছে।
+এমন edge খুঁজে বের করুন যেটি remove করলে graph-এর
+connected components-এর সংখ্যা বেড়ে যায়।
+
+এই edge-গুলোকে Bridge বলা হয়।
+
+Example:
+n833 = 4
+edges833 = [[0,1],[1,2],[2,0],[1,3]]
+
+Expected Output:
+[[1,3]]
+
+Approach:
+Tarjan's Algorithm ব্যবহার করুন।
+Discovery time এবং lowest reachable discovery time
+তুলনা করে bridge শনাক্ত করুন।
+*/
+
+function findBridges833(n833, edges833) {
+  const graph833 = Array.from({ length: n833 }, () => []);
+
+  edges833.forEach(([from833, to833], edgeId833) => {
+    graph833[from833].push([to833, edgeId833]);
+    graph833[to833].push([from833, edgeId833]);
+  });
+
+  const discovery833 = Array(n833).fill(-1);
+  const low833 = Array(n833).fill(-1);
+  const bridges833 = [];
+
+  let timer833 = 0;
+
+  function dfs833(node833, parentEdge833) {
+    discovery833[node833] = timer833;
+    low833[node833] = timer833;
+    timer833++;
+
+    for (const [neighbor833, edgeId833] of graph833[node833]) {
+      if (edgeId833 === parentEdge833) continue;
+
+      if (discovery833[neighbor833] === -1) {
+        dfs833(neighbor833, edgeId833);
+
+        low833[node833] = Math.min(
+          low833[node833],
+          low833[neighbor833]
+        );
+
+        if (low833[neighbor833] > discovery833[node833]) {
+          bridges833.push([node833, neighbor833]);
+        }
+      } else {
+        low833[node833] = Math.min(
+          low833[node833],
+          discovery833[neighbor833]
+        );
+      }
+    }
+  }
+
+  for (let node833 = 0; node833 < n833; node833++) {
+    if (discovery833[node833] === -1) {
+      dfs833(node833, -1);
+    }
+  }
+
+  return bridges833;
+}
+
+const n833 = 4;
+const edges833 = [[0, 1], [1, 2], [2, 0], [1, 3]];
+
+console.log(findBridges833(n833, edges833)); // [[1, 3]]
+
+
+// ------------------------------------------------------
+// 834. Maximum Subarray Sum With One Deletion
+// ------------------------------------------------------
+/*
+Description:
+একটি integer array দেওয়া আছে।
+একটি contiguous subarray-এর maximum sum বের করুন।
+প্রয়োজনে সর্বোচ্চ একটি element delete করতে পারবেন।
+
+Example:
+numbers834 = [1, -2, 0, 3]
+
+Expected Output:
+4
+
+Explanation:
+-2 delete করলে [1, 0, 3] পাওয়া যায়।
+এর sum = 4।
+
+Approach:
+দুটি DP state রাখুন:
+1. কোনো element delete না করে maximum sum।
+2. একটি element delete করে maximum sum।
+*/
+
+function maximumSum834(numbers834) {
+  let noDelete834 = numbers834[0];
+  let oneDelete834 = -Infinity;
+  let answer834 = numbers834[0];
+
+  for (let index834 = 1; index834 < numbers834.length; index834++) {
+    const current834 = numbers834[index834];
+
+    const newOneDelete834 = Math.max(
+      noDelete834,
+      oneDelete834 + current834
+    );
+
+    noDelete834 = Math.max(
+      current834,
+      noDelete834 + current834
+    );
+
+    oneDelete834 = newOneDelete834;
+
+    answer834 = Math.max(
+      answer834,
+      noDelete834,
+      oneDelete834
+    );
+  }
+
+  return answer834;
+}
+
+const numbers834 = [1, -2, 0, 3];
+console.log(maximumSum834(numbers834)); // 4
+
+
+// ------------------------------------------------------
+// 835. Shortest Unsorted Continuous Subarray
+// ------------------------------------------------------
+/*
+Description:
+একটি array-এর সবচেয়ে ছোট continuous অংশটি খুঁজুন,
+যেটি sort করলে পুরো array sorted হয়ে যাবে।
+
+Example:
+numbers835 = [2, 6, 4, 8, 10, 9, 15]
+
+Expected Output:
+5
+
+Explanation:
+[6, 4, 8, 10, 9] অংশটি sort করলেই
+পুরো array sorted হবে।
+
+Approach:
+বাম দিক থেকে maximum এবং ডান দিক থেকে minimum
+track করে unsorted অংশের boundary বের করুন।
+*/
+
+function findUnsortedSubarray835(numbers835) {
+  const size835 = numbers835.length;
+
+  let left835 = -1;
+  let right835 = -1;
+  let maximum835 = -Infinity;
+  let minimum835 = Infinity;
+
+  for (let index835 = 0; index835 < size835; index835++) {
+    if (numbers835[index835] < maximum835) {
+      right835 = index835;
+    } else {
+      maximum835 = numbers835[index835];
+    }
+  }
+
+  for (let index835 = size835 - 1; index835 >= 0; index835--) {
+    if (numbers835[index835] > minimum835) {
+      left835 = index835;
+    } else {
+      minimum835 = numbers835[index835];
+    }
+  }
+
+  if (left835 === -1) return 0;
+
+  return right835 - left835 + 1;
+}
+
+const numbers835 = [2, 6, 4, 8, 10, 9, 15];
+console.log(findUnsortedSubarray835(numbers835)); // 5
+
+
+// ------------------------------------------------------
+// 836. Maximum Number of Courses You Can Take
+// ------------------------------------------------------
+/*
+Description:
+প্রতিটি course-এর জন্য [duration, deadline] দেওয়া আছে।
+একটি course শেষ করতে তার duration সময় লাগে।
+কোনো course-এর deadline পার হওয়ার পরে সেটি নেওয়া যাবে না।
+
+সর্বোচ্চ কয়টি course complete করা সম্ভব?
+
+Example:
+courses836 = [
+  [100, 200],
+  [200, 1300],
+  [1000, 1250],
+  [2000, 3200]
+]
+
+Expected Output:
+3
+
+Approach:
+Deadline অনুযায়ী sort করুন।
+Course যোগ করার পর total duration deadline ছাড়িয়ে গেলে
+সবচেয়ে বেশি duration-এর course বাদ দিন।
+*/
+
+function scheduleCourse836(courses836) {
+  courses836.sort((a836, b836) => a836[1] - b836[1]);
+
+  const selectedDurations836 = [];
+  let totalTime836 = 0;
+
+  for (const [duration836, deadline836] of courses836) {
+    selectedDurations836.push(duration836);
+    totalTime836 += duration836;
+
+    if (totalTime836 > deadline836) {
+      selectedDurations836.sort((a836, b836) => b836 - a836);
+
+      const removed836 = selectedDurations836.shift();
+      totalTime836 -= removed836;
+    }
+  }
+
+  return selectedDurations836.length;
+}
+
+const courses836 = [
+  [100, 200],
+  [200, 1300],
+  [1000, 1250],
+  [2000, 3200]
+];
+
+console.log(scheduleCourse836(courses836)); // 3
+
+
+// ------------------------------------------------------
+// 837. Number of Subarrays With Product Less Than K
+// ------------------------------------------------------
+/*
+Description:
+একটি positive integer array এবং একটি number K দেওয়া আছে।
+যেসব contiguous subarray-এর product K-এর চেয়ে ছোট,
+সেগুলোর সংখ্যা বের করুন।
+
+Example:
+numbers837 = [10, 5, 2, 6]
+k837 = 100
+
+Expected Output:
+8
+
+Approach:
+Sliding Window ব্যবহার করুন।
+Product K-এর সমান বা বেশি হলে left pointer এগিয়ে নিন।
+
+Note:
+এই solution positive integer array-এর জন্য।
+*/
+
+function numSubarrayProductLessThanK837(numbers837, k837) {
+  if (k837 <= 1) return 0;
+
+  let left837 = 0;
+  let product837 = 1;
+  let count837 = 0;
+
+  for (let right837 = 0; right837 < numbers837.length; right837++) {
+    product837 *= numbers837[right837];
+
+    while (product837 >= k837) {
+      product837 /= numbers837[left837];
+      left837++;
+    }
+
+    count837 += right837 - left837 + 1;
+  }
+
+  return count837;
+}
+
+const numbers837 = [10, 5, 2, 6];
+const k837 = 100;
+
+console.log(numSubarrayProductLessThanK837(numbers837, k837)); // 8
+
+
+// ------------------------------------------------------
+// 838. Largest Divisible Subset
+// ------------------------------------------------------
+/*
+Description:
+একটি array থেকে সবচেয়ে বড় subset তৈরি করুন,
+যেখানে যেকোনো দুটি সংখ্যার মধ্যে একটি অন্যটিকে
+সম্পূর্ণভাবে divide করতে পারে।
+
+Example:
+numbers838 = [1, 2, 4, 8]
+
+Expected Output:
+[1, 2, 4, 8]
+
+Approach:
+Array sort করে Dynamic Programming ব্যবহার করুন।
+প্রতিটি সংখ্যার জন্য আগের divisible সংখ্যাগুলোর
+সাহায্যে সবচেয়ে বড় subset তৈরি করুন।
+*/
+
+function largestDivisibleSubset838(numbers838) {
+  if (numbers838.length === 0) return [];
+
+  numbers838.sort((a838, b838) => a838 - b838);
+
+  const size838 = numbers838.length;
+  const dp838 = Array(size838).fill(1);
+  const previous838 = Array(size838).fill(-1);
+
+  let maximumIndex838 = 0;
+
+  for (let index838 = 1; index838 < size838; index838++) {
+    for (let prev838 = 0; prev838 < index838; prev838++) {
+      if (
+        numbers838[index838] % numbers838[prev838] === 0 &&
+        dp838[prev838] + 1 > dp838[index838]
+      ) {
+        dp838[index838] = dp838[prev838] + 1;
+        previous838[index838] = prev838;
+      }
+    }
+
+    if (dp838[index838] > dp838[maximumIndex838]) {
+      maximumIndex838 = index838;
+    }
+  }
+
+  const result838 = [];
+  let currentIndex838 = maximumIndex838;
+
+  while (currentIndex838 !== -1) {
+    result838.push(numbers838[currentIndex838]);
+    currentIndex838 = previous838[currentIndex838];
+  }
+
+  return result838.reverse();
+}
+
+const numbers838 = [1, 2, 4, 8];
+console.log(largestDivisibleSubset838(numbers838)); // [1, 2, 4, 8]
+
+
+// ------------------------------------------------------
+// 839. Implement a Fenwick Tree (Binary Indexed Tree)
+// ------------------------------------------------------
+/*
+Description:
+একটি data structure তৈরি করুন, যেটি দ্রুত:
+1. কোনো index-এর value update করতে পারবে।
+2. শুরু থেকে নির্দিষ্ট index পর্যন্ত sum বের করতে পারবে।
+3. নির্দিষ্ট range-এর sum বের করতে পারবে।
+
+Example:
+numbers839 = [1, 2, 3, 4, 5]
+
+prefixSum839(3) => 6
+update839(2, 10) // 2 নম্বর index-এর value 10 করুন
+rangeSum839(2, 4) => 17
+
+Expected Output:
+6
+17
+
+Note:
+এই class-এ index 1 থেকে শুরু হবে।
+*/
+
+class FenwickTree839 {
+  constructor(numbers839) {
+    this.size839 = numbers839.length;
+    this.tree839 = Array(this.size839 + 1).fill(0);
+    this.values839 = Array(this.size839 + 1).fill(0);
+
+    for (let index839 = 1; index839 <= this.size839; index839++) {
+      this.set839(index839, numbers839[index839 - 1]);
+    }
+  }
+
+  update839(index839, delta839) {
+    while (index839 <= this.size839) {
+      this.tree839[index839] += delta839;
+      index839 += index839 & -index839;
+    }
+  }
+
+  set839(index839, newValue839) {
+    const delta839 = newValue839 - this.values839[index839];
+
+    this.values839[index839] = newValue839;
+    this.update839(index839, delta839);
+  }
+
+  prefixSum839(index839) {
+    let sum839 = 0;
+
+    while (index839 > 0) {
+      sum839 += this.tree839[index839];
+      index839 -= index839 & -index839;
+    }
+
+    return sum839;
+  }
+
+  rangeSum839(left839, right839) {
+    return (
+      this.prefixSum839(right839) -
+      this.prefixSum839(left839 - 1)
+    );
+  }
+}
+
+const numbers839 = [1, 2, 3, 4, 5];
+const fenwick839 = new FenwickTree839(numbers839);
+
+console.log(fenwick839.prefixSum839(3)); // 6
+
+fenwick839.set839(2, 10);
+
+console.log(fenwick839.rangeSum839(2, 4)); // 17
+
+
+// ------------------------------------------------------
+// 840. Run Async Tasks With a Concurrency Limit
+// ------------------------------------------------------
+/*
+Description:
+আপনার কাছে একাধিক asynchronous task আছে।
+একসঙ্গে সর্বোচ্চ নির্দিষ্ট সংখ্যক task চালাতে হবে।
+
+যেমন:
+৪টি task আছে, কিন্তু একসঙ্গে সর্বোচ্চ ২টি task চলতে পারবে।
+
+Expected Output:
+["Task 1", "Task 2", "Task 3", "Task 4"]
+
+Approach:
+Worker function তৈরি করুন।
+প্রতিটি worker পরবর্তী available task চালাবে।
+Promise.all() সব worker শেষ হওয়া পর্যন্ত অপেক্ষা করবে।
+
+Important:
+Results array-তে task-এর original order বজায় থাকবে।
+*/
+
+async function runTasksWithLimit840(taskFunctions840, limit840) {
+  if (!Number.isInteger(limit840) || limit840 < 1) {
+    throw new Error("Concurrency limit must be a positive integer.");
+  }
+
+  const results840 = Array(taskFunctions840.length);
+  let nextIndex840 = 0;
+
+  async function worker840() {
+    while (nextIndex840 < taskFunctions840.length) {
+      const currentIndex840 = nextIndex840;
+      nextIndex840++;
+
+      results840[currentIndex840] =
+        await taskFunctions840[currentIndex840]();
+    }
+  }
+
+  const workerCount840 = Math.min(
+    limit840,
+    taskFunctions840.length
+  );
+
+  const workers840 = Array.from(
+    { length: workerCount840 },
+    () => worker840()
+  );
+
+  await Promise.all(workers840);
+
+  return results840;
+}
+
+// Example:
+const tasks840 = [
+  () => new Promise(resolve840 =>
+    setTimeout(() => resolve840("Task 1"), 300)
+  ),
+  () => new Promise(resolve840 =>
+    setTimeout(() => resolve840("Task 2"), 200)
+  ),
+  () => new Promise(resolve840 =>
+    setTimeout(() => resolve840("Task 3"), 100)
+  ),
+  () => new Promise(resolve840 =>
+    setTimeout(() => resolve840("Task 4"), 150)
+  )
+];
+
+runTasksWithLimit840(tasks840, 2).then(results840 => {
+  console.log(results840);
+  // ["Task 1", "Task 2", "Task 3", "Task 4"]
+});
+
