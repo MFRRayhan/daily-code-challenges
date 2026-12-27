@@ -8512,3 +8512,831 @@ runTasksWithLimit840(tasks840, 2).then(results840 => {
   // ["Task 1", "Task 2", "Task 3", "Task 4"]
 });
 
+
+/*
+========================================================
+JavaScript Daily Challenges: 841–850
+========================================================
+*/
+
+// ------------------------------------------------------
+// 841. Minimum Flips to Make Binary String Monotone
+// ------------------------------------------------------
+/*
+Description:
+একটি binary string দেওয়া আছে, যেখানে শুধু 0 এবং 1 আছে।
+String-টিকে এমনভাবে পরিবর্তন করতে হবে যেন সব 0 আগে
+এবং সব 1 পরে থাকে।
+
+প্রতিটি character flip করতে 1 operation লাগে।
+
+Example:
+binary841 = "00110"
+
+Expected Output:
+1
+
+Explanation:
+"00110" থেকে একটি 1-কে 0 করলে "00010" নয়,
+সঠিকভাবে একটি 0-কে 1 করলে "00111" পাওয়া যায়।
+সুতরাং minimum flips = 1।
+
+Approach:
+এখন পর্যন্ত কতগুলো 1 পেয়েছি এবং কতগুলো flip লাগছে
+তা track করব।
+*/
+
+function minFlipsMonotone841(binary841) {
+  let ones841 = 0;
+  let flips841 = 0;
+
+  for (const character841 of binary841) {
+    if (character841 === "1") {
+      ones841++;
+    } else {
+      flips841 = Math.min(ones841, flips841 + 1);
+    }
+  }
+
+  return flips841;
+}
+
+const binary841 = "00110";
+
+console.log(minFlipsMonotone841(binary841)); // 1
+
+
+// ------------------------------------------------------
+// 842. Shortest Palindrome by Adding Characters at Start
+// ------------------------------------------------------
+/*
+Description:
+একটি string-এর শুরুতে যত কম সম্ভব character যোগ করে
+একটি palindrome তৈরি করুন।
+
+Palindrome হলো এমন string, যা সামনে এবং পেছন থেকে
+একইভাবে পড়া যায়।
+
+Example:
+word842 = "aacecaaa"
+
+Expected Output:
+"aaacecaaa"
+
+Approach:
+KMP prefix table ব্যবহার করে বের করব string-এর
+কতটুকু অংশ শুরু থেকেই palindrome।
+বাকি অংশ reverse করে সামনে যোগ করব।
+*/
+
+function shortestPalindrome842(word842) {
+  const reversed842 = word842.split("").reverse().join("");
+  const combined842 = word842 + "#" + reversed842;
+
+  const lps842 = Array(combined842.length).fill(0);
+
+  for (let index842 = 1; index842 < combined842.length; index842++) {
+    let previous842 = lps842[index842 - 1];
+
+    while (
+      previous842 > 0 &&
+      combined842[index842] !== combined842[previous842]
+    ) {
+      previous842 = lps842[previous842 - 1];
+    }
+
+    if (combined842[index842] === combined842[previous842]) {
+      previous842++;
+    }
+
+    lps842[index842] = previous842;
+  }
+
+  const palindromeLength842 = lps842[combined842.length - 1];
+
+  return (
+    reversed842.slice(0, word842.length - palindromeLength842) +
+    word842
+  );
+}
+
+const word842 = "aacecaaa";
+
+console.log(shortestPalindrome842(word842)); // "aaacecaaa"
+
+
+// ------------------------------------------------------
+// 843. Maximum Profit in Job Scheduling
+// ------------------------------------------------------
+/*
+Description:
+প্রতিটি job-এর start time, end time এবং profit দেওয়া আছে।
+একসঙ্গে overlapping job করা যাবে না।
+
+সর্বোচ্চ কত profit অর্জন করা সম্ভব?
+
+Example:
+start843 = [1, 2, 3, 3]
+end843 = [3, 4, 5, 6]
+profit843 = [50, 10, 40, 70]
+
+Expected Output:
+120
+
+Explanation:
+প্রথম job থেকে 50 এবং শেষ job থেকে 70 profit পাওয়া যায়।
+Total = 120।
+
+Approach:
+Jobs-গুলো end time অনুযায়ী sort করুন।
+Dynamic Programming এবং Binary Search ব্যবহার করে
+আগের compatible job খুঁজে বের করুন।
+*/
+
+function jobScheduling843(start843, end843, profit843) {
+  const jobs843 = start843.map((startTime843, index843) => ({
+    start843: startTime843,
+    end843: end843[index843],
+    profit843: profit843[index843]
+  }));
+
+  jobs843.sort((a843, b843) => a843.end843 - b843.end843);
+
+  const size843 = jobs843.length;
+  const dp843 = Array(size843 + 1).fill(0);
+
+  function findPrevious843(currentIndex843) {
+    let left843 = 0;
+    let right843 = currentIndex843 - 1;
+    let answer843 = -1;
+
+    while (left843 <= right843) {
+      const middle843 = Math.floor((left843 + right843) / 2);
+
+      if (jobs843[middle843].end843 <= jobs843[currentIndex843].start843) {
+        answer843 = middle843;
+        left843 = middle843 + 1;
+      } else {
+        right843 = middle843 - 1;
+      }
+    }
+
+    return answer843;
+  }
+
+  for (let index843 = 1; index843 <= size843; index843++) {
+    const jobIndex843 = index843 - 1;
+    const previousIndex843 = findPrevious843(jobIndex843);
+
+    const includeProfit843 =
+      jobs843[jobIndex843].profit843 + dp843[previousIndex843 + 1];
+
+    const excludeProfit843 = dp843[index843 - 1];
+
+    dp843[index843] = Math.max(
+      includeProfit843,
+      excludeProfit843
+    );
+  }
+
+  return dp843[size843];
+}
+
+const start843 = [1, 2, 3, 3];
+const end843 = [3, 4, 5, 6];
+const profit843 = [50, 10, 40, 70];
+
+console.log(jobScheduling843(start843, end843, profit843)); // 120
+
+
+// ------------------------------------------------------
+// 844. Maximum Number of Points on the Same Straight Line
+// ------------------------------------------------------
+/*
+Description:
+একটি 2D plane-এ কিছু points দেওয়া আছে।
+সর্বোচ্চ কয়টি point একই straight line-এ অবস্থিত,
+তা বের করুন।
+
+Example:
+points844 = [[1,1],[2,2],[3,3],[3,4]]
+
+Expected Output:
+3
+
+Explanation:
+[1,1], [2,2], [3,3] একই সরলরেখায় অবস্থিত।
+
+Approach:
+প্রতিটি point-কে anchor ধরে অন্য points-এর slope
+গণনা করুন। একই slope হলে একই সরলরেখায় থাকবে।
+*/
+
+function maxPoints844(points844) {
+  const size844 = points844.length;
+
+  if (size844 <= 2) return size844;
+
+  function gcd844(numberA844, numberB844) {
+    while (numberB844 !== 0) {
+      const remainder844 = numberA844 % numberB844;
+      numberA844 = numberB844;
+      numberB844 = remainder844;
+    }
+
+    return Math.abs(numberA844);
+  }
+
+  let answer844 = 0;
+
+  for (let index844 = 0; index844 < size844; index844++) {
+    const slopes844 = new Map();
+
+    let duplicates844 = 0;
+    let maximumSlopeCount844 = 0;
+
+    for (
+      let nextIndex844 = index844 + 1;
+      nextIndex844 < size844;
+      nextIndex844++
+    ) {
+      let deltaX844 =
+        points844[nextIndex844][0] - points844[index844][0];
+
+      let deltaY844 =
+        points844[nextIndex844][1] - points844[index844][1];
+
+      if (deltaX844 === 0 && deltaY844 === 0) {
+        duplicates844++;
+        continue;
+      }
+
+      const divisor844 = gcd844(
+        Math.abs(deltaX844),
+        Math.abs(deltaY844)
+      );
+
+      deltaX844 /= divisor844;
+      deltaY844 /= divisor844;
+
+      if (deltaX844 < 0) {
+        deltaX844 = -deltaX844;
+        deltaY844 = -deltaY844;
+      }
+
+      const slope844 = `${deltaY844}/${deltaX844}`;
+
+      const count844 = (slopes844.get(slope844) || 0) + 1;
+
+      slopes844.set(slope844, count844);
+
+      maximumSlopeCount844 = Math.max(
+        maximumSlopeCount844,
+        count844
+      );
+    }
+
+    answer844 = Math.max(
+      answer844,
+      maximumSlopeCount844 + duplicates844 + 1
+    );
+  }
+
+  return answer844;
+}
+
+const points844 = [[1, 1], [2, 2], [3, 3], [3, 4]];
+
+console.log(maxPoints844(points844)); // 3
+
+
+// ------------------------------------------------------
+// 845. Minimum Operations to Reduce X to Zero
+// ------------------------------------------------------
+/*
+Description:
+একটি positive integer array এবং X দেওয়া আছে।
+প্রতিবার array-এর বাম অথবা ডান দিক থেকে একটি element
+remove করতে পারবেন।
+
+যত কম operation-এ element-গুলোর sum ঠিক X করা যায়,
+সেই minimum operation সংখ্যা বের করুন।
+
+Example:
+numbers845 = [1, 1, 4, 2, 3]
+x845 = 5
+
+Expected Output:
+2
+
+Explanation:
+ডান দিক থেকে 3 এবং 2 remove করলে sum = 5।
+তাই operation = 2।
+
+Approach:
+পুরো array-এর sum থেকে X বাদ দিন।
+তারপর সেই target sum-এর longest subarray খুঁজুন।
+*/
+
+function minOperations845(numbers845, x845) {
+  const totalSum845 = numbers845.reduce(
+    (sum845, number845) => sum845 + number845,
+    0
+  );
+
+  const target845 = totalSum845 - x845;
+
+  if (target845 < 0) return -1;
+
+  let left845 = 0;
+  let currentSum845 = 0;
+  let maximumLength845 = -1;
+
+  for (
+    let right845 = 0;
+    right845 < numbers845.length;
+    right845++
+  ) {
+    currentSum845 += numbers845[right845];
+
+    while (currentSum845 > target845 && left845 <= right845) {
+      currentSum845 -= numbers845[left845];
+      left845++;
+    }
+
+    if (currentSum845 === target845) {
+      maximumLength845 = Math.max(
+        maximumLength845,
+        right845 - left845 + 1
+      );
+    }
+  }
+
+  return maximumLength845 === -1
+    ? -1
+    : numbers845.length - maximumLength845;
+}
+
+const numbers845 = [1, 1, 4, 2, 3];
+const x845 = 5;
+
+console.log(minOperations845(numbers845, x845)); // 2
+
+
+// ------------------------------------------------------
+// 846. Maximum Value of Equation
+// ------------------------------------------------------
+/*
+Description:
+Sorted points দেওয়া আছে: [x, y]।
+এমন দুটি point i এবং j নির্বাচন করুন যেখানে:
+
+i < j
+xj - xi <= k
+
+Equation:
+yi + yj + xj - xi
+
+এই equation-এর maximum value বের করুন।
+
+Example:
+points846 = [[1,3],[2,0],[5,10],[6,-10]]
+k846 = 1
+
+Expected Output:
+4
+
+Approach:
+Equation-টিকে এভাবে লেখা যায়:
+
+(yi - xi) + (yj + xj)
+
+Deque ব্যবহার করে সবচেয়ে বড় (yi - xi) value
+দ্রুত খুঁজে বের করব।
+*/
+
+function findMaxValueOfEquation846(points846, k846) {
+  const deque846 = [];
+
+  let front846 = 0;
+  let answer846 = -Infinity;
+
+  for (const [x846, y846] of points846) {
+    while (
+      front846 < deque846.length &&
+      x846 - deque846[front846].x846 > k846
+    ) {
+      front846++;
+    }
+
+    if (front846 < deque846.length) {
+      answer846 = Math.max(
+        answer846,
+        x846 + y846 + deque846[front846].value846
+      );
+    }
+
+    const currentValue846 = y846 - x846;
+
+    while (
+      deque846.length > front846 &&
+      deque846[deque846.length - 1].value846 <= currentValue846
+    ) {
+      deque846.pop();
+    }
+
+    deque846.push({
+      x846,
+      value846: currentValue846
+    });
+  }
+
+  return answer846;
+}
+
+const points846 = [[1, 3], [2, 0], [5, 10], [6, -10]];
+const k846 = 1;
+
+console.log(findMaxValueOfEquation846(points846, k846)); // 4
+
+
+// ------------------------------------------------------
+// 847. Implement a Segment Tree for Range Minimum Query
+// ------------------------------------------------------
+/*
+Description:
+একটি data structure তৈরি করুন, যেটি দিয়ে:
+
+1. নির্দিষ্ট range-এর minimum value বের করতে পারবেন।
+2. কোনো index-এর value update করতে পারবেন।
+
+Example:
+numbers847 = [5, 2, 6, 3, 1]
+
+query847(1, 3) => 2
+update847(2, 0)
+query847(1, 3) => 0
+
+Note:
+এখানে index 0 থেকে শুরু হবে এবং query-এর
+দুইটি boundary-ই included থাকবে।
+*/
+
+class SegmentTree847 {
+  constructor(numbers847) {
+    this.size847 = numbers847.length;
+    this.tree847 = Array(this.size847 * 4).fill(Infinity);
+
+    if (this.size847 > 0) {
+      this.build847(numbers847, 1, 0, this.size847 - 1);
+    }
+  }
+
+  build847(numbers847, node847, left847, right847) {
+    if (left847 === right847) {
+      this.tree847[node847] = numbers847[left847];
+      return;
+    }
+
+    const middle847 = Math.floor((left847 + right847) / 2);
+
+    this.build847(numbers847, node847 * 2, left847, middle847);
+
+    this.build847(
+      numbers847,
+      node847 * 2 + 1,
+      middle847 + 1,
+      right847
+    );
+
+    this.tree847[node847] = Math.min(
+      this.tree847[node847 * 2],
+      this.tree847[node847 * 2 + 1]
+    );
+  }
+
+  update847(index847, value847) {
+    if (index847 < 0 || index847 >= this.size847) {
+      throw new Error("Index out of range.");
+    }
+
+    this.updateNode847(
+      1,
+      0,
+      this.size847 - 1,
+      index847,
+      value847
+    );
+  }
+
+  updateNode847(node847, left847, right847, index847, value847) {
+    if (left847 === right847) {
+      this.tree847[node847] = value847;
+      return;
+    }
+
+    const middle847 = Math.floor((left847 + right847) / 2);
+
+    if (index847 <= middle847) {
+      this.updateNode847(
+        node847 * 2,
+        left847,
+        middle847,
+        index847,
+        value847
+      );
+    } else {
+      this.updateNode847(
+        node847 * 2 + 1,
+        middle847 + 1,
+        right847,
+        index847,
+        value847
+      );
+    }
+
+    this.tree847[node847] = Math.min(
+      this.tree847[node847 * 2],
+      this.tree847[node847 * 2 + 1]
+    );
+  }
+
+  query847(queryLeft847, queryRight847) {
+    if (
+      queryLeft847 < 0 ||
+      queryRight847 >= this.size847 ||
+      queryLeft847 > queryRight847
+    ) {
+      throw new Error("Invalid query range.");
+    }
+
+    return this.queryNode847(
+      1,
+      0,
+      this.size847 - 1,
+      queryLeft847,
+      queryRight847
+    );
+  }
+
+  queryNode847(
+    node847,
+    left847,
+    right847,
+    queryLeft847,
+    queryRight847
+  ) {
+    if (
+      queryLeft847 <= left847 &&
+      right847 <= queryRight847
+    ) {
+      return this.tree847[node847];
+    }
+
+    if (right847 < queryLeft847 || left847 > queryRight847) {
+      return Infinity;
+    }
+
+    const middle847 = Math.floor((left847 + right847) / 2);
+
+    const leftMinimum847 = this.queryNode847(
+      node847 * 2,
+      left847,
+      middle847,
+      queryLeft847,
+      queryRight847
+    );
+
+    const rightMinimum847 = this.queryNode847(
+      node847 * 2 + 1,
+      middle847 + 1,
+      right847,
+      queryLeft847,
+      queryRight847
+    );
+
+    return Math.min(leftMinimum847, rightMinimum847);
+  }
+}
+
+const numbers847 = [5, 2, 6, 3, 1];
+const segmentTree847 = new SegmentTree847(numbers847);
+
+console.log(segmentTree847.query847(1, 3)); // 2
+
+segmentTree847.update847(2, 0);
+
+console.log(segmentTree847.query847(1, 3)); // 0
+
+
+// ------------------------------------------------------
+// 848. Implement a TTL Cache
+// ------------------------------------------------------
+/*
+Description:
+একটি Cache তৈরি করুন যেখানে প্রতিটি value নির্দিষ্ট
+সময়ের পরে automatically expired হিসেবে গণ্য হবে।
+
+TTL = Time To Live
+
+যে methods তৈরি করবেন:
+1. set(key, value, ttl)
+2. get(key)
+3. delete(key)
+
+Example:
+cache848.set848("name", "Rayhan", 5000)
+cache848.get848("name") => "Rayhan"
+
+Expected Output:
+Rayhan
+
+Note:
+TTL milliseconds-এ দেওয়া হবে।
+Expired value get করলে undefined return করবে।
+*/
+
+class TTLCache848 {
+  constructor() {
+    this.cache848 = new Map();
+  }
+
+  set848(key848, value848, ttl848) {
+    const expiresAt848 = Date.now() + ttl848;
+
+    this.cache848.set(key848, {
+      value848,
+      expiresAt848
+    });
+  }
+
+  get848(key848) {
+    const item848 = this.cache848.get(key848);
+
+    if (!item848) {
+      return undefined;
+    }
+
+    if (Date.now() >= item848.expiresAt848) {
+      this.cache848.delete(key848);
+      return undefined;
+    }
+
+    return item848.value848;
+  }
+
+  delete848(key848) {
+    return this.cache848.delete(key848);
+  }
+}
+
+const cache848 = new TTLCache848();
+
+cache848.set848("name", "Rayhan", 5000);
+
+console.log(cache848.get848("name")); // "Rayhan"
+
+
+// ------------------------------------------------------
+// 849. Retry an Async Function With Exponential Backoff
+// ------------------------------------------------------
+/*
+Description:
+কোনো asynchronous operation fail করলে সেটিকে
+নির্দিষ্ট সংখ্যকবার retry করুন।
+
+প্রতিবার ব্যর্থ হলে অপেক্ষার সময় দ্বিগুণ হবে।
+
+Example:
+প্রথম retry delay = 100ms
+দ্বিতীয় retry delay = 200ms
+তৃতীয় retry delay = 400ms
+
+Expected Output:
+"Success after 3 attempts"
+
+Approach:
+try/catch দিয়ে error handle করুন।
+setTimeout দিয়ে delay তৈরি করুন।
+*/
+
+async function retryWithBackoff849(
+  task849,
+  maxAttempts849,
+  baseDelay849
+) {
+  for (
+    let attempt849 = 1;
+    attempt849 <= maxAttempts849;
+    attempt849++
+  ) {
+    try {
+      return await task849();
+    } catch (error849) {
+      if (attempt849 === maxAttempts849) {
+        throw error849;
+      }
+
+      const delay849 = baseDelay849 * 2 ** (attempt849 - 1);
+
+      await new Promise(resolve849 => {
+        setTimeout(resolve849, delay849);
+      });
+    }
+  }
+}
+
+// Example:
+let attempts849 = 0;
+
+async function unreliableTask849() {
+  attempts849++;
+
+  if (attempts849 < 3) {
+    throw new Error("Temporary failure");
+  }
+
+  return `Success after ${attempts849} attempts`;
+}
+
+retryWithBackoff849(unreliableTask849, 3, 100)
+  .then(result849 => {
+    console.log(result849);
+    // "Success after 3 attempts"
+  })
+  .catch(error849 => {
+    console.log(error849.message);
+  });
+
+
+// ------------------------------------------------------
+// 850. Implement Your Own Promise.all()
+// ------------------------------------------------------
+/*
+Description:
+নিজের Promise.all() function তৈরি করুন।
+
+একাধিক Promise গ্রহণ করবে এবং সবগুলো resolve হলে
+একটি array return করবে।
+
+যদি কোনো একটি Promise reject হয়,
+তাহলে পুরো Promise reject হবে।
+
+Example:
+promises850 = [
+  Promise.resolve(10),
+  Promise.resolve(20),
+  Promise.resolve(30)
+]
+
+Expected Output:
+[10, 20, 30]
+
+Important:
+Promise যে order-এ দেওয়া হয়েছে, result-ও সেই order-এ
+থাকতে হবে, resolve হওয়ার order যাই হোক না কেন।
+*/
+
+function promiseAll850(promises850) {
+  return new Promise((resolve850, reject850) => {
+    const promiseList850 = Array.from(promises850);
+
+    if (promiseList850.length === 0) {
+      resolve850([]);
+      return;
+    }
+
+    const results850 = Array(promiseList850.length);
+
+    let completed850 = 0;
+
+    promiseList850.forEach((promise850, index850) => {
+      Promise.resolve(promise850)
+        .then(value850 => {
+          results850[index850] = value850;
+          completed850++;
+
+          if (completed850 === promiseList850.length) {
+            resolve850(results850);
+          }
+        })
+        .catch(error850 => {
+          reject850(error850);
+        });
+    });
+  });
+}
+
+const promises850 = [
+  Promise.resolve(10),
+  Promise.resolve(20),
+  Promise.resolve(30)
+];
+
+promiseAll850(promises850)
+  .then(results850 => {
+    console.log(results850); // [10, 20, 30]
+  })
+  .catch(error850 => {
+    console.log(error850);
+  });
