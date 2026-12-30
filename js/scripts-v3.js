@@ -13,12 +13,9 @@ const frequency601 = numbers601.reduce((count, num) => {
 
 const result601 = Object.keys(frequency601)
   .map(Number)
-  .reduce((a, b) =>
-    frequency601[a] > frequency601[b] ? a : b
-  );
+  .reduce((a, b) => (frequency601[a] > frequency601[b] ? a : b));
 
 console.log(result601);
-
 
 // ==================================================
 // 602. Find the Sum of Numbers in an Object
@@ -35,11 +32,10 @@ const scores602 = {
 
 const result602 = Object.values(scores602).reduce(
   (sum, value) => sum + value,
-  0
+  0,
 );
 
 console.log(result602);
-
 
 // ==================================================
 // 603. Find the Difference Between Two Dates in Days
@@ -56,7 +52,6 @@ const result603 = milliseconds603 / (1000 * 60 * 60 * 24);
 
 console.log(result603);
 
-
 // ==================================================
 // 604. Find the Words That Have Exactly Five Characters
 // Question: Return words containing exactly five characters.
@@ -68,7 +63,6 @@ const words604 = ["apple", "banana", "grape", "mango", "orange"];
 const result604 = words604.filter((word) => word.length === 5);
 
 console.log(result604);
-
 
 // ==================================================
 // 605. Convert an Object Into an Array of Key-Value Pairs
@@ -86,7 +80,6 @@ const result605 = Object.entries(user605);
 
 console.log(result605);
 
-
 // ==================================================
 // 606. Find the Second Smallest Unique Number
 // Question: Find the second smallest distinct number.
@@ -101,7 +94,6 @@ const result606 = unique606[1];
 
 console.log(result606);
 
-
 // ==================================================
 // 607. Count the Number of Sentences
 // Question: Count sentences ending with ., ! or ?.
@@ -113,7 +105,6 @@ const text607 = "Hello! How are you? I am fine.";
 const result607 = (text607.match(/[.!?]+(?=\s|$)/g) || []).length;
 
 console.log(result607);
-
 
 // ==================================================
 // 608. Find the Common Keys Between Two Objects
@@ -136,11 +127,10 @@ const object608B = {
 };
 
 const result608 = Object.keys(object608A).filter((key) =>
-  Object.hasOwn(object608B, key)
+  Object.hasOwn(object608B, key),
 );
 
 console.log(result608);
-
 
 // ==================================================
 // 609. Find the Product of All Elements in a Matrix
@@ -153,12 +143,9 @@ const matrix609 = [
   [3, 4],
 ];
 
-const result609 = matrix609
-  .flat()
-  .reduce((product, num) => product * num, 1);
+const result609 = matrix609.flat().reduce((product, num) => product * num, 1);
 
 console.log(result609);
-
 
 // ==================================================
 // 610. Check Whether an Array Contains Consecutive Numbers
@@ -171,11 +158,10 @@ const numbers610 = [5, 3, 4, 2, 6];
 const unique610 = [...new Set(numbers610)].sort((a, b) => a - b);
 
 const result610 = unique610.every(
-  (num, index) => index === 0 || num === unique610[index - 1] + 1
+  (num, index) => index === 0 || num === unique610[index - 1] + 1,
 );
 
 console.log(result610);
-
 
 // ==================================================
 // 611. Find the Second Largest Number
@@ -240,9 +226,7 @@ console.log(result614);
 const text615 = "javascript";
 const target615 = "a";
 
-const count615 = text615
-  .split("")
-  .filter((char) => char === target615).length;
+const count615 = text615.split("").filter((char) => char === target615).length;
 
 console.log(count615);
 
@@ -255,8 +239,7 @@ console.log(count615);
 const strA616 = "listen";
 const strB616 = "silent";
 
-const normalize616 = (str) =>
-  str.toLowerCase().split("").sort().join("");
+const normalize616 = (str) => str.toLowerCase().split("").sort().join("");
 
 const result616 = normalize616(strA616) === normalize616(strB616);
 
@@ -311,12 +294,9 @@ const sentence620 = "JavaScript makes web development interesting";
 
 const result620 = sentence620
   .split(" ")
-  .reduce((longest, word) =>
-    word.length > longest.length ? word : longest
-  );
+  .reduce((longest, word) => (word.length > longest.length ? word : longest));
 
 console.log(result620);
-
 
 // ==================================================
 // 621. Find the First Non-Repeating Character
@@ -340,8 +320,7 @@ console.log(result621);
 
 const numbers622 = [12, 5, 8, 20, 3];
 
-const difference622 =
-  Math.max(...numbers622) - Math.min(...numbers622);
+const difference622 = Math.max(...numbers622) - Math.min(...numbers622);
 
 console.log(difference622);
 
@@ -391,7 +370,7 @@ console.log(average625);
 const numbers626 = [1, 2, 3, 4, 5];
 
 const isSorted626 = numbers626.every(
-  (num, index, array) => index === 0 || array[index - 1] <= num
+  (num, index, array) => index === 0 || array[index - 1] <= num,
 );
 
 console.log(isSorted626);
@@ -443,13 +422,9 @@ console.log(isOnlyDigits629);
 
 const numbers630 = [2, 3, 4, 5];
 
-const product630 = numbers630.reduce(
-  (product, num) => product * num,
-  1
-);
+const product630 = numbers630.reduce((product, num) => product * num, 1);
 
 console.log(product630);
-
 
 // ==================================================
 // 631. Find the Most Frequent Element
@@ -465,7 +440,7 @@ const frequency631 = numbers631.reduce((count, num) => {
 }, {});
 
 const result631 = Object.keys(frequency631).reduce((a, b) =>
-  frequency631[a] > frequency631[b] ? a : b
+  frequency631[a] > frequency631[b] ? a : b,
 );
 
 console.log(Number(result631));
@@ -518,7 +493,7 @@ const end635 = 8;
 
 const result635 = Array.from(
   { length: end635 - start635 + 1 },
-  (_, index) => start635 + index
+  (_, index) => start635 + index,
 );
 
 console.log(result635);
@@ -563,7 +538,7 @@ const number638 = 5;
 
 const factorial638 = Array.from(
   { length: number638 },
-  (_, index) => index + 1
+  (_, index) => index + 1,
 ).reduce((product, num) => product * num, 1);
 
 console.log(factorial638);
@@ -593,11 +568,10 @@ const result640 = numbers640.reduce(
     groups[num % 2 === 0 ? "even" : "odd"].push(num);
     return groups;
   },
-  { even: [], odd: [] }
+  { even: [], odd: [] },
 );
 
 console.log(result640);
-
 
 // ==================================================
 // 641. Find the Second Smallest Number
@@ -741,11 +715,10 @@ const arrayB650 = [2, 3, 5];
 const arrayC650 = [3, 2, 6];
 
 const result650 = arrayA650.filter(
-  (num) => arrayB650.includes(num) && arrayC650.includes(num)
+  (num) => arrayB650.includes(num) && arrayC650.includes(num),
 );
 
 console.log(result650);
-
 
 // ==================================================
 // 651. Find the Largest Difference Between Two Elements
@@ -794,9 +767,7 @@ console.log(result653);
 
 const sentence654 = "The quick brown fox jumps over the lazy dog";
 
-const alphabet654 = new Set(
-  sentence654.toLowerCase().match(/[a-z]/g)
-);
+const alphabet654 = new Set(sentence654.toLowerCase().match(/[a-z]/g));
 
 const result654 = alphabet654.size === 26;
 
@@ -854,9 +825,7 @@ console.log(longest656);
 const strA657 = "abcd";
 const strB657 = "abcde";
 
-const result657 = [...strB657].find(
-  (char) => !strA657.includes(char)
-);
+const result657 = [...strB657].find((char) => !strA657.includes(char));
 
 console.log(result657);
 
@@ -870,7 +839,7 @@ const keys658 = ["name", "age", "city"];
 const values658 = ["Rabbi", 29, "Dhaka"];
 
 const result658 = Object.fromEntries(
-  keys658.map((key, index) => [key, values658[index]])
+  keys658.map((key, index) => [key, values658[index]]),
 );
 
 console.log(result658);
@@ -889,7 +858,7 @@ const frequency659 = [...text659].reduce((count, char) => {
 }, {});
 
 const result659 = Object.keys(frequency659).reduce((a, b) =>
-  frequency659[a] > frequency659[b] ? a : b
+  frequency659[a] > frequency659[b] ? a : b,
 );
 
 console.log(result659);
@@ -912,7 +881,6 @@ const result660 = [
 
 console.log(result660);
 
-
 // ==================================================
 // 661. Find the Pair with a Given Sum
 // Question: Find two numbers whose sum equals the target.
@@ -934,9 +902,7 @@ const result661 = numbers661.find((num) => {
 });
 
 const pair661 =
-  result661 !== undefined
-    ? [target661 - result661, result661]
-    : null;
+  result661 !== undefined ? [target661 - result661, result661] : null;
 
 console.log(pair661);
 
@@ -948,9 +914,9 @@ console.log(pair661);
 
 const numbers662 = [10, 15, 8, 20];
 
-const result662 = numbers662.slice(1).map(
-  (num, index) => num - numbers662[index]
-);
+const result662 = numbers662
+  .slice(1)
+  .map((num, index) => num - numbers662[index]);
 
 console.log(result662);
 
@@ -1096,16 +1062,12 @@ let currentSum670 = numbers670[0];
 let maxSum670 = numbers670[0];
 
 for (let i = 1; i < numbers670.length; i++) {
-  currentSum670 = Math.max(
-    numbers670[i],
-    currentSum670 + numbers670[i]
-  );
+  currentSum670 = Math.max(numbers670[i], currentSum670 + numbers670[i]);
 
   maxSum670 = Math.max(maxSum670, currentSum670);
 }
 
 console.log(maxSum670);
-
 
 // ==================================================
 // 671. Find the Missing Elements in an Array
@@ -1117,11 +1079,7 @@ const numbers671 = [1, 2, 4, 6];
 
 const result671 = [];
 
-for (
-  let i = Math.min(...numbers671);
-  i <= Math.max(...numbers671);
-  i++
-) {
+for (let i = Math.min(...numbers671); i <= Math.max(...numbers671); i++) {
   if (!numbers671.includes(i)) {
     result671.push(i);
   }
@@ -1166,8 +1124,7 @@ const strA674 = "abcd";
 const strB674 = "cdab";
 
 const result674 =
-  strA674.length === strB674.length &&
-  (strA674 + strA674).includes(strB674);
+  strA674.length === strB674.length && (strA674 + strA674).includes(strB674);
 
 console.log(result674);
 
@@ -1207,8 +1164,7 @@ console.log(result676);
 
 const words677 = ["level", "hello", "radar", "world"];
 
-const isPalindrome677 = (word) =>
-  word === word.split("").reverse().join("");
+const isPalindrome677 = (word) => word === word.split("").reverse().join("");
 
 const result677 = words677.reduce((longest, word) => {
   if (isPalindrome677(word) && word.length > longest.length) {
@@ -1273,17 +1229,14 @@ const numbers680 = [-10, -3, 5, 6, 2];
 
 const sorted680 = [...numbers680].sort((a, b) => a - b);
 
-const productA680 =
-  sorted680[0] * sorted680[1];
+const productA680 = sorted680[0] * sorted680[1];
 
 const productB680 =
-  sorted680[sorted680.length - 1] *
-  sorted680[sorted680.length - 2];
+  sorted680[sorted680.length - 1] * sorted680[sorted680.length - 2];
 
 const result680 = Math.max(productA680, productB680);
 
 console.log(result680);
-
 
 // ==================================================
 // 681. Find the Smallest Positive Missing Number
@@ -1316,9 +1269,7 @@ const frequency682 = numbers682.reduce((count, num) => {
   return count;
 }, {});
 
-const result682 = numbers682.find(
-  (num) => frequency682[num] === 1
-);
+const result682 = numbers682.find((num) => frequency682[num] === 1);
 
 console.log(result682);
 
@@ -1330,9 +1281,7 @@ console.log(result682);
 
 const numbers683 = [1, [2, 3], [4, [5, 6]]];
 
-const result683 = numbers683
-  .flat(Infinity)
-  .reduce((sum, num) => sum + num, 0);
+const result683 = numbers683.flat(Infinity).reduce((sum, num) => sum + num, 0);
 
 console.log(result683);
 
@@ -1369,10 +1318,7 @@ for (let right = 0; right < text685.length; right++) {
 
   seen685.add(text685[right]);
 
-  maxLength685 = Math.max(
-    maxLength685,
-    right - left685 + 1
-  );
+  maxLength685 = Math.max(maxLength685, right - left685 + 1);
 }
 
 console.log(maxLength685);
@@ -1389,9 +1335,7 @@ const users686 = [
   { name: "Rabbi", age: 25 },
 ];
 
-const result686 = [...users686].sort(
-  (a, b) => a.age - b.age
-);
+const result686 = [...users686].sort((a, b) => a.age - b.age);
 
 console.log(result686);
 
@@ -1418,11 +1362,7 @@ console.log(result687);
 
 const text688 = "JavaScript Is Very Powerful";
 
-const result688 = text688
-  .trim()
-  .toLowerCase()
-  .split(/\s+/)
-  .join("-");
+const result688 = text688.trim().toLowerCase().split(/\s+/).join("-");
 
 console.log(result688);
 
@@ -1457,13 +1397,9 @@ console.log(maxCount689);
 const numbers690 = [3, 1, 5, 12, 2, 11];
 const k690 = 3;
 
-const result690 = [...numbers690]
-  .sort((a, b) => b - a)
-  .slice(0, k690);
+const result690 = [...numbers690].sort((a, b) => b - a).slice(0, k690);
 
 console.log(result690);
-
-
 
 // ==================================================
 // 691. Find the Most Frequent Word
@@ -1481,7 +1417,7 @@ const frequency691 = words691.reduce((count, word) => {
 }, {});
 
 const result691 = Object.keys(frequency691).reduce((a, b) =>
-  frequency691[a] > frequency691[b] ? a : b
+  frequency691[a] > frequency691[b] ? a : b,
 );
 
 console.log(result691);
@@ -1506,8 +1442,7 @@ for (const num of numbers692) {
   }
 }
 
-const result692 =
-  secondLargest692 === -Infinity ? null : secondLargest692;
+const result692 = secondLargest692 === -Infinity ? null : secondLargest692;
 
 console.log(result692);
 
@@ -1524,8 +1459,8 @@ const arrayC693 = [3, 2, 6];
 const result693 = [
   ...new Set(
     arrayA693.filter(
-      (num) => arrayB693.includes(num) && arrayC693.includes(num)
-    )
+      (num) => arrayB693.includes(num) && arrayC693.includes(num),
+    ),
   ),
 ];
 
@@ -1539,8 +1474,7 @@ console.log(result693);
 
 const text694 = "javascript";
 
-const result694 =
-  text694.charAt(0).toUpperCase() + text694.slice(1);
+const result694 = text694.charAt(0).toUpperCase() + text694.slice(1);
 
 console.log(result694);
 
@@ -1581,12 +1515,9 @@ for (const num of numbers696) {
   count696 += num === candidate696 ? 1 : -1;
 }
 
-const frequency696 = numbers696.filter(
-  (num) => num === candidate696
-).length;
+const frequency696 = numbers696.filter((num) => num === candidate696).length;
 
-const result696 =
-  frequency696 > numbers696.length / 2 ? candidate696 : null;
+const result696 = frequency696 > numbers696.length / 2 ? candidate696 : null;
 
 console.log(result696);
 
@@ -1600,9 +1531,7 @@ const words697 = ["running", "jogging", "walking"];
 
 let result697 = "";
 
-const shortest697 = Math.min(
-  ...words697.map((word) => word.length)
-);
+const shortest697 = Math.min(...words697.map((word) => word.length));
 
 for (let i = 1; i <= shortest697; i++) {
   const suffix697 = words697[0].slice(-i);
@@ -1671,19 +1600,14 @@ let minValue700 = numbers700[0];
 let maxDifference700 = -Infinity;
 
 for (let i = 1; i < numbers700.length; i++) {
-  maxDifference700 = Math.max(
-    maxDifference700,
-    numbers700[i] - minValue700
-  );
+  maxDifference700 = Math.max(maxDifference700, numbers700[i] - minValue700);
 
   minValue700 = Math.min(minValue700, numbers700[i]);
 }
 
-const result700 =
-  maxDifference700 > 0 ? maxDifference700 : null;
+const result700 = maxDifference700 > 0 ? maxDifference700 : null;
 
 console.log(result700);
-
 
 // ==================================================
 // 701. Find the First Missing Positive Number
@@ -1712,7 +1636,7 @@ console.log(result701);
 const words702 = ["HTML", "JavaScript", "React", "Next.js"];
 
 const result702 = words702.reduce((longest, word) =>
-  word.length > longest.length ? word : longest
+  word.length > longest.length ? word : longest,
 );
 
 console.log(result702);
@@ -1735,7 +1659,7 @@ const result703 = numbers703.reduce(
 
     return sums;
   },
-  { even: 0, odd: 0 }
+  { even: 0, odd: 0 },
 );
 
 console.log(result703);
@@ -1777,9 +1701,7 @@ console.log(result704);
 const arrayA705 = [1, 2];
 const arrayB705 = ["a", "b"];
 
-const result705 = arrayA705.flatMap((a) =>
-  arrayB705.map((b) => [a, b])
-);
+const result705 = arrayA705.flatMap((a) => arrayB705.map((b) => [a, b]));
 
 console.log(result705);
 
@@ -1885,26 +1807,16 @@ console.log(result709);
 // Example: ["apple", "banana", "apple", "orange", "banana", "grape"]
 // Output: "orange"
 
-const words710 = [
-  "apple",
-  "banana",
-  "apple",
-  "orange",
-  "banana",
-  "grape",
-];
+const words710 = ["apple", "banana", "apple", "orange", "banana", "grape"];
 
 const frequency710 = words710.reduce((count, word) => {
   count[word] = (count[word] || 0) + 1;
   return count;
 }, {});
 
-const result710 = words710.find(
-  (word) => frequency710[word] === 1
-);
+const result710 = words710.find((word) => frequency710[word] === 1);
 
 console.log(result710);
-
 
 // ==================================================
 // 711. Find the First Pair with a Given Difference
@@ -1919,14 +1831,8 @@ const seen711 = new Set();
 let result711 = null;
 
 for (const num of numbers711) {
-  if (
-    seen711.has(num - target711) ||
-    seen711.has(num + target711)
-  ) {
-    result711 = [
-      num - target711,
-      num,
-    ].filter((value) => seen711.has(value));
+  if (seen711.has(num - target711) || seen711.has(num + target711)) {
+    result711 = [num - target711, num].filter((value) => seen711.has(value));
 
     if (result711.length === 0) {
       result711 = [num, num + target711];
@@ -1967,11 +1873,7 @@ for (let i = 0; i < text712.length; i++) {
   const oddLength712 = expandAroundCenter712(i, i);
   const evenLength712 = expandAroundCenter712(i, i + 1);
 
-  maxLength712 = Math.max(
-    maxLength712,
-    oddLength712,
-    evenLength712
-  );
+  maxLength712 = Math.max(maxLength712, oddLength712, evenLength712);
 }
 
 console.log(maxLength712);
@@ -2044,15 +1946,11 @@ dp715[0] = 0;
 
 for (const coin of coins715) {
   for (let i = coin; i <= amount715; i++) {
-    dp715[i] = Math.min(
-      dp715[i],
-      dp715[i - coin] + 1
-    );
+    dp715[i] = Math.min(dp715[i], dp715[i - coin] + 1);
   }
 }
 
-const result715 =
-  dp715[amount715] === Infinity ? -1 : dp715[amount715];
+const result715 = dp715[amount715] === Infinity ? -1 : dp715[amount715];
 
 console.log(result715);
 
@@ -2069,10 +1967,11 @@ function maxDepth716(array) {
     return 0;
   }
 
-  return 1 + Math.max(
-    0,
-    ...array.map((item) =>
-      Array.isArray(item) ? maxDepth716(item) : 0
+  return (
+    1 +
+    Math.max(
+      0,
+      ...array.map((item) => (Array.isArray(item) ? maxDepth716(item) : 0)),
     )
   );
 }
@@ -2159,18 +2058,14 @@ for (let right = 0; right < numbers719.length; right++) {
   sum719 += numbers719[right];
 
   while (sum719 >= target719) {
-    minLength719 = Math.min(
-      minLength719,
-      right - left719 + 1
-    );
+    minLength719 = Math.min(minLength719, right - left719 + 1);
 
     sum719 -= numbers719[left719];
     left719++;
   }
 }
 
-const result719 =
-  minLength719 === Infinity ? 0 : minLength719;
+const result719 = minLength719 === Infinity ? 0 : minLength719;
 
 console.log(result719);
 
@@ -2189,10 +2084,7 @@ let maxArea720 = 0;
 while (left720 < right720) {
   const width720 = right720 - left720;
 
-  const height720 = Math.min(
-    heights720[left720],
-    heights720[right720]
-  );
+  const height720 = Math.min(heights720[left720], heights720[right720]);
 
   const area720 = width720 * height720;
 
@@ -2206,7 +2098,6 @@ while (left720 < right720) {
 }
 
 console.log(maxArea720);
-
 
 // 721. Find the First Repeating Character
 // Example: "programming"
@@ -2228,7 +2119,6 @@ const findFirstRepeatingChar721 = (str721) => {
 
 console.log(findFirstRepeatingChar721("programming")); // "r"
 
-
 // 722. Find the Second Most Frequent Element
 // Example: [1, 2, 2, 3, 3, 3, 4]
 // Expected Output: 2
@@ -2241,14 +2131,13 @@ const findSecondMostFrequent722 = (numbers722) => {
   }
 
   const sorted722 = Object.entries(frequency722).sort(
-    (a722, b722) => b722[1] - a722[1]
+    (a722, b722) => b722[1] - a722[1],
   );
 
   return sorted722.length < 2 ? null : Number(sorted722[1][0]);
 };
 
 console.log(findSecondMostFrequent722([1, 2, 2, 3, 3, 3, 4])); // 2
-
 
 // 723. Check Whether Two Arrays Are Equal
 // Example: [1, 2, 3], [3, 2, 1]
@@ -2279,7 +2168,6 @@ const areArraysEqual723 = (arr1_723, arr2_723) => {
 console.log(areArraysEqual723([1, 2, 3], [3, 2, 1])); // true
 console.log(areArraysEqual723([1, 2, 2], [1, 2, 3])); // false
 
-
 // 724. Find the Longest Common Substring
 // Example: "javascript", "typescript"
 // Expected Output: "script"
@@ -2305,7 +2193,6 @@ const longestCommonSubstring724 = (str1_724, str2_724) => {
 
 console.log(longestCommonSubstring724("javascript", "typescript")); // "script"
 
-
 // 725. Move All Zeros to the End
 // Example: [0, 1, 0, 3, 12]
 // Expected Output: [1, 3, 12, 0, 0]
@@ -2318,7 +2205,6 @@ const moveZerosToEnd725 = (numbers725) => {
 };
 
 console.log(moveZerosToEnd725([0, 1, 0, 3, 12])); // [1, 3, 12, 0, 0]
-
 
 // 726. Find All Pairs with a Given Sum
 // Example: [1, 5, 7, -1, 5], target = 6
@@ -2344,7 +2230,6 @@ const findPairsWithSum726 = (numbers726, target726) => {
 console.log(findPairsWithSum726([1, 5, 7, -1, 5], 6));
 // [[1, 5], [7, -1], [1, 5]]
 
-
 // 727. Find the Longest Word in a Sentence
 // Example: "I am learning JavaScript programming"
 // Expected Output: "programming"
@@ -2367,7 +2252,6 @@ const findLongestWord727 = (sentence727) => {
 console.log(findLongestWord727("I am learning JavaScript programming"));
 // "programming"
 
-
 // 728. Rotate an Array to the Left by K Positions
 // Example: [1, 2, 3, 4, 5], k = 2
 // Expected Output: [3, 4, 5, 1, 2]
@@ -2388,7 +2272,6 @@ const rotateArrayLeft728 = (numbers728, k728) => {
 
 console.log(rotateArrayLeft728([1, 2, 3, 4, 5], 2));
 // [3, 4, 5, 1, 2]
-
 
 // 729. Find the Intersection of Two Arrays Including Duplicates
 // Example: [1, 2, 2, 3], [2, 2, 4]
@@ -2412,10 +2295,7 @@ const intersectionWithDuplicates729 = (arr1_729, arr2_729) => {
   return result729;
 };
 
-console.log(
-  intersectionWithDuplicates729([1, 2, 2, 3], [2, 2, 4])
-); // [2, 2]
-
+console.log(intersectionWithDuplicates729([1, 2, 2, 3], [2, 2, 4])); // [2, 2]
 
 // 730. Find the Maximum Sum of a Circular Subarray
 // Example: [5, -3, 5]
@@ -2450,8 +2330,6 @@ const maxCircularSubarraySum730 = (numbers730) => {
 console.log(maxCircularSubarraySum730([5, -3, 5])); // 10
 console.log(maxCircularSubarraySum730([-3, -2, -5])); // -2
 
-
-
 // 731. Find the First Non-Repeating Character in a String
 // Example: "aabbcdd"
 // Expected Output: "c"
@@ -2474,7 +2352,6 @@ const firstNonRepeatingChar731 = (str731) => {
 
 console.log(firstNonRepeatingChar731("aabbcdd")); // "c"
 
-
 // 732. Find the Maximum Product of Three Numbers
 // Example: [1, 10, -5, 1, -100]
 // Expected Output: 5000
@@ -2492,16 +2369,12 @@ const maximumProductOfThree732 = (numbers732) => {
     sorted732[length732 - 2] *
     sorted732[length732 - 3];
 
-  const productB732 =
-    sorted732[0] *
-    sorted732[1] *
-    sorted732[length732 - 1];
+  const productB732 = sorted732[0] * sorted732[1] * sorted732[length732 - 1];
 
   return Math.max(productA732, productB732);
 };
 
 console.log(maximumProductOfThree732([1, 10, -5, 1, -100])); // 5000
-
 
 // 733. Check Whether a String Is a Rotation of Another String
 // Example: "waterbottle", "erbottlewat"
@@ -2516,7 +2389,6 @@ const isStringRotation733 = (str1_733, str2_733) => {
 };
 
 console.log(isStringRotation733("waterbottle", "erbottlewat")); // true
-
 
 // 734. Find the Missing Ranges in a Sorted Array
 // Example: [0, 1, 3, 50, 75], lower = 0, upper = 99
@@ -2535,7 +2407,7 @@ const findMissingRanges734 = (numbers734, lower734, upper734) => {
       const end734 = current734 - 1;
 
       result734.push(
-        start734 === end734 ? `${start734}` : `${start734}->${end734}`
+        start734 === end734 ? `${start734}` : `${start734}->${end734}`,
       );
     }
 
@@ -2547,7 +2419,6 @@ const findMissingRanges734 = (numbers734, lower734, upper734) => {
 
 console.log(findMissingRanges734([0, 1, 3, 50, 75], 0, 99));
 // ["2", "4->49", "51->74", "76->99"]
-
 
 // 735. Find the Minimum Difference Between Two Elements
 // Example: [8, 1, 5, 12, 3]
@@ -2572,7 +2443,6 @@ const minimumDifference735 = (numbers735) => {
 
 console.log(minimumDifference735([8, 1, 5, 12, 3])); // 2
 
-
 // 736. Group Anagrams Together
 // Example: ["eat", "tea", "tan", "ate", "nat", "bat"]
 // Expected Output: [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]
@@ -2593,11 +2463,8 @@ const groupAnagrams736 = (words736) => {
   return Object.values(groups736);
 };
 
-console.log(
-  groupAnagrams736(["eat", "tea", "tan", "ate", "nat", "bat"])
-);
+console.log(groupAnagrams736(["eat", "tea", "tan", "ate", "nat", "bat"]));
 // [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]
-
 
 // 737. Find the Longest Increasing Contiguous Subarray
 // Example: [1, 2, 3, 2, 4, 5, 6, 1]
@@ -2629,7 +2496,6 @@ const longestIncreasingContiguous737 = (numbers737) => {
 console.log(longestIncreasingContiguous737([1, 2, 3, 2, 4, 5, 6, 1]));
 // [2, 4, 5, 6]
 
-
 // 738. Find the Majority Element Using Hash Map
 // Example: [2, 2, 1, 1, 2, 2, 2]
 // Expected Output: 2
@@ -2651,7 +2517,6 @@ const findMajorityElement738 = (numbers738) => {
 
 console.log(findMajorityElement738([2, 2, 1, 1, 2, 2, 2])); // 2
 
-
 // 739. Find the Maximum Depth of a Nested Object
 // Example: { a: { b: { c: 1 } }, d: 2 }
 // Expected Output: 3
@@ -2666,16 +2531,13 @@ const maximumObjectDepth739 = (object739) => {
   }
 
   const depths739 = Object.values(object739).map((value739) =>
-    maximumObjectDepth739(value739)
+    maximumObjectDepth739(value739),
   );
 
   return 1 + Math.max(0, ...depths739);
 };
 
-console.log(
-  maximumObjectDepth739({ a: { b: { c: 1 } }, d: 2 })
-); // 3
-
+console.log(maximumObjectDepth739({ a: { b: { c: 1 } }, d: 2 })); // 3
 
 // 740. Find the Minimum Number of Jumps to Reach the End
 // Example: [2, 3, 1, 1, 4]
@@ -2697,10 +2559,7 @@ const minimumJumps740 = (numbers740) => {
       return -1;
     }
 
-    farthest740 = Math.max(
-      farthest740,
-      i740 + numbers740[i740]
-    );
+    farthest740 = Math.max(farthest740, i740 + numbers740[i740]);
 
     if (i740 === currentEnd740) {
       if (farthest740 === currentEnd740) {
@@ -2722,8 +2581,6 @@ const minimumJumps740 = (numbers740) => {
 console.log(minimumJumps740([2, 3, 1, 1, 4])); // 2
 console.log(minimumJumps740([3, 2, 1, 0, 4])); // -1
 
-
-
 // 741. Find the First Duplicate Number
 // Example: [2, 1, 3, 5, 3, 2]
 // Expected Output: 3
@@ -2743,7 +2600,6 @@ const firstDuplicate741 = (numbers741) => {
 };
 
 console.log(firstDuplicate741([2, 1, 3, 5, 3, 2])); // 3
-
 
 // 742. Find the Longest Word Without Repeating Characters
 // Example: ["hello", "world", "javascript", "cat"]
@@ -2769,7 +2625,6 @@ const longestUniqueWord742 = (words742) => {
 console.log(longestUniqueWord742(["hello", "world", "javascript", "cat"]));
 // "world"
 
-
 // 743. Find the Difference Between Two Arrays
 // Example: [1, 2, 3, 4], [3, 4, 5, 6]
 // Expected Output: { onlyInFirst: [1, 2], onlyInSecond: [5, 6] }
@@ -2786,7 +2641,6 @@ const arrayDifference743 = (arr1_743, arr2_743) => {
 
 console.log(arrayDifference743([1, 2, 3, 4], [3, 4, 5, 6]));
 // { onlyInFirst: [1, 2], onlyInSecond: [5, 6] }
-
 
 // 744. Find the Longest Consecutive Sequence
 // Example: [100, 4, 200, 1, 3, 2]
@@ -2816,7 +2670,6 @@ const longestConsecutiveSequence744 = (numbers744) => {
 console.log(longestConsecutiveSequence744([100, 4, 200, 1, 3, 2]));
 // 4
 
-
 // 745. Check Whether a String Has All Unique Characters
 // Example: "developer"
 // Expected Output: false
@@ -2827,7 +2680,6 @@ const hasAllUniqueCharacters745 = (str745) => {
 
 console.log(hasAllUniqueCharacters745("developer")); // false
 console.log(hasAllUniqueCharacters745("world")); // true
-
 
 // 746. Find the Top K Frequent Numbers
 // Example: [1, 1, 1, 2, 2, 3], k = 2
@@ -2850,7 +2702,6 @@ const topKFrequentNumbers746 = (numbers746, k746) => {
 
 console.log(topKFrequentNumbers746([1, 1, 1, 2, 2, 3], 2));
 // [1, 2]
-
 
 // 747. Find the Maximum Difference Between Two Elements
 // The larger element must appear after the smaller element.
@@ -2875,7 +2726,6 @@ const maximumDifference747 = (numbers747) => {
 
 console.log(maximumDifference747([7, 1, 5, 3, 6, 4])); // 5
 
-
 // 748. Find the First Missing Positive Integer
 // Example: [3, 4, -1, 1]
 // Expected Output: 2
@@ -2893,7 +2743,6 @@ const firstMissingPositive748 = (numbers748) => {
 };
 
 console.log(firstMissingPositive748([3, 4, -1, 1])); // 2
-
 
 // 749. Merge Overlapping Intervals
 // Example: [[1, 3], [2, 6], [8, 10], [9, 12]]
@@ -2924,9 +2773,15 @@ const mergeIntervals749 = (intervals749) => {
   return merged749;
 };
 
-console.log(mergeIntervals749([[1, 3], [2, 6], [8, 10], [9, 12]]));
+console.log(
+  mergeIntervals749([
+    [1, 3],
+    [2, 6],
+    [8, 10],
+    [9, 12],
+  ]),
+);
 // [[1, 6], [8, 12]]
-
 
 // 750. Find the Maximum Subarray Sum of Size K
 // Example: [2, 1, 5, 1, 3, 2], k = 3
@@ -2956,7 +2811,6 @@ const maximumSubarraySum750 = (numbers750, k750) => {
 
 console.log(maximumSubarraySum750([2, 1, 5, 1, 3, 2], 3)); // 9
 
-
 // 751. Find the Longest Subarray with Equal 0s and 1s
 // Example: [0, 1, 0, 0, 1, 1, 0]
 // Expected Output: 6
@@ -2975,7 +2829,7 @@ const longestEqualZeroOne751 = (numbers751) => {
     if (firstSeen751.has(balance751)) {
       maximumLength751 = Math.max(
         maximumLength751,
-        i751 - firstSeen751.get(balance751)
+        i751 - firstSeen751.get(balance751),
       );
     } else {
       firstSeen751.set(balance751, i751);
@@ -2986,7 +2840,6 @@ const longestEqualZeroOne751 = (numbers751) => {
 };
 
 console.log(longestEqualZeroOne751([0, 1, 0, 0, 1, 1, 0])); // 6
-
 
 // 752. Find the Minimum Window Substring
 // Example: str = "ADOBECODEBANC", target = "ABC"
@@ -3015,8 +2868,7 @@ const minimumWindowSubstring752 = (str752, target752) => {
       required752--;
     }
 
-    frequency752[rightChar752] =
-      (frequency752[rightChar752] || 0) - 1;
+    frequency752[rightChar752] = (frequency752[rightChar752] || 0) - 1;
 
     while (required752 === 0) {
       const currentLength752 = right752 - left752 + 1;
@@ -3045,7 +2897,6 @@ const minimumWindowSubstring752 = (str752, target752) => {
 
 console.log(minimumWindowSubstring752("ADOBECODEBANC", "ABC")); // "BANC"
 
-
 // 753. Find the Product of the Two Largest Distinct Numbers
 // Example: [10, 5, 10, 8, 3]
 // Expected Output: 80
@@ -3058,10 +2909,7 @@ const productOfTwoLargestDistinct753 = (numbers753) => {
     if (number753 > largest753) {
       secondLargest753 = largest753;
       largest753 = number753;
-    } else if (
-      number753 > secondLargest753 &&
-      number753 !== largest753
-    ) {
+    } else if (number753 > secondLargest753 && number753 !== largest753) {
       secondLargest753 = number753;
     }
   }
@@ -3074,7 +2922,6 @@ const productOfTwoLargestDistinct753 = (numbers753) => {
 };
 
 console.log(productOfTwoLargestDistinct753([10, 5, 10, 8, 3])); // 80
-
 
 // 754. Sort an Array of Objects by Multiple Properties
 // Example: [
@@ -3104,9 +2951,8 @@ console.log(
     { name: "Rahim", age: 25 },
     { name: "Karim", age: 20 },
     { name: "Abir", age: 25 },
-  ])
+  ]),
 );
-
 
 // 755. Find All Unique Triplets That Sum to Zero
 // Example: [-1, 0, 1, 2, -1, -4]
@@ -3125,8 +2971,7 @@ const threeSum755 = (numbers755) => {
     let right755 = sorted755.length - 1;
 
     while (left755 < right755) {
-      const sum755 =
-        sorted755[i755] + sorted755[left755] + sorted755[right755];
+      const sum755 = sorted755[i755] + sorted755[left755] + sorted755[right755];
 
       if (sum755 === 0) {
         result755.push([
@@ -3165,7 +3010,6 @@ const threeSum755 = (numbers755) => {
 console.log(threeSum755([-1, 0, 1, 2, -1, -4]));
 // [[-1, -1, 2], [-1, 0, 1]]
 
-
 // 756. Find the Longest Valid Parentheses Substring
 // Example: "(()())"
 // Expected Output: 6
@@ -3185,7 +3029,7 @@ const longestValidParentheses756 = (str756) => {
       } else {
         maximumLength756 = Math.max(
           maximumLength756,
-          i756 - stack756[stack756.length - 1]
+          i756 - stack756[stack756.length - 1],
         );
       }
     }
@@ -3196,7 +3040,6 @@ const longestValidParentheses756 = (str756) => {
 
 console.log(longestValidParentheses756("(()())")); // 6
 console.log(longestValidParentheses756(")()())")); // 4
-
 
 // 757. Find the Maximum Profit from Multiple Stock Transactions
 // Example: [7, 1, 5, 3, 6, 4]
@@ -3217,7 +3060,6 @@ const maximumStockProfit757 = (prices757) => {
 
 console.log(maximumStockProfit757([7, 1, 5, 3, 6, 4])); // 7
 
-
 // 758. Find the Kth Largest Element Without Sorting
 // Example: [3, 2, 1, 5, 6, 4], k = 2
 // Expected Output: 5
@@ -3230,10 +3072,7 @@ const kthLargestElement758 = (numbers758, k758) => {
   const heap758 = [];
 
   const swap758 = (i758, j758) => {
-    [heap758[i758], heap758[j758]] = [
-      heap758[j758],
-      heap758[i758],
-    ];
+    [heap758[i758], heap758[j758]] = [heap758[j758], heap758[i758]];
   };
 
   const heapify758 = (index758) => {
@@ -3241,17 +3080,11 @@ const kthLargestElement758 = (numbers758, k758) => {
     const left758 = 2 * index758 + 1;
     const right758 = 2 * index758 + 2;
 
-    if (
-      left758 < heap758.length &&
-      heap758[left758] > heap758[largest758]
-    ) {
+    if (left758 < heap758.length && heap758[left758] > heap758[largest758]) {
       largest758 = left758;
     }
 
-    if (
-      right758 < heap758.length &&
-      heap758[right758] > heap758[largest758]
-    ) {
+    if (right758 < heap758.length && heap758[right758] > heap758[largest758]) {
       largest758 = right758;
     }
 
@@ -3287,7 +3120,6 @@ const kthLargestElement758 = (numbers758, k758) => {
 };
 
 console.log(kthLargestElement758([3, 2, 1, 5, 6, 4], 2)); // 5
-
 
 // 759. Find the Number of Islands in a 2D Grid
 // 1 represents land and 0 represents water.
@@ -3343,9 +3175,8 @@ console.log(
     [1, 1, 0],
     [0, 1, 0],
     [1, 0, 1],
-  ])
+  ]),
 ); // 3
-
 
 // 760. Find the Minimum Path Sum in a Grid
 // You can only move right or down.
@@ -3373,8 +3204,7 @@ const minimumPathSum760 = (grid760) => {
         dp760[col760] += grid760[row760][col760];
       } else {
         dp760[col760] =
-          Math.min(dp760[col760], dp760[col760 - 1]) +
-          grid760[row760][col760];
+          Math.min(dp760[col760], dp760[col760 - 1]) + grid760[row760][col760];
       }
     }
   }
@@ -3387,9 +3217,8 @@ console.log(
     [1, 3, 1],
     [1, 5, 1],
     [4, 2, 1],
-  ])
+  ]),
 ); // 7
-
 
 // 761. Search for an Element in a Rotated Sorted Array
 // Example: numbers = [4, 5, 6, 7, 0, 1, 2], target = 0
@@ -3434,7 +3263,6 @@ const searchRotatedArray761 = (numbers761, target761) => {
 console.log(searchRotatedArray761([4, 5, 6, 7, 0, 1, 2], 0)); // 4
 console.log(searchRotatedArray761([4, 5, 6, 7, 0, 1, 2], 3)); // -1
 
-
 // 762. Generate All Possible Subsets of an Array
 // Example: [1, 2]
 // Expected Output: [[], [1], [1, 2], [2]]
@@ -3465,7 +3293,6 @@ const generateSubsets762 = (numbers762) => {
 console.log(generateSubsets762([1, 2]));
 // [[], [2], [1], [1, 2]]
 
-
 // 763. Find the Number of Ways to Climb Stairs
 // You can climb either 1 or 2 steps at a time.
 // Example: n = 5
@@ -3491,7 +3318,6 @@ const countStairWays763 = (n763) => {
 
 console.log(countStairWays763(5)); // 8
 
-
 // 764. Find the Lowest Common Ancestor in a Binary Search Tree
 // Example:
 //       6
@@ -3509,10 +3335,7 @@ const lowestCommonAncestor764 = (root764, p764, q764) => {
   while (current764 !== null) {
     if (p764 < current764.value && q764 < current764.value) {
       current764 = current764.left;
-    } else if (
-      p764 > current764.value &&
-      q764 > current764.value
-    ) {
+    } else if (p764 > current764.value && q764 > current764.value) {
       current764 = current764.right;
     } else {
       return current764.value;
@@ -3538,7 +3361,6 @@ const tree764 = {
 
 console.log(lowestCommonAncestor764(tree764, 2, 8)); // 6
 
-
 // 765. Find All Permutations of an Array
 // Example: [1, 2, 3]
 // Expected Output: All 6 possible arrangements
@@ -3553,10 +3375,7 @@ const generatePermutations765 = (numbers765) => {
     }
 
     for (let i765 = 0; i765 < remaining765.length; i765++) {
-      const nextCurrent765 = [
-        ...current765,
-        remaining765[i765],
-      ];
+      const nextCurrent765 = [...current765, remaining765[i765]];
 
       const nextRemaining765 = [
         ...remaining765.slice(0, i765),
@@ -3578,7 +3397,6 @@ console.log(generatePermutations765([1, 2, 3]));
 //   [2, 1, 3], [2, 3, 1],
 //   [3, 1, 2], [3, 2, 1]
 // ]
-
 
 // 766. Find the Shortest Path in an Unweighted Graph
 // Example:
@@ -3625,7 +3443,6 @@ const graph766 = {
 
 console.log(shortestPath766(graph766, "A", "E"));
 // ["A", "B", "D", "E"]
-
 
 // 767. Check Whether a Binary Tree Is Height-Balanced
 // A tree is balanced if the height difference between
@@ -3678,7 +3495,6 @@ const tree767 = {
 
 console.log(isBalancedTree767(tree767)); // true
 
-
 // 768. Find the Minimum Number of Coins for a Target Amount
 // Each coin can be used unlimited times.
 // Example: coins = [1, 2, 5], amount = 11
@@ -3694,7 +3510,7 @@ const minimumCoins768 = (coins768, amount768) => {
       if (coin768 <= current768) {
         dp768[current768] = Math.min(
           dp768[current768],
-          dp768[current768 - coin768] + 1
+          dp768[current768 - coin768] + 1,
         );
       }
     }
@@ -3704,7 +3520,6 @@ const minimumCoins768 = (coins768, amount768) => {
 };
 
 console.log(minimumCoins768([1, 2, 5], 11)); // 3
-
 
 // 769. Find the Maximum Width of a Binary Tree
 // Width means the maximum number of nodes at any level.
@@ -3760,7 +3575,6 @@ const tree769 = {
 
 console.log(maximumTreeWidth769(tree769)); // 3
 
-
 // 770. Find the Longest Palindromic Subsequence
 // Example: "bbbab"
 // Expected Output: 4
@@ -3773,9 +3587,8 @@ const longestPalindromicSubsequence770 = (str770) => {
     return 0;
   }
 
-  const dp770 = Array.from(
-    { length: length770 },
-    () => Array(length770).fill(0)
+  const dp770 = Array.from({ length: length770 }, () =>
+    Array(length770).fill(0),
   );
 
   for (let i770 = length770 - 1; i770 >= 0; i770--) {
@@ -3787,7 +3600,7 @@ const longestPalindromicSubsequence770 = (str770) => {
       } else {
         dp770[i770][j770] = Math.max(
           dp770[i770 + 1][j770],
-          dp770[i770][j770 - 1]
+          dp770[i770][j770 - 1],
         );
       }
     }
@@ -3797,7 +3610,6 @@ const longestPalindromicSubsequence770 = (str770) => {
 };
 
 console.log(longestPalindromicSubsequence770("bbbab")); // 4
-
 
 // 771. Find the First Missing Number in a Sorted Array
 // Example: [1, 2, 3, 5, 6]
@@ -3821,7 +3633,6 @@ const firstMissingSorted771 = (numbers771) => {
 };
 
 console.log(firstMissingSorted771([1, 2, 3, 5, 6])); // 4
-
 
 // 772. Convert a Roman Numeral to an Integer
 // Example: "MCMXCIV"
@@ -3856,7 +3667,6 @@ const romanToInteger772 = (roman772) => {
 
 console.log(romanToInteger772("MCMXCIV")); // 1994
 
-
 // 773. Find the Maximum Sum of a Non-Adjacent Subsequence
 // You cannot select two neighboring elements.
 // Example: [2, 7, 9, 3, 1]
@@ -3868,10 +3678,7 @@ const maximumNonAdjacentSum773 = (numbers773) => {
   let previousOne773 = 0;
 
   for (const number773 of numbers773) {
-    const current773 = Math.max(
-      previousOne773,
-      previousTwo773 + number773
-    );
+    const current773 = Math.max(previousOne773, previousTwo773 + number773);
 
     previousTwo773 = previousOne773;
     previousOne773 = current773;
@@ -3881,7 +3688,6 @@ const maximumNonAdjacentSum773 = (numbers773) => {
 };
 
 console.log(maximumNonAdjacentSum773([2, 7, 9, 3, 1])); // 12
-
 
 // 774. Find the Right Side View of a Binary Tree
 // Example:
@@ -3939,7 +3745,6 @@ const tree774 = {
 
 console.log(rightSideView774(tree774)); // [1, 3, 4]
 
-
 // 775. Generate All Valid Combinations of N Pairs of Parentheses
 // Example: n = 3
 // Expected Output:
@@ -3971,7 +3776,6 @@ const generateParentheses775 = (n775) => {
 console.log(generateParentheses775(3));
 // ["((()))", "(()())", "(())()", "()(())", "()()()"]
 
-
 // 776. Find the Diameter of a Binary Tree
 // Diameter means the longest path between any two nodes.
 // Example:
@@ -3994,10 +3798,7 @@ const diameterOfBinaryTree776 = (root776) => {
     const leftHeight776 = getHeight776(node776.left);
     const rightHeight776 = getHeight776(node776.right);
 
-    diameter776 = Math.max(
-      diameter776,
-      leftHeight776 + rightHeight776
-    );
+    diameter776 = Math.max(diameter776, leftHeight776 + rightHeight776);
 
     return 1 + Math.max(leftHeight776, rightHeight776);
   };
@@ -4019,7 +3820,6 @@ const tree776 = {
 
 console.log(diameterOfBinaryTree776(tree776)); // 3
 
-
 // 777. Find the Number of Connected Components in an Undirected Graph
 // Example:
 // n = 5
@@ -4027,10 +3827,7 @@ console.log(diameterOfBinaryTree776(tree776)); // 3
 // Expected Output: 2
 
 const countComponents777 = (n777, edges777) => {
-  const graph777 = Array.from(
-    { length: n777 },
-    () => []
-  );
+  const graph777 = Array.from({ length: n777 }, () => []);
 
   for (const [nodeA777, nodeB777] of edges777) {
     graph777[nodeA777].push(nodeB777);
@@ -4061,9 +3858,12 @@ const countComponents777 = (n777, edges777) => {
 };
 
 console.log(
-  countComponents777(5, [[0, 1], [1, 2], [3, 4]])
+  countComponents777(5, [
+    [0, 1],
+    [1, 2],
+    [3, 4],
+  ]),
 ); // 2
-
 
 // 778. Find the Longest Arithmetic Subsequence
 // An arithmetic subsequence has a constant difference.
@@ -4077,10 +3877,7 @@ const longestArithmeticSubsequence778 = (numbers778) => {
     return length778;
   }
 
-  const dp778 = Array.from(
-    { length: length778 },
-    () => new Map()
-  );
+  const dp778 = Array.from({ length: length778 }, () => new Map());
 
   let maximum778 = 2;
 
@@ -4088,8 +3885,7 @@ const longestArithmeticSubsequence778 = (numbers778) => {
     for (let j778 = 0; j778 < i778; j778++) {
       const difference778 = numbers778[i778] - numbers778[j778];
 
-      const currentLength778 =
-        (dp778[j778].get(difference778) || 1) + 1;
+      const currentLength778 = (dp778[j778].get(difference778) || 1) + 1;
 
       dp778[i778].set(difference778, currentLength778);
 
@@ -4103,7 +3899,6 @@ const longestArithmeticSubsequence778 = (numbers778) => {
 console.log(longestArithmeticSubsequence778([3, 6, 9, 12])); // 4
 console.log(longestArithmeticSubsequence778([9, 4, 7, 2, 10])); // 3
 
-
 // 779. Find the Minimum Number of Deletions to Make Two Strings Equal
 // Example: str1 = "sea", str2 = "eat"
 // Expected Output: 2
@@ -4113,9 +3908,8 @@ const minimumDeletionsToEqual779 = (str1_779, str2_779) => {
   const length1_779 = str1_779.length;
   const length2_779 = str2_779.length;
 
-  const dp779 = Array.from(
-    { length: length1_779 + 1 },
-    () => Array(length2_779 + 1).fill(0)
+  const dp779 = Array.from({ length: length1_779 + 1 }, () =>
+    Array(length2_779 + 1).fill(0),
   );
 
   for (let i779 = 1; i779 <= length1_779; i779++) {
@@ -4125,24 +3919,18 @@ const minimumDeletionsToEqual779 = (str1_779, str2_779) => {
       } else {
         dp779[i779][j779] = Math.max(
           dp779[i779 - 1][j779],
-          dp779[i779][j779 - 1]
+          dp779[i779][j779 - 1],
         );
       }
     }
   }
 
-  const longestCommonSubsequence779 =
-    dp779[length1_779][length2_779];
+  const longestCommonSubsequence779 = dp779[length1_779][length2_779];
 
-  return (
-    length1_779 +
-    length2_779 -
-    2 * longestCommonSubsequence779
-  );
+  return length1_779 + length2_779 - 2 * longestCommonSubsequence779;
 };
 
 console.log(minimumDeletionsToEqual779("sea", "eat")); // 2
-
 
 // 780. Find the Maximum Length of a Chain of Pairs
 // A pair [a, b] can follow [c, d] if b < c.
@@ -4150,9 +3938,7 @@ console.log(minimumDeletionsToEqual779("sea", "eat")); // 2
 // Expected Output: 2
 
 const maximumPairChain780 = (pairs780) => {
-  const sorted780 = [...pairs780].sort(
-    (a780, b780) => a780[1] - b780[1]
-  );
+  const sorted780 = [...pairs780].sort((a780, b780) => a780[1] - b780[1]);
 
   let count780 = 0;
   let previousEnd780 = -Infinity;
@@ -4168,9 +3954,12 @@ const maximumPairChain780 = (pairs780) => {
 };
 
 console.log(
-  maximumPairChain780([[1, 2], [2, 3], [3, 4]])
+  maximumPairChain780([
+    [1, 2],
+    [2, 3],
+    [3, 4],
+  ]),
 ); // 2
-
 
 // 781. Find the Median of Two Sorted Arrays
 // Example: [1, 3], [2]
@@ -4178,7 +3967,7 @@ console.log(
 
 const medianOfTwoSortedArrays781 = (arr1_781, arr2_781) => {
   const merged781 = [...arr1_781, ...arr2_781].sort(
-    (a781, b781) => a781 - b781
+    (a781, b781) => a781 - b781,
   );
 
   const middle781 = Math.floor(merged781.length / 2);
@@ -4188,9 +3977,7 @@ const medianOfTwoSortedArrays781 = (arr1_781, arr2_781) => {
   }
 
   if (merged781.length % 2 === 0) {
-    return (
-      (merged781[middle781 - 1] + merged781[middle781]) / 2
-    );
+    return (merged781[middle781 - 1] + merged781[middle781]) / 2;
   }
 
   return merged781[middle781];
@@ -4198,7 +3985,6 @@ const medianOfTwoSortedArrays781 = (arr1_781, arr2_781) => {
 
 console.log(medianOfTwoSortedArrays781([1, 3], [2])); // 2
 console.log(medianOfTwoSortedArrays781([1, 2], [3, 4])); // 2.5
-
 
 // 782. Find the Next Greater Element for Every Array Element
 // Example: [4, 5, 2, 10, 8]
@@ -4226,7 +4012,6 @@ const nextGreaterElements782 = (numbers782) => {
 console.log(nextGreaterElements782([4, 5, 2, 10, 8]));
 // [5, 10, 10, -1, -1]
 
-
 // 783. Find the Maximum Rectangle Area in a Histogram
 // Example: [2, 1, 5, 6, 2, 3]
 // Expected Output: 10
@@ -4236,8 +4021,7 @@ const largestRectangleArea783 = (heights783) => {
   let maximumArea783 = 0;
 
   for (let i783 = 0; i783 <= heights783.length; i783++) {
-    const currentHeight783 =
-      i783 === heights783.length ? 0 : heights783[i783];
+    const currentHeight783 = i783 === heights783.length ? 0 : heights783[i783];
 
     while (
       stack783.length > 0 &&
@@ -4246,14 +4030,9 @@ const largestRectangleArea783 = (heights783) => {
       const height783 = heights783[stack783.pop()];
 
       const width783 =
-        stack783.length === 0
-          ? i783
-          : i783 - stack783[stack783.length - 1] - 1;
+        stack783.length === 0 ? i783 : i783 - stack783[stack783.length - 1] - 1;
 
-      maximumArea783 = Math.max(
-        maximumArea783,
-        height783 * width783
-      );
+      maximumArea783 = Math.max(maximumArea783, height783 * width783);
     }
 
     stack783.push(i783);
@@ -4263,7 +4042,6 @@ const largestRectangleArea783 = (heights783) => {
 };
 
 console.log(largestRectangleArea783([2, 1, 5, 6, 2, 3])); // 10
-
 
 // 784. Find the Shortest Distance Between Two Words
 // Example: ["practice", "makes", "perfect", "coding", "makes"]
@@ -4287,7 +4065,7 @@ const shortestWordDistance784 = (words784, word1_784, word2_784) => {
     if (index1_784 !== -1 && index2_784 !== -1) {
       minimumDistance784 = Math.min(
         minimumDistance784,
-        Math.abs(index1_784 - index2_784)
+        Math.abs(index1_784 - index2_784),
       );
     }
   }
@@ -4299,10 +4077,9 @@ console.log(
   shortestWordDistance784(
     ["practice", "makes", "perfect", "coding", "makes"],
     "coding",
-    "practice"
-  )
+    "practice",
+  ),
 ); // 3
-
 
 // 785. Find the Minimum Number of Platforms Required
 // Example:
@@ -4315,12 +4092,10 @@ const minimumPlatforms785 = (arrivals785, departures785) => {
     return 0;
   }
 
-  const sortedArrivals785 = [...arrivals785].sort(
-    (a785, b785) => a785 - b785
-  );
+  const sortedArrivals785 = [...arrivals785].sort((a785, b785) => a785 - b785);
 
   const sortedDepartures785 = [...departures785].sort(
-    (a785, b785) => a785 - b785
+    (a785, b785) => a785 - b785,
   );
 
   let arrivalIndex785 = 1;
@@ -4341,10 +4116,7 @@ const minimumPlatforms785 = (arrivals785, departures785) => {
       departureIndex785++;
     }
 
-    maximumPlatforms785 = Math.max(
-      maximumPlatforms785,
-      platforms785
-    );
+    maximumPlatforms785 = Math.max(maximumPlatforms785, platforms785);
   }
 
   return maximumPlatforms785;
@@ -4353,10 +4125,9 @@ const minimumPlatforms785 = (arrivals785, departures785) => {
 console.log(
   minimumPlatforms785(
     [900, 940, 950, 1100, 1500, 1800],
-    [910, 1200, 1120, 1130, 1900, 2000]
-  )
+    [910, 1200, 1120, 1130, 1900, 2000],
+  ),
 ); // 3
-
 
 // 786. Find the Minimum Number of Refueling Stops
 // Example:
@@ -4375,7 +4146,7 @@ const minimumRefuelStops786 = (target786, startFuel786, stations786) => {
       if (fuel786[stops786] >= position786) {
         fuel786[stops786 + 1] = Math.max(
           fuel786[stops786 + 1],
-          fuel786[stops786] + capacity786
+          fuel786[stops786] + capacity786,
         );
       }
     }
@@ -4391,13 +4162,13 @@ const minimumRefuelStops786 = (target786, startFuel786, stations786) => {
 };
 
 console.log(
-  minimumRefuelStops786(
-    100,
-    10,
-    [[10, 60], [20, 30], [30, 30], [60, 40]]
-  )
+  minimumRefuelStops786(100, 10, [
+    [10, 60],
+    [20, 30],
+    [30, 30],
+    [60, 40],
+  ]),
 ); // 2
-
 
 // 787. Find the Minimum Edit Distance Between Two Strings
 // Operations allowed: Insert, Delete, Replace.
@@ -4408,10 +4179,7 @@ const editDistance787 = (word1_787, word2_787) => {
   const rows787 = word1_787.length + 1;
   const cols787 = word2_787.length + 1;
 
-  const dp787 = Array.from(
-    { length: rows787 },
-    () => Array(cols787).fill(0)
-  );
+  const dp787 = Array.from({ length: rows787 }, () => Array(cols787).fill(0));
 
   for (let i787 = 0; i787 < rows787; i787++) {
     dp787[i787][0] = i787;
@@ -4429,9 +4197,9 @@ const editDistance787 = (word1_787, word2_787) => {
         dp787[i787][j787] =
           1 +
           Math.min(
-            dp787[i787 - 1][j787],     // Delete
-            dp787[i787][j787 - 1],     // Insert
-            dp787[i787 - 1][j787 - 1]  // Replace
+            dp787[i787 - 1][j787], // Delete
+            dp787[i787][j787 - 1], // Insert
+            dp787[i787 - 1][j787 - 1], // Replace
           );
       }
     }
@@ -4441,7 +4209,6 @@ const editDistance787 = (word1_787, word2_787) => {
 };
 
 console.log(editDistance787("horse", "ros")); // 3
-
 
 // 788. Find the Maximum Sum Rectangle in a 2D Matrix
 // Example:
@@ -4476,7 +4243,7 @@ const maximumSumRectangle788 = (matrix788) => {
       for (let row788 = 1; row788 < rows788; row788++) {
         currentSum788 = Math.max(
           rowSums788[row788],
-          currentSum788 + rowSums788[row788]
+          currentSum788 + rowSums788[row788],
         );
 
         bestSum788 = Math.max(bestSum788, currentSum788);
@@ -4494,9 +4261,8 @@ console.log(
     [1, 2, -1],
     [-3, 4, 5],
     [2, -1, 3],
-  ])
+  ]),
 ); // 13
-
 
 // 789. Find the Lexicographically Smallest String After Removing K Characters
 // Example: str = "cbacd", k = 2
@@ -4529,7 +4295,6 @@ const smallestStringAfterRemoving789 = (str789, k789) => {
 
 console.log(smallestStringAfterRemoving789("cbacd", 2)); // "acd"
 
-
 // 790. Find the Maximum XOR of Two Numbers in an Array
 // Example: [3, 10, 5, 25, 2, 8]
 // Expected Output: 28
@@ -4540,10 +4305,10 @@ const maximumXOR790 = (numbers790) => {
   let mask790 = 0;
 
   for (let bit790 = 31; bit790 >= 0; bit790--) {
-    mask790 |= (1 << bit790);
+    mask790 |= 1 << bit790;
 
     const prefixes790 = new Set(
-      numbers790.map((number790) => number790 & mask790)
+      numbers790.map((number790) => number790 & mask790),
     );
 
     const candidate790 = maximum790 | (1 << bit790);
@@ -4561,11 +4326,9 @@ const maximumXOR790 = (numbers790) => {
 
 console.log(maximumXOR790([3, 10, 5, 25, 2, 8])); // 28
 
-
 /* =====================================================
    JavaScript Daily Challenges: 791–800
    ===================================================== */
-
 
 /* =====================================================
    Challenge 791: Implement a Trie (Prefix Tree)
@@ -4638,10 +4401,9 @@ const trie791 = new Trie791();
 
 trie791.insert("apple");
 
-console.log(trie791.search("apple"));     // true
-console.log(trie791.search("app"));       // false
-console.log(trie791.startsWith("app"));   // true
-
+console.log(trie791.search("apple")); // true
+console.log(trie791.search("app")); // false
+console.log(trie791.startsWith("app")); // true
 
 /* =====================================================
    Challenge 792: Topological Sort
@@ -4663,10 +4425,7 @@ console.log(trie791.startsWith("app"));   // true
    ===================================================== */
 
 function topologicalSort792(nodes792, edges792) {
-  const graph792 = Array.from(
-    { length: nodes792 },
-    () => []
-  );
+  const graph792 = Array.from({ length: nodes792 }, () => []);
 
   const indegree792 = Array(nodes792).fill(0);
 
@@ -4709,12 +4468,11 @@ console.log(
     [0, 1],
     [0, 2],
     [1, 3],
-    [2, 3]
-  ])
+    [2, 3],
+  ]),
 );
 
 // Expected Output: [0, 1, 2, 3]
-
 
 /* =====================================================
    Challenge 793: Check Whether a Graph Is Bipartite
@@ -4742,11 +4500,7 @@ console.log(
 function isBipartite793(graph793) {
   const colors793 = Array(graph793.length).fill(-1);
 
-  for (
-    let start793 = 0;
-    start793 < graph793.length;
-    start793++
-  ) {
+  for (let start793 = 0; start793 < graph793.length; start793++) {
     if (colors793[start793] !== -1) {
       continue;
     }
@@ -4763,9 +4517,7 @@ function isBipartite793(graph793) {
         if (colors793[neighbor793] === -1) {
           colors793[neighbor793] = 1 - colors793[current793];
           queue793.push(neighbor793);
-        } else if (
-          colors793[neighbor793] === colors793[current793]
-        ) {
+        } else if (colors793[neighbor793] === colors793[current793]) {
           return false;
         }
       }
@@ -4780,12 +4532,11 @@ console.log(
     [1, 3],
     [0, 2],
     [1, 3],
-    [0, 2]
-  ])
+    [0, 2],
+  ]),
 );
 
 // Expected Output: true
-
 
 /* =====================================================
    Challenge 794: Kth Smallest Element in a Sorted Matrix
@@ -4814,11 +4565,7 @@ console.log(
 function kthSmallest794(matrix794, k794) {
   const size794 = matrix794.length;
 
-  if (
-    size794 === 0 ||
-    k794 < 1 ||
-    k794 > size794 * size794
-  ) {
+  if (size794 === 0 || k794 < 1 || k794 > size794 * size794) {
     return null;
   }
 
@@ -4826,9 +4573,7 @@ function kthSmallest794(matrix794, k794) {
   let high794 = matrix794[size794 - 1][size794 - 1];
 
   while (low794 < high794) {
-    const mid794 = Math.floor(
-      (low794 + high794) / 2
-    );
+    const mid794 = Math.floor((low794 + high794) / 2);
 
     let count794 = 0;
 
@@ -4838,9 +4583,7 @@ function kthSmallest794(matrix794, k794) {
 
       // Row-তে mid-এর সমান বা ছোট element গণনা।
       while (left794 < right794) {
-        const middle794 = Math.floor(
-          (left794 + right794) / 2
-        );
+        const middle794 = Math.floor((left794 + right794) / 2);
 
         if (row794[middle794] <= mid794) {
           left794 = middle794 + 1;
@@ -4867,14 +4610,13 @@ console.log(
     [
       [1, 5, 9],
       [10, 11, 13],
-      [12, 13, 15]
+      [12, 13, 15],
     ],
-    8
-  )
+    8,
+  ),
 );
 
 // Expected Output: 13
-
 
 /* =====================================================
    Challenge 795: Count Distinct Subsequences
@@ -4902,11 +4644,7 @@ function countSubsequences795(source795, target795) {
   dp795[0] = 1;
 
   for (const char795 of source795) {
-    for (
-      let j795 = target795.length;
-      j795 >= 1;
-      j795--
-    ) {
+    for (let j795 = target795.length; j795 >= 1; j795--) {
       if (char795 === target795[j795 - 1]) {
         dp795[j795] += dp795[j795 - 1];
       }
@@ -4916,12 +4654,9 @@ function countSubsequences795(source795, target795) {
   return dp795[target795.length];
 }
 
-console.log(
-  countSubsequences795("rabbbit", "rabbit")
-);
+console.log(countSubsequences795("rabbbit", "rabbit"));
 
 // Expected Output: 3
-
 
 /* =====================================================
    Challenge 796: Decode Ways
@@ -4947,10 +4682,7 @@ console.log(
    ===================================================== */
 
 function decodeWays796(number796) {
-  if (
-    number796.length === 0 ||
-    number796[0] === "0"
-  ) {
+  if (number796.length === 0 || number796[0] === "0") {
     return 0;
   }
 
@@ -4960,13 +4692,9 @@ function decodeWays796(number796) {
   dp796[1] = 1;
 
   for (let i796 = 2; i796 <= number796.length; i796++) {
-    const oneDigit796 = Number(
-      number796.slice(i796 - 1, i796)
-    );
+    const oneDigit796 = Number(number796.slice(i796 - 1, i796));
 
-    const twoDigits796 = Number(
-      number796.slice(i796 - 2, i796)
-    );
+    const twoDigits796 = Number(number796.slice(i796 - 2, i796));
 
     if (oneDigit796 >= 1 && oneDigit796 <= 9) {
       dp796[i796] += dp796[i796 - 1];
@@ -4981,12 +4709,11 @@ function decodeWays796(number796) {
 }
 
 console.log(decodeWays796("226")); // 3
-console.log(decodeWays796("06"));  // 0
+console.log(decodeWays796("06")); // 0
 
 // Expected Output:
 // 3
 // 0
-
 
 /* =====================================================
    Challenge 797: Minimum Window Subsequence
@@ -5060,18 +4787,12 @@ function minimumWindowSubsequence797(s797, t797) {
 
   return minStart797 === -1
     ? ""
-    : s797.slice(
-        minStart797,
-        minStart797 + minLength797
-      );
+    : s797.slice(minStart797, minStart797 + minLength797);
 }
 
-console.log(
-  minimumWindowSubsequence797("abcdebdde", "bde")
-);
+console.log(minimumWindowSubsequence797("abcdebdde", "bde"));
 
 // Expected Output: "bcde"
-
 
 /* =====================================================
    Challenge 798: Serialize and Deserialize Binary Tree
@@ -5131,7 +4852,7 @@ function deserialize798(data798) {
     const node798 = {
       value: Number(value798),
       left: null,
-      right: null
+      right: null,
     };
 
     node798.left = build798();
@@ -5148,21 +4869,21 @@ const tree798 = {
   left: {
     value: 2,
     left: null,
-    right: null
+    right: null,
   },
   right: {
     value: 3,
     left: {
       value: 4,
       left: null,
-      right: null
+      right: null,
     },
     right: {
       value: 5,
       left: null,
-      right: null
-    }
-  }
+      right: null,
+    },
+  },
 };
 
 const serialized798 = serialize798(tree798);
@@ -5176,7 +4897,6 @@ console.log(restored798.value);
 
 console.log(restored798.right.left.value);
 // Expected: 4
-
 
 /* =====================================================
    Challenge 799: Implement an LRU Cache
@@ -5272,7 +4992,6 @@ console.log(output799);
 
 // Expected Output: [1, -1, -1, 3, 4]
 
-
 /* =====================================================
    Challenge 800: Minimum Cost to Cut a Stick
 
@@ -5298,32 +5017,21 @@ function minCostToCut800(length800, cuts800) {
   const positions800 = [
     0,
     ...cuts800.slice().sort((a800, b800) => a800 - b800),
-    length800
+    length800,
   ];
 
   const size800 = positions800.length;
 
-  const dp800 = Array.from(
-    { length: size800 },
-    () => Array(size800).fill(0)
-  );
+  const dp800 = Array.from({ length: size800 }, () => Array(size800).fill(0));
 
   // gap = দুই boundary-এর মাঝখানে interval size।
   for (let gap800 = 2; gap800 < size800; gap800++) {
-    for (
-      let left800 = 0;
-      left800 + gap800 < size800;
-      left800++
-    ) {
+    for (let left800 = 0; left800 + gap800 < size800; left800++) {
       const right800 = left800 + gap800;
 
       dp800[left800][right800] = Infinity;
 
-      for (
-        let cut800 = left800 + 1;
-        cut800 < right800;
-        cut800++
-      ) {
+      for (let cut800 = left800 + 1; cut800 < right800; cut800++) {
         const currentCost800 =
           positions800[right800] -
           positions800[left800] +
@@ -5332,7 +5040,7 @@ function minCostToCut800(length800, cuts800) {
 
         dp800[left800][right800] = Math.min(
           dp800[left800][right800],
-          currentCost800
+          currentCost800,
         );
       }
 
@@ -5346,17 +5054,13 @@ function minCostToCut800(length800, cuts800) {
   return dp800[0][size800 - 1];
 }
 
-console.log(
-  minCostToCut800(7, [1, 3, 4, 5])
-);
+console.log(minCostToCut800(7, [1, 3, 4, 5]));
 
 // Expected Output: 16
-
 
 /* =====================================================
    JavaScript Daily Challenges: 801–810
    ===================================================== */
-
 
 /* =====================================================
    Challenge 801: Find the Celebrity
@@ -5417,12 +5121,11 @@ console.log(
   findCelebrity801([
     [0, 1, 1],
     [0, 0, 1],
-    [0, 0, 0]
-  ])
+    [0, 0, 0],
+  ]),
 );
 
 // Expected Output: 2
-
 
 /* =====================================================
    Challenge 802: Word Search in a Grid
@@ -5508,14 +5211,13 @@ console.log(
     [
       ["A", "B", "C", "E"],
       ["S", "F", "C", "S"],
-      ["A", "D", "E", "E"]
+      ["A", "D", "E", "E"],
     ],
-    "ABCCED"
-  )
+    "ABCCED",
+  ),
 );
 
 // Expected Output: true
-
 
 /* =====================================================
    Challenge 803: Solve the N-Queens Problem
@@ -5542,10 +5244,7 @@ console.log(
 
 function solveNQueens803(n803) {
   const results803 = [];
-  const board803 = Array.from(
-    { length: n803 },
-    () => Array(n803).fill(".")
-  );
+  const board803 = Array.from({ length: n803 }, () => Array(n803).fill("."));
 
   const columns803 = new Set();
   const diagonals1803 = new Set();
@@ -5553,9 +5252,7 @@ function solveNQueens803(n803) {
 
   function backtrack803(row803) {
     if (row803 === n803) {
-      results803.push(
-        board803.map((row803) => row803.join(""))
-      );
+      results803.push(board803.map((row803) => row803.join("")));
 
       return;
     }
@@ -5601,7 +5298,6 @@ console.log(solveNQueens803(4));
 //   [".Q..", "...Q", "Q...", "..Q."],
 //   ["..Q.", "Q...", "...Q", ".Q.."]
 // ]
-
 
 /* =====================================================
    Challenge 804: Find Median from Data Stream
@@ -5654,20 +5350,14 @@ class BinaryHeap804 {
       const parent804 = Math.floor((index804 - 1) / 2);
 
       if (
-        !this.compare804(
-          this.values804[index804],
-          this.values804[parent804]
-        )
+        !this.compare804(this.values804[index804], this.values804[parent804])
       ) {
         break;
       }
 
-      [
-        this.values804[index804],
-        this.values804[parent804]
-      ] = [
+      [this.values804[index804], this.values804[parent804]] = [
         this.values804[parent804],
-        this.values804[index804]
+        this.values804[index804],
       ];
 
       index804 = parent804;
@@ -5695,20 +5385,14 @@ class BinaryHeap804 {
 
         if (
           left804 < this.values804.length &&
-          this.compare804(
-            this.values804[left804],
-            this.values804[best804]
-          )
+          this.compare804(this.values804[left804], this.values804[best804])
         ) {
           best804 = left804;
         }
 
         if (
           right804 < this.values804.length &&
-          this.compare804(
-            this.values804[right804],
-            this.values804[best804]
-          )
+          this.compare804(this.values804[right804], this.values804[best804])
         ) {
           best804 = right804;
         }
@@ -5717,12 +5401,9 @@ class BinaryHeap804 {
           break;
         }
 
-        [
-          this.values804[index804],
-          this.values804[best804]
-        ] = [
+        [this.values804[index804], this.values804[best804]] = [
           this.values804[best804],
-          this.values804[index804]
+          this.values804[index804],
         ];
 
         index804 = best804;
@@ -5736,30 +5417,21 @@ class BinaryHeap804 {
 class MedianFinder804 {
   constructor() {
     // Lower half: Max Heap
-    this.lower804 = new BinaryHeap804(
-      (a804, b804) => a804 > b804
-    );
+    this.lower804 = new BinaryHeap804((a804, b804) => a804 > b804);
 
     // Upper half: Min Heap
-    this.upper804 = new BinaryHeap804(
-      (a804, b804) => a804 < b804
-    );
+    this.upper804 = new BinaryHeap804((a804, b804) => a804 < b804);
   }
 
   addNum(num804) {
-    if (
-      this.lower804.size() === 0 ||
-      num804 <= this.lower804.peek()
-    ) {
+    if (this.lower804.size() === 0 || num804 <= this.lower804.peek()) {
       this.lower804.push(num804);
     } else {
       this.upper804.push(num804);
     }
 
     // দুই heap-এর size balance করুন।
-    if (
-      this.lower804.size() > this.upper804.size() + 1
-    ) {
+    if (this.lower804.size() > this.upper804.size() + 1) {
       this.upper804.push(this.lower804.pop());
     }
 
@@ -5769,13 +5441,8 @@ class MedianFinder804 {
   }
 
   findMedian() {
-    if (
-      this.lower804.size() === this.upper804.size()
-    ) {
-      return (
-        this.lower804.peek() +
-        this.upper804.peek()
-      ) / 2;
+    if (this.lower804.size() === this.upper804.size()) {
+      return (this.lower804.peek() + this.upper804.peek()) / 2;
     }
 
     return this.lower804.peek();
@@ -5794,7 +5461,6 @@ medianFinder804.addNum(15);
 
 console.log(medianFinder804.findMedian());
 // Expected Output: 10
-
 
 /* =====================================================
    Challenge 805: Maximum Width Ramp
@@ -5834,33 +5500,23 @@ function maxWidthRamp805(nums805) {
   let maxWidth805 = 0;
 
   // ডান দিক থেকে index পরীক্ষা করুন।
-  for (
-    let j805 = nums805.length - 1;
-    j805 >= 0;
-    j805--
-  ) {
+  for (let j805 = nums805.length - 1; j805 >= 0; j805--) {
     while (
       stack805.length > 0 &&
       nums805[j805] >= nums805[stack805[stack805.length - 1]]
     ) {
       const i805 = stack805.pop();
 
-      maxWidth805 = Math.max(
-        maxWidth805,
-        j805 - i805
-      );
+      maxWidth805 = Math.max(maxWidth805, j805 - i805);
     }
   }
 
   return maxWidth805;
 }
 
-console.log(
-  maxWidthRamp805([6, 0, 8, 2, 1, 5])
-);
+console.log(maxWidthRamp805([6, 0, 8, 2, 1, 5]));
 
 // Expected Output: 4
-
 
 /* =====================================================
    Challenge 806: Longest Mountain in an Array
@@ -5892,10 +5548,7 @@ function longestMountain806(nums806) {
   let down806 = 0;
 
   for (let i806 = 1; i806 < n806; i806++) {
-    if (
-      down806 > 0 &&
-      nums806[i806 - 1] < nums806[i806]
-    ) {
+    if (down806 > 0 && nums806[i806 - 1] < nums806[i806]) {
       // নতুন mountain শুরু।
       up806 = 0;
       down806 = 0;
@@ -5912,22 +5565,16 @@ function longestMountain806(nums806) {
     }
 
     if (up806 > 0 && down806 > 0) {
-      maxLength806 = Math.max(
-        maxLength806,
-        up806 + down806 + 1
-      );
+      maxLength806 = Math.max(maxLength806, up806 + down806 + 1);
     }
   }
 
   return maxLength806;
 }
 
-console.log(
-  longestMountain806([2, 1, 4, 7, 3, 2, 5])
-);
+console.log(longestMountain806([2, 1, 4, 7, 3, 2, 5]));
 
 // Expected Output: 5
-
 
 /* =====================================================
    Challenge 807: Find the Duplicate Number
@@ -5973,12 +5620,9 @@ function findDuplicate807(nums807) {
   return slow807;
 }
 
-console.log(
-  findDuplicate807([1, 3, 4, 2, 2])
-);
+console.log(findDuplicate807([1, 3, 4, 2, 2]));
 
 // Expected Output: 2
-
 
 /* =====================================================
    Challenge 808: Minimum Swaps to Group All 1s Together
@@ -6005,7 +5649,7 @@ console.log(
 function minSwapsToGroupOnes808(nums808) {
   const totalOnes808 = nums808.reduce(
     (sum808, value808) => sum808 + value808,
-    0
+    0,
   );
 
   if (totalOnes808 <= 1) {
@@ -6024,11 +5668,7 @@ function minSwapsToGroupOnes808(nums808) {
   let minSwaps808 = zeros808;
 
   // পরবর্তী window-গুলো পরীক্ষা করুন।
-  for (
-    let right808 = totalOnes808;
-    right808 < nums808.length;
-    right808++
-  ) {
+  for (let right808 = totalOnes808; right808 < nums808.length; right808++) {
     const left808 = right808 - totalOnes808;
 
     if (nums808[left808] === 0) {
@@ -6039,21 +5679,15 @@ function minSwapsToGroupOnes808(nums808) {
       zeros808++;
     }
 
-    minSwaps808 = Math.min(
-      minSwaps808,
-      zeros808
-    );
+    minSwaps808 = Math.min(minSwaps808, zeros808);
   }
 
   return minSwaps808;
 }
 
-console.log(
-  minSwapsToGroupOnes808([1, 0, 1, 0, 1])
-);
+console.log(minSwapsToGroupOnes808([1, 0, 1, 0, 1]));
 
 // Expected Output: 1
-
 
 /* =====================================================
    Challenge 809: Count Smaller Numbers After Self
@@ -6084,10 +5718,7 @@ function countSmaller809(nums809) {
 
   const counts809 = Array(n809).fill(0);
 
-  const indices809 = Array.from(
-    { length: n809 },
-    (_, index809) => index809
-  );
+  const indices809 = Array.from({ length: n809 }, (_, index809) => index809);
 
   const temp809 = Array(n809);
 
@@ -6096,9 +5727,7 @@ function countSmaller809(nums809) {
       return;
     }
 
-    const middle809 = Math.floor(
-      (left809 + right809) / 2
-    );
+    const middle809 = Math.floor((left809 + right809) / 2);
 
     mergeSort809(left809, middle809);
     mergeSort809(middle809 + 1, right809);
@@ -6109,14 +5738,8 @@ function countSmaller809(nums809) {
 
     let smaller809 = 0;
 
-    while (
-      i809 <= middle809 &&
-      j809 <= right809
-    ) {
-      if (
-        nums809[indices809[j809]] <
-        nums809[indices809[i809]]
-      ) {
+    while (i809 <= middle809 && j809 <= right809) {
+      if (nums809[indices809[j809]] < nums809[indices809[i809]]) {
         temp809[k809++] = indices809[j809++];
         smaller809++;
       } else {
@@ -6136,11 +5759,7 @@ function countSmaller809(nums809) {
       temp809[k809++] = indices809[j809++];
     }
 
-    for (
-      let index809 = left809;
-      index809 <= right809;
-      index809++
-    ) {
+    for (let index809 = left809; index809 <= right809; index809++) {
       indices809[index809] = temp809[index809];
     }
   }
@@ -6150,12 +5769,9 @@ function countSmaller809(nums809) {
   return counts809;
 }
 
-console.log(
-  countSmaller809([5, 2, 6, 1])
-);
+console.log(countSmaller809([5, 2, 6, 1]));
 
 // Expected Output: [2, 1, 1, 0]
-
 
 /* =====================================================
    Challenge 810: Burst Balloons
@@ -6185,47 +5801,25 @@ console.log(
    ===================================================== */
 
 function maxCoins810(nums810) {
-  const balloons810 = [
-    1,
-    ...nums810,
-    1
-  ];
+  const balloons810 = [1, ...nums810, 1];
 
   const n810 = balloons810.length;
 
-  const dp810 = Array.from(
-    { length: n810 },
-    () => Array(n810).fill(0)
-  );
+  const dp810 = Array.from({ length: n810 }, () => Array(n810).fill(0));
 
   // left এবং right-এর মাঝখানে balloon burst করব।
   for (let gap810 = 2; gap810 < n810; gap810++) {
-    for (
-      let left810 = 0;
-      left810 + gap810 < n810;
-      left810++
-    ) {
+    for (let left810 = 0; left810 + gap810 < n810; left810++) {
       const right810 = left810 + gap810;
 
-      for (
-        let last810 = left810 + 1;
-        last810 < right810;
-        last810++
-      ) {
+      for (let last810 = left810 + 1; last810 < right810; last810++) {
         const coins810 =
-          balloons810[left810] *
-          balloons810[last810] *
-          balloons810[right810];
+          balloons810[left810] * balloons810[last810] * balloons810[right810];
 
         const total810 =
-          dp810[left810][last810] +
-          coins810 +
-          dp810[last810][right810];
+          dp810[left810][last810] + coins810 + dp810[last810][right810];
 
-        dp810[left810][right810] = Math.max(
-          dp810[left810][right810],
-          total810
-        );
+        dp810[left810][right810] = Math.max(dp810[left810][right810], total810);
       }
     }
   }
@@ -6233,22 +5827,17 @@ function maxCoins810(nums810) {
   return dp810[0][n810 - 1];
 }
 
-console.log(
-  maxCoins810([3, 1, 5, 8])
-);
+console.log(maxCoins810([3, 1, 5, 8]));
 
 // Expected Output: 167
-
 
 /* =====================================================
    END OF CHALLENGES 801–810
    ===================================================== */
 
-
 /* =====================================================
    JavaScript Daily Challenges: 811–820
    ===================================================== */
-
 
 /* =====================================================
    Challenge 811: Find the Shortest Bridge
@@ -6284,7 +5873,7 @@ function shortestBridge811(grid811) {
     [1, 0],
     [-1, 0],
     [0, 1],
-    [0, -1]
+    [0, -1],
   ];
 
   let found811 = false;
@@ -6305,10 +5894,7 @@ function shortestBridge811(grid811) {
     queue811.push([row811, col811]);
 
     for (const [dr811, dc811] of directions811) {
-      markIsland811(
-        row811 + dr811,
-        col811 + dc811
-      );
+      markIsland811(row811 + dr811, col811 + dc811);
     }
   }
 
@@ -6354,10 +5940,7 @@ function shortestBridge811(grid811) {
         if (grid811[nextRow811][nextCol811] === 0) {
           grid811[nextRow811][nextCol811] = 2;
 
-          queue811.push([
-            nextRow811,
-            nextCol811
-          ]);
+          queue811.push([nextRow811, nextCol811]);
         }
       }
     }
@@ -6371,12 +5954,11 @@ function shortestBridge811(grid811) {
 console.log(
   shortestBridge811([
     [0, 1],
-    [1, 0]
-  ])
+    [1, 0],
+  ]),
 );
 
 // Expected Output: 1
-
 
 /* =====================================================
    Challenge 812: Partition Equal Subset Sum
@@ -6401,10 +5983,7 @@ console.log(
    ===================================================== */
 
 function canPartition812(nums812) {
-  const total812 = nums812.reduce(
-    (sum812, value812) => sum812 + value812,
-    0
-  );
+  const total812 = nums812.reduce((sum812, value812) => sum812 + value812, 0);
 
   if (total812 % 2 !== 0) {
     return false;
@@ -6417,25 +5996,17 @@ function canPartition812(nums812) {
   dp812[0] = true;
 
   for (const num812 of nums812) {
-    for (
-      let sum812 = target812;
-      sum812 >= num812;
-      sum812--
-    ) {
-      dp812[sum812] =
-        dp812[sum812] || dp812[sum812 - num812];
+    for (let sum812 = target812; sum812 >= num812; sum812--) {
+      dp812[sum812] = dp812[sum812] || dp812[sum812 - num812];
     }
   }
 
   return dp812[target812];
 }
 
-console.log(
-  canPartition812([1, 5, 11, 5])
-);
+console.log(canPartition812([1, 5, 11, 5]));
 
 // Expected Output: true
-
 
 /* =====================================================
    Challenge 813: Gas Station Circular Tour
@@ -6487,15 +6058,9 @@ function canCompleteCircuit813(gas813, cost813) {
   return start813;
 }
 
-console.log(
-  canCompleteCircuit813(
-    [1, 2, 3, 4, 5],
-    [3, 4, 5, 1, 2]
-  )
-);
+console.log(canCompleteCircuit813([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]));
 
 // Expected Output: 3
-
 
 /* =====================================================
    Challenge 814: Maximum Sum Circular Subarray
@@ -6534,25 +6099,13 @@ function maxCircularSubarray814(nums814) {
 
     total814 += num814;
 
-    maxCurrent814 = Math.max(
-      num814,
-      maxCurrent814 + num814
-    );
+    maxCurrent814 = Math.max(num814, maxCurrent814 + num814);
 
-    maxSum814 = Math.max(
-      maxSum814,
-      maxCurrent814
-    );
+    maxSum814 = Math.max(maxSum814, maxCurrent814);
 
-    minCurrent814 = Math.min(
-      num814,
-      minCurrent814 + num814
-    );
+    minCurrent814 = Math.min(num814, minCurrent814 + num814);
 
-    minSum814 = Math.min(
-      minSum814,
-      minCurrent814
-    );
+    minSum814 = Math.min(minSum814, minCurrent814);
   }
 
   // সব element negative হলে circular result ব্যবহার করা যাবে না।
@@ -6560,18 +6113,12 @@ function maxCircularSubarray814(nums814) {
     return maxSum814;
   }
 
-  return Math.max(
-    maxSum814,
-    total814 - minSum814
-  );
+  return Math.max(maxSum814, total814 - minSum814);
 }
 
-console.log(
-  maxCircularSubarray814([5, -3, 5])
-);
+console.log(maxCircularSubarray814([5, -3, 5]));
 
 // Expected Output: 10
-
 
 /* =====================================================
    Challenge 815: Minimum Number of Arrows to Burst Balloons
@@ -6628,12 +6175,11 @@ console.log(
     [10, 16],
     [2, 8],
     [1, 6],
-    [7, 12]
-  ])
+    [7, 12],
+  ]),
 );
 
 // Expected Output: 2
-
 
 /* =====================================================
    Challenge 816: Find the Single Number Among Triples
@@ -6668,12 +6214,9 @@ function singleNumber816(nums816) {
   return ones816;
 }
 
-console.log(
-  singleNumber816([2, 2, 3, 2])
-);
+console.log(singleNumber816([2, 2, 3, 2]));
 
 // Expected Output: 3
-
 
 /* =====================================================
    Challenge 817: Find All Anagrams in a String
@@ -6721,18 +6264,14 @@ function findAnagrams817(s817, p817) {
     // Window-এর size pattern-এর size-এর বেশি হলে
     // বাম পাশের character সরিয়ে দিন।
     if (i817 >= p817.length) {
-      const left817 =
-        s817.charCodeAt(i817 - p817.length) - 97;
+      const left817 = s817.charCodeAt(i817 - p817.length) - 97;
 
       window817[left817]--;
     }
 
     if (
       i817 >= p817.length - 1 &&
-      window817.every(
-        (count817, index817) =>
-          count817 === need817[index817]
-      )
+      window817.every((count817, index817) => count817 === need817[index817])
     ) {
       result817.push(i817 - p817.length + 1);
     }
@@ -6741,12 +6280,9 @@ function findAnagrams817(s817, p817) {
   return result817;
 }
 
-console.log(
-  findAnagrams817("cbaebabacd", "abc")
-);
+console.log(findAnagrams817("cbaebabacd", "abc"));
 
 // Expected Output: [0, 6]
-
 
 /* =====================================================
    Challenge 818: Longest Repeating Character Replacement
@@ -6783,37 +6319,27 @@ function characterReplacement818(s818, k818) {
 
     frequency818[index818]++;
 
-    maxFrequency818 = Math.max(
-      maxFrequency818,
-      frequency818[index818]
-    );
+    maxFrequency818 = Math.max(maxFrequency818, frequency818[index818]);
 
     const windowSize818 = right818 - left818 + 1;
 
     // পরিবর্তনের সংখ্যা k-এর বেশি হলে window ছোট করুন।
     if (windowSize818 - maxFrequency818 > k818) {
-      const leftIndex818 =
-        s818.charCodeAt(left818) - 65;
+      const leftIndex818 = s818.charCodeAt(left818) - 65;
 
       frequency818[leftIndex818]--;
       left818++;
     }
 
-    maxLength818 = Math.max(
-      maxLength818,
-      right818 - left818 + 1
-    );
+    maxLength818 = Math.max(maxLength818, right818 - left818 + 1);
   }
 
   return maxLength818;
 }
 
-console.log(
-  characterReplacement818("AABABBA", 1)
-);
+console.log(characterReplacement818("AABABBA", 1));
 
 // Expected Output: 4
-
 
 /* =====================================================
    Challenge 819: Maximum Length of Pair Chain
@@ -6865,12 +6391,11 @@ console.log(
   findLongestChain819([
     [1, 2],
     [2, 3],
-    [3, 4]
-  ])
+    [3, 4],
+  ]),
 );
 
 // Expected Output: 2
-
 
 /* =====================================================
    Challenge 820: Minimum Cost For Tickets
@@ -6919,45 +6444,29 @@ function mincostTickets820(days820, costs820) {
       continue;
     }
 
-    const oneDay820 =
-      dp820[Math.max(0, day820 - 1)] + costs820[0];
+    const oneDay820 = dp820[Math.max(0, day820 - 1)] + costs820[0];
 
-    const sevenDays820 =
-      dp820[Math.max(0, day820 - 7)] + costs820[1];
+    const sevenDays820 = dp820[Math.max(0, day820 - 7)] + costs820[1];
 
-    const thirtyDays820 =
-      dp820[Math.max(0, day820 - 30)] + costs820[2];
+    const thirtyDays820 = dp820[Math.max(0, day820 - 30)] + costs820[2];
 
-    dp820[day820] = Math.min(
-      oneDay820,
-      sevenDays820,
-      thirtyDays820
-    );
+    dp820[day820] = Math.min(oneDay820, sevenDays820, thirtyDays820);
   }
 
   return dp820[lastDay820];
 }
 
-console.log(
-  mincostTickets820(
-    [1, 4, 6, 7, 8, 20],
-    [2, 7, 15]
-  )
-);
+console.log(mincostTickets820([1, 4, 6, 7, 8, 20], [2, 7, 15]));
 
 // Expected Output: 11
-
 
 /* =====================================================
    END OF CHALLENGES 811–820
    ===================================================== */
 
-
-
 /* =====================================================
    JavaScript Daily Challenges: 821–830
    ===================================================== */
-
 
 /* =====================================================
    Challenge 821: Find the Minimum in Rotated Sorted Array
@@ -6983,9 +6492,7 @@ function findMin821(nums821) {
   let right821 = nums821.length - 1;
 
   while (left821 < right821) {
-    const mid821 = Math.floor(
-      (left821 + right821) / 2
-    );
+    const mid821 = Math.floor((left821 + right821) / 2);
 
     if (nums821[mid821] > nums821[right821]) {
       left821 = mid821 + 1;
@@ -6997,12 +6504,9 @@ function findMin821(nums821) {
   return nums821[left821];
 }
 
-console.log(
-  findMin821([4, 5, 6, 7, 0, 1, 2])
-);
+console.log(findMin821([4, 5, 6, 7, 0, 1, 2]));
 
 // Expected Output: 0
-
 
 /* =====================================================
    Challenge 822: Find Peak Element
@@ -7035,9 +6539,7 @@ function findPeakElement822(nums822) {
   let right822 = nums822.length - 1;
 
   while (left822 < right822) {
-    const mid822 = Math.floor(
-      (left822 + right822) / 2
-    );
+    const mid822 = Math.floor((left822 + right822) / 2);
 
     if (nums822[mid822] < nums822[mid822 + 1]) {
       left822 = mid822 + 1;
@@ -7049,12 +6551,9 @@ function findPeakElement822(nums822) {
   return left822;
 }
 
-console.log(
-  findPeakElement822([1, 2, 3, 1])
-);
+console.log(findPeakElement822([1, 2, 3, 1]));
 
 // Expected Output: 2
-
 
 /* =====================================================
    Challenge 823: Find the First and Last Position
@@ -7084,9 +6583,7 @@ function searchRange823(nums823, target823) {
     let answer823 = -1;
 
     while (left823 <= right823) {
-      const mid823 = Math.floor(
-        (left823 + right823) / 2
-      );
+      const mid823 = Math.floor((left823 + right823) / 2);
 
       if (nums823[mid823] === target823) {
         answer823 = mid823;
@@ -7106,18 +6603,12 @@ function searchRange823(nums823, target823) {
     return answer823;
   }
 
-  return [
-    findPosition823(true),
-    findPosition823(false)
-  ];
+  return [findPosition823(true), findPosition823(false)];
 }
 
-console.log(
-  searchRange823([5, 7, 7, 8, 8, 10], 8)
-);
+console.log(searchRange823([5, 7, 7, 8, 8, 10], 8));
 
 // Expected Output: [3, 4]
-
 
 /* =====================================================
    Challenge 824: Implement a Queue Using Two Stacks
@@ -7159,9 +6650,7 @@ class QueueUsingStacks824 {
   moveElements824() {
     if (this.outputStack824.length === 0) {
       while (this.inputStack824.length > 0) {
-        this.outputStack824.push(
-          this.inputStack824.pop()
-        );
+        this.outputStack824.push(this.inputStack824.pop());
       }
     }
   }
@@ -7183,16 +6672,11 @@ class QueueUsingStacks824 {
       return null;
     }
 
-    return this.outputStack824[
-      this.outputStack824.length - 1
-    ];
+    return this.outputStack824[this.outputStack824.length - 1];
   }
 
   isEmpty() {
-    return (
-      this.inputStack824.length === 0 &&
-      this.outputStack824.length === 0
-    );
+    return this.inputStack824.length === 0 && this.outputStack824.length === 0;
   }
 }
 
@@ -7203,9 +6687,8 @@ queue824.enqueue(20);
 queue824.enqueue(30);
 
 console.log(queue824.dequeue()); // 10
-console.log(queue824.peek());    // 20
+console.log(queue824.peek()); // 20
 console.log(queue824.isEmpty()); // false
-
 
 /* =====================================================
    Challenge 825: Find the K Closest Elements
@@ -7234,15 +6717,11 @@ function findClosestElements825(arr825, k825, x825) {
   let right825 = arr825.length - k825;
 
   while (left825 < right825) {
-    const mid825 = Math.floor(
-      (left825 + right825) / 2
-    );
+    const mid825 = Math.floor((left825 + right825) / 2);
 
-    const leftDistance825 =
-      x825 - arr825[mid825];
+    const leftDistance825 = x825 - arr825[mid825];
 
-    const rightDistance825 =
-      arr825[mid825 + k825] - x825;
+    const rightDistance825 = arr825[mid825 + k825] - x825;
 
     if (leftDistance825 > rightDistance825) {
       left825 = mid825 + 1;
@@ -7254,12 +6733,9 @@ function findClosestElements825(arr825, k825, x825) {
   return arr825.slice(left825, left825 + k825);
 }
 
-console.log(
-  findClosestElements825([1, 2, 3, 4, 5], 4, 3)
-);
+console.log(findClosestElements825([1, 2, 3, 4, 5], 4, 3));
 
 // Expected Output: [1, 2, 3, 4]
-
 
 /* =====================================================
    Challenge 826: Find the Longest Increasing Subsequence
@@ -7295,9 +6771,7 @@ function lengthOfLIS826(nums826) {
 
     // প্রথম position খুঁজুন যেখানে value >= num।
     while (left826 < right826) {
-      const mid826 = Math.floor(
-        (left826 + right826) / 2
-      );
+      const mid826 = Math.floor((left826 + right826) / 2);
 
       if (tails826[mid826] < num826) {
         left826 = mid826 + 1;
@@ -7312,12 +6786,9 @@ function lengthOfLIS826(nums826) {
   return tails826.length;
 }
 
-console.log(
-  lengthOfLIS826([10, 9, 2, 5, 3, 7, 101, 18])
-);
+console.log(lengthOfLIS826([10, 9, 2, 5, 3, 7, 101, 18]));
 
 // Expected Output: 4
-
 
 /* =====================================================
    Challenge 827: Find the Maximum Sum of Three
@@ -7370,15 +6841,8 @@ function maxSumOfThreeSubarrays827(nums827, k827) {
 
   let bestLeft827 = 0;
 
-  for (
-    let i827 = 0;
-    i827 < windowSums827.length;
-    i827++
-  ) {
-    if (
-      windowSums827[i827] >
-      windowSums827[bestLeft827]
-    ) {
+  for (let i827 = 0; i827 < windowSums827.length; i827++) {
+    if (windowSums827[i827] > windowSums827[bestLeft827]) {
       bestLeft827 = i827;
     }
 
@@ -7387,15 +6851,8 @@ function maxSumOfThreeSubarrays827(nums827, k827) {
 
   let bestRight827 = windowSums827.length - 1;
 
-  for (
-    let i827 = windowSums827.length - 1;
-    i827 >= 0;
-    i827--
-  ) {
-    if (
-      windowSums827[i827] >=
-      windowSums827[bestRight827]
-    ) {
+  for (let i827 = windowSums827.length - 1; i827 >= 0; i827--) {
+    if (windowSums827[i827] >= windowSums827[bestRight827]) {
       bestRight827 = i827;
     }
 
@@ -7421,26 +6878,16 @@ function maxSumOfThreeSubarrays827(nums827, k827) {
     if (total827 > maxTotal827) {
       maxTotal827 = total827;
 
-      answer827 = [
-        first827,
-        middle827,
-        third827
-      ];
+      answer827 = [first827, middle827, third827];
     }
   }
 
   return answer827;
 }
 
-console.log(
-  maxSumOfThreeSubarrays827(
-    [1, 2, 1, 2, 6, 7, 5, 1],
-    2
-  )
-);
+console.log(maxSumOfThreeSubarrays827([1, 2, 1, 2, 6, 7, 5, 1], 2));
 
 // Expected Output: [0, 3, 5]
-
 
 /* =====================================================
    Challenge 828: Find the Minimum Number of Refills
@@ -7474,11 +6921,7 @@ console.log(
    2
    ===================================================== */
 
-function minRefuelStops828(
-  target828,
-  startFuel828,
-  stations828
-) {
+function minRefuelStops828(target828, startFuel828, stations828) {
   const maxHeap828 = [];
 
   function push828(fuel828) {
@@ -7487,23 +6930,15 @@ function minRefuelStops828(
     let index828 = maxHeap828.length - 1;
 
     while (index828 > 0) {
-      const parent828 = Math.floor(
-        (index828 - 1) / 2
-      );
+      const parent828 = Math.floor((index828 - 1) / 2);
 
-      if (
-        maxHeap828[parent828] >=
-        maxHeap828[index828]
-      ) {
+      if (maxHeap828[parent828] >= maxHeap828[index828]) {
         break;
       }
 
-      [
-        maxHeap828[parent828],
-        maxHeap828[index828]
-      ] = [
+      [maxHeap828[parent828], maxHeap828[index828]] = [
         maxHeap828[index828],
-        maxHeap828[parent828]
+        maxHeap828[parent828],
       ];
 
       index828 = parent828;
@@ -7547,12 +6982,9 @@ function minRefuelStops828(
           break;
         }
 
-        [
-          maxHeap828[index828],
-          maxHeap828[largest828]
-        ] = [
+        [maxHeap828[index828], maxHeap828[largest828]] = [
           maxHeap828[largest828],
-          maxHeap828[index828]
+          maxHeap828[index828],
         ];
 
         index828 = largest828;
@@ -7569,10 +7001,7 @@ function minRefuelStops828(
   for (const [position828, fuel828] of stations828) {
     currentFuel828 -= position828 - previousPosition828;
 
-    while (
-      currentFuel828 < 0 &&
-      maxHeap828.length > 0
-    ) {
+    while (currentFuel828 < 0 && maxHeap828.length > 0) {
       currentFuel828 += pop828();
       refills828++;
     }
@@ -7587,10 +7016,7 @@ function minRefuelStops828(
 
   currentFuel828 -= target828 - previousPosition828;
 
-  while (
-    currentFuel828 < 0 &&
-    maxHeap828.length > 0
-  ) {
+  while (currentFuel828 < 0 && maxHeap828.length > 0) {
     currentFuel828 += pop828();
     refills828++;
   }
@@ -7599,20 +7025,15 @@ function minRefuelStops828(
 }
 
 console.log(
-  minRefuelStops828(
-    100,
-    10,
-    [
-      [10, 60],
-      [20, 30],
-      [30, 30],
-      [60, 40]
-    ]
-  )
+  minRefuelStops828(100, 10, [
+    [10, 60],
+    [20, 30],
+    [30, 30],
+    [60, 40],
+  ]),
 );
 
 // Expected Output: 2
-
 
 /* =====================================================
    Challenge 829: Find the Minimum Number of
@@ -7645,20 +7066,11 @@ function minTaps829(n829, ranges829) {
   const maxReach829 = Array(n829 + 1).fill(0);
 
   for (let i829 = 0; i829 <= n829; i829++) {
-    const left829 = Math.max(
-      0,
-      i829 - ranges829[i829]
-    );
+    const left829 = Math.max(0, i829 - ranges829[i829]);
 
-    const right829 = Math.min(
-      n829,
-      i829 + ranges829[i829]
-    );
+    const right829 = Math.min(n829, i829 + ranges829[i829]);
 
-    maxReach829[left829] = Math.max(
-      maxReach829[left829],
-      right829
-    );
+    maxReach829[left829] = Math.max(maxReach829[left829], right829);
   }
 
   let taps829 = 0;
@@ -7666,10 +7078,7 @@ function minTaps829(n829, ranges829) {
   let farthest829 = 0;
 
   for (let i829 = 0; i829 < n829; i829++) {
-    farthest829 = Math.max(
-      farthest829,
-      maxReach829[i829]
-    );
+    farthest829 = Math.max(farthest829, maxReach829[i829]);
 
     if (i829 === currentEnd829) {
       if (farthest829 <= currentEnd829) {
@@ -7688,12 +7097,9 @@ function minTaps829(n829, ranges829) {
   return currentEnd829 >= n829 ? taps829 : -1;
 }
 
-console.log(
-  minTaps829(5, [3, 4, 1, 1, 0, 0])
-);
+console.log(minTaps829(5, [3, 4, 1, 1, 0, 0]));
 
 // Expected Output: 1
-
 
 /* =====================================================
    Challenge 830: Find the Minimum Number of
@@ -7732,17 +7138,12 @@ function minOperations830(nums830) {
     return 0;
   }
 
-  const unique830 = [...new Set(nums830)]
-    .sort((a830, b830) => a830 - b830);
+  const unique830 = [...new Set(nums830)].sort((a830, b830) => a830 - b830);
 
   let maxUnique830 = 0;
   let right830 = 0;
 
-  for (
-    let left830 = 0;
-    left830 < unique830.length;
-    left830++
-  ) {
+  for (let left830 = 0; left830 < unique830.length; left830++) {
     while (
       right830 < unique830.length &&
       unique830[right830] < unique830[left830] + n830
@@ -7750,32 +7151,23 @@ function minOperations830(nums830) {
       right830++;
     }
 
-    maxUnique830 = Math.max(
-      maxUnique830,
-      right830 - left830
-    );
+    maxUnique830 = Math.max(maxUnique830, right830 - left830);
   }
 
   return n830 - maxUnique830;
 }
 
-console.log(
-  minOperations830([4, 2, 5, 3])
-);
+console.log(minOperations830([4, 2, 5, 3]));
 
 // Expected Output: 0
 
-console.log(
-  minOperations830([1, 2, 3, 5, 6])
-);
+console.log(minOperations830([1, 2, 3, 5, 6]));
 
 // Expected Output: 1
-
 
 /* =====================================================
    END OF CHALLENGES 821–830
    ===================================================== */
-
 
 /*
 ========================================================
@@ -7818,8 +7210,10 @@ class MinHeap831 {
 
       if (this.heap831[parent831] <= this.heap831[index831]) break;
 
-      [this.heap831[parent831], this.heap831[index831]] =
-        [this.heap831[index831], this.heap831[parent831]];
+      [this.heap831[parent831], this.heap831[index831]] = [
+        this.heap831[index831],
+        this.heap831[parent831],
+      ];
 
       index831 = parent831;
     }
@@ -7856,8 +7250,10 @@ class MinHeap831 {
 
         if (smallest831 === index831) break;
 
-        [this.heap831[index831], this.heap831[smallest831]] =
-          [this.heap831[smallest831], this.heap831[index831]];
+        [this.heap831[index831], this.heap831[smallest831]] = [
+          this.heap831[smallest831],
+          this.heap831[index831],
+        ];
 
         index831 = smallest831;
       }
@@ -7884,18 +7280,12 @@ function maxEvents831(events831) {
       day831 = Math.max(day831, events831[index831][0]);
     }
 
-    while (
-      index831 < events831.length &&
-      events831[index831][0] <= day831
-    ) {
+    while (index831 < events831.length && events831[index831][0] <= day831) {
       minHeap831.push831(events831[index831][1]);
       index831++;
     }
 
-    while (
-      minHeap831.size831() > 0 &&
-      minHeap831.heap831[0] < day831
-    ) {
+    while (minHeap831.size831() > 0 && minHeap831.heap831[0] < day831) {
       minHeap831.pop831();
     }
 
@@ -7909,9 +7299,12 @@ function maxEvents831(events831) {
   return attended831;
 }
 
-const events831 = [[1, 2], [2, 3], [3, 4]];
+const events831 = [
+  [1, 2],
+  [2, 3],
+  [3, 4],
+];
 console.log(maxEvents831(events831)); // 3
-
 
 // ------------------------------------------------------
 // 832. Minimum Cost to Connect All Points
@@ -7974,7 +7367,7 @@ function minCostConnectPoints832(points832) {
 
         minDistance832[next832] = Math.min(
           minDistance832[next832],
-          distance832
+          distance832,
         );
       }
     }
@@ -7983,9 +7376,14 @@ function minCostConnectPoints832(points832) {
   return totalCost832;
 }
 
-const points832 = [[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]];
+const points832 = [
+  [0, 0],
+  [2, 2],
+  [3, 10],
+  [5, 2],
+  [7, 0],
+];
 console.log(minCostConnectPoints832(points832)); // 20
-
 
 // ------------------------------------------------------
 // 833. Find All Bridges in an Undirected Graph
@@ -8036,19 +7434,13 @@ function findBridges833(n833, edges833) {
       if (discovery833[neighbor833] === -1) {
         dfs833(neighbor833, edgeId833);
 
-        low833[node833] = Math.min(
-          low833[node833],
-          low833[neighbor833]
-        );
+        low833[node833] = Math.min(low833[node833], low833[neighbor833]);
 
         if (low833[neighbor833] > discovery833[node833]) {
           bridges833.push([node833, neighbor833]);
         }
       } else {
-        low833[node833] = Math.min(
-          low833[node833],
-          discovery833[neighbor833]
-        );
+        low833[node833] = Math.min(low833[node833], discovery833[neighbor833]);
       }
     }
   }
@@ -8063,10 +7455,14 @@ function findBridges833(n833, edges833) {
 }
 
 const n833 = 4;
-const edges833 = [[0, 1], [1, 2], [2, 0], [1, 3]];
+const edges833 = [
+  [0, 1],
+  [1, 2],
+  [2, 0],
+  [1, 3],
+];
 
 console.log(findBridges833(n833, edges833)); // [[1, 3]]
-
 
 // ------------------------------------------------------
 // 834. Maximum Subarray Sum With One Deletion
@@ -8101,23 +7497,13 @@ function maximumSum834(numbers834) {
   for (let index834 = 1; index834 < numbers834.length; index834++) {
     const current834 = numbers834[index834];
 
-    const newOneDelete834 = Math.max(
-      noDelete834,
-      oneDelete834 + current834
-    );
+    const newOneDelete834 = Math.max(noDelete834, oneDelete834 + current834);
 
-    noDelete834 = Math.max(
-      current834,
-      noDelete834 + current834
-    );
+    noDelete834 = Math.max(current834, noDelete834 + current834);
 
     oneDelete834 = newOneDelete834;
 
-    answer834 = Math.max(
-      answer834,
-      noDelete834,
-      oneDelete834
-    );
+    answer834 = Math.max(answer834, noDelete834, oneDelete834);
   }
 
   return answer834;
@@ -8125,7 +7511,6 @@ function maximumSum834(numbers834) {
 
 const numbers834 = [1, -2, 0, 3];
 console.log(maximumSum834(numbers834)); // 4
-
 
 // ------------------------------------------------------
 // 835. Shortest Unsorted Continuous Subarray
@@ -8182,7 +7567,6 @@ function findUnsortedSubarray835(numbers835) {
 const numbers835 = [2, 6, 4, 8, 10, 9, 15];
 console.log(findUnsortedSubarray835(numbers835)); // 5
 
-
 // ------------------------------------------------------
 // 836. Maximum Number of Courses You Can Take
 // ------------------------------------------------------
@@ -8236,11 +7620,10 @@ const courses836 = [
   [100, 200],
   [200, 1300],
   [1000, 1250],
-  [2000, 3200]
+  [2000, 3200],
 ];
 
 console.log(scheduleCourse836(courses836)); // 3
-
 
 // ------------------------------------------------------
 // 837. Number of Subarrays With Product Less Than K
@@ -8291,7 +7674,6 @@ const numbers837 = [10, 5, 2, 6];
 const k837 = 100;
 
 console.log(numSubarrayProductLessThanK837(numbers837, k837)); // 8
-
 
 // ------------------------------------------------------
 // 838. Largest Divisible Subset
@@ -8355,7 +7737,6 @@ function largestDivisibleSubset838(numbers838) {
 const numbers838 = [1, 2, 4, 8];
 console.log(largestDivisibleSubset838(numbers838)); // [1, 2, 4, 8]
 
-
 // ------------------------------------------------------
 // 839. Implement a Fenwick Tree (Binary Indexed Tree)
 // ------------------------------------------------------
@@ -8418,10 +7799,7 @@ class FenwickTree839 {
   }
 
   rangeSum839(left839, right839) {
-    return (
-      this.prefixSum839(right839) -
-      this.prefixSum839(left839 - 1)
-    );
+    return this.prefixSum839(right839) - this.prefixSum839(left839 - 1);
   }
 }
 
@@ -8433,7 +7811,6 @@ console.log(fenwick839.prefixSum839(3)); // 6
 fenwick839.set839(2, 10);
 
 console.log(fenwick839.rangeSum839(2, 4)); // 17
-
 
 // ------------------------------------------------------
 // 840. Run Async Tasks With a Concurrency Limit
@@ -8471,20 +7848,13 @@ async function runTasksWithLimit840(taskFunctions840, limit840) {
       const currentIndex840 = nextIndex840;
       nextIndex840++;
 
-      results840[currentIndex840] =
-        await taskFunctions840[currentIndex840]();
+      results840[currentIndex840] = await taskFunctions840[currentIndex840]();
     }
   }
 
-  const workerCount840 = Math.min(
-    limit840,
-    taskFunctions840.length
-  );
+  const workerCount840 = Math.min(limit840, taskFunctions840.length);
 
-  const workers840 = Array.from(
-    { length: workerCount840 },
-    () => worker840()
-  );
+  const workers840 = Array.from({ length: workerCount840 }, () => worker840());
 
   await Promise.all(workers840);
 
@@ -8493,25 +7863,20 @@ async function runTasksWithLimit840(taskFunctions840, limit840) {
 
 // Example:
 const tasks840 = [
-  () => new Promise(resolve840 =>
-    setTimeout(() => resolve840("Task 1"), 300)
-  ),
-  () => new Promise(resolve840 =>
-    setTimeout(() => resolve840("Task 2"), 200)
-  ),
-  () => new Promise(resolve840 =>
-    setTimeout(() => resolve840("Task 3"), 100)
-  ),
-  () => new Promise(resolve840 =>
-    setTimeout(() => resolve840("Task 4"), 150)
-  )
+  () =>
+    new Promise((resolve840) => setTimeout(() => resolve840("Task 1"), 300)),
+  () =>
+    new Promise((resolve840) => setTimeout(() => resolve840("Task 2"), 200)),
+  () =>
+    new Promise((resolve840) => setTimeout(() => resolve840("Task 3"), 100)),
+  () =>
+    new Promise((resolve840) => setTimeout(() => resolve840("Task 4"), 150)),
 ];
 
-runTasksWithLimit840(tasks840, 2).then(results840 => {
+runTasksWithLimit840(tasks840, 2).then((results840) => {
   console.log(results840);
   // ["Task 1", "Task 2", "Task 3", "Task 4"]
 });
-
 
 /*
 ========================================================
@@ -8565,7 +7930,6 @@ const binary841 = "00110";
 
 console.log(minFlipsMonotone841(binary841)); // 1
 
-
 // ------------------------------------------------------
 // 842. Shortest Palindrome by Adding Characters at Start
 // ------------------------------------------------------
@@ -8614,16 +7978,12 @@ function shortestPalindrome842(word842) {
 
   const palindromeLength842 = lps842[combined842.length - 1];
 
-  return (
-    reversed842.slice(0, word842.length - palindromeLength842) +
-    word842
-  );
+  return reversed842.slice(0, word842.length - palindromeLength842) + word842;
 }
 
 const word842 = "aacecaaa";
 
 console.log(shortestPalindrome842(word842)); // "aaacecaaa"
-
 
 // ------------------------------------------------------
 // 843. Maximum Profit in Job Scheduling
@@ -8657,7 +8017,7 @@ function jobScheduling843(start843, end843, profit843) {
   const jobs843 = start843.map((startTime843, index843) => ({
     start843: startTime843,
     end843: end843[index843],
-    profit843: profit843[index843]
+    profit843: profit843[index843],
   }));
 
   jobs843.sort((a843, b843) => a843.end843 - b843.end843);
@@ -8693,10 +8053,7 @@ function jobScheduling843(start843, end843, profit843) {
 
     const excludeProfit843 = dp843[index843 - 1];
 
-    dp843[index843] = Math.max(
-      includeProfit843,
-      excludeProfit843
-    );
+    dp843[index843] = Math.max(includeProfit843, excludeProfit843);
   }
 
   return dp843[size843];
@@ -8707,7 +8064,6 @@ const end843 = [3, 4, 5, 6];
 const profit843 = [50, 10, 40, 70];
 
 console.log(jobScheduling843(start843, end843, profit843)); // 120
-
 
 // ------------------------------------------------------
 // 844. Maximum Number of Points on the Same Straight Line
@@ -8760,21 +8116,16 @@ function maxPoints844(points844) {
       nextIndex844 < size844;
       nextIndex844++
     ) {
-      let deltaX844 =
-        points844[nextIndex844][0] - points844[index844][0];
+      let deltaX844 = points844[nextIndex844][0] - points844[index844][0];
 
-      let deltaY844 =
-        points844[nextIndex844][1] - points844[index844][1];
+      let deltaY844 = points844[nextIndex844][1] - points844[index844][1];
 
       if (deltaX844 === 0 && deltaY844 === 0) {
         duplicates844++;
         continue;
       }
 
-      const divisor844 = gcd844(
-        Math.abs(deltaX844),
-        Math.abs(deltaY844)
-      );
+      const divisor844 = gcd844(Math.abs(deltaX844), Math.abs(deltaY844));
 
       deltaX844 /= divisor844;
       deltaY844 /= divisor844;
@@ -8790,25 +8141,23 @@ function maxPoints844(points844) {
 
       slopes844.set(slope844, count844);
 
-      maximumSlopeCount844 = Math.max(
-        maximumSlopeCount844,
-        count844
-      );
+      maximumSlopeCount844 = Math.max(maximumSlopeCount844, count844);
     }
 
-    answer844 = Math.max(
-      answer844,
-      maximumSlopeCount844 + duplicates844 + 1
-    );
+    answer844 = Math.max(answer844, maximumSlopeCount844 + duplicates844 + 1);
   }
 
   return answer844;
 }
 
-const points844 = [[1, 1], [2, 2], [3, 3], [3, 4]];
+const points844 = [
+  [1, 1],
+  [2, 2],
+  [3, 3],
+  [3, 4],
+];
 
 console.log(maxPoints844(points844)); // 3
-
 
 // ------------------------------------------------------
 // 845. Minimum Operations to Reduce X to Zero
@@ -8841,7 +8190,7 @@ Approach:
 function minOperations845(numbers845, x845) {
   const totalSum845 = numbers845.reduce(
     (sum845, number845) => sum845 + number845,
-    0
+    0,
   );
 
   const target845 = totalSum845 - x845;
@@ -8852,11 +8201,7 @@ function minOperations845(numbers845, x845) {
   let currentSum845 = 0;
   let maximumLength845 = -1;
 
-  for (
-    let right845 = 0;
-    right845 < numbers845.length;
-    right845++
-  ) {
+  for (let right845 = 0; right845 < numbers845.length; right845++) {
     currentSum845 += numbers845[right845];
 
     while (currentSum845 > target845 && left845 <= right845) {
@@ -8865,23 +8210,17 @@ function minOperations845(numbers845, x845) {
     }
 
     if (currentSum845 === target845) {
-      maximumLength845 = Math.max(
-        maximumLength845,
-        right845 - left845 + 1
-      );
+      maximumLength845 = Math.max(maximumLength845, right845 - left845 + 1);
     }
   }
 
-  return maximumLength845 === -1
-    ? -1
-    : numbers845.length - maximumLength845;
+  return maximumLength845 === -1 ? -1 : numbers845.length - maximumLength845;
 }
 
 const numbers845 = [1, 1, 4, 2, 3];
 const x845 = 5;
 
 console.log(minOperations845(numbers845, x845)); // 2
-
 
 // ------------------------------------------------------
 // 846. Maximum Value of Equation
@@ -8932,7 +8271,7 @@ function findMaxValueOfEquation846(points846, k846) {
     if (front846 < deque846.length) {
       answer846 = Math.max(
         answer846,
-        x846 + y846 + deque846[front846].value846
+        x846 + y846 + deque846[front846].value846,
       );
     }
 
@@ -8947,18 +8286,22 @@ function findMaxValueOfEquation846(points846, k846) {
 
     deque846.push({
       x846,
-      value846: currentValue846
+      value846: currentValue846,
     });
   }
 
   return answer846;
 }
 
-const points846 = [[1, 3], [2, 0], [5, 10], [6, -10]];
+const points846 = [
+  [1, 3],
+  [2, 0],
+  [5, 10],
+  [6, -10],
+];
 const k846 = 1;
 
 console.log(findMaxValueOfEquation846(points846, k846)); // 4
-
 
 // ------------------------------------------------------
 // 847. Implement a Segment Tree for Range Minimum Query
@@ -9002,16 +8345,11 @@ class SegmentTree847 {
 
     this.build847(numbers847, node847 * 2, left847, middle847);
 
-    this.build847(
-      numbers847,
-      node847 * 2 + 1,
-      middle847 + 1,
-      right847
-    );
+    this.build847(numbers847, node847 * 2 + 1, middle847 + 1, right847);
 
     this.tree847[node847] = Math.min(
       this.tree847[node847 * 2],
-      this.tree847[node847 * 2 + 1]
+      this.tree847[node847 * 2 + 1],
     );
   }
 
@@ -9020,13 +8358,7 @@ class SegmentTree847 {
       throw new Error("Index out of range.");
     }
 
-    this.updateNode847(
-      1,
-      0,
-      this.size847 - 1,
-      index847,
-      value847
-    );
+    this.updateNode847(1, 0, this.size847 - 1, index847, value847);
   }
 
   updateNode847(node847, left847, right847, index847, value847) {
@@ -9038,26 +8370,20 @@ class SegmentTree847 {
     const middle847 = Math.floor((left847 + right847) / 2);
 
     if (index847 <= middle847) {
-      this.updateNode847(
-        node847 * 2,
-        left847,
-        middle847,
-        index847,
-        value847
-      );
+      this.updateNode847(node847 * 2, left847, middle847, index847, value847);
     } else {
       this.updateNode847(
         node847 * 2 + 1,
         middle847 + 1,
         right847,
         index847,
-        value847
+        value847,
       );
     }
 
     this.tree847[node847] = Math.min(
       this.tree847[node847 * 2],
-      this.tree847[node847 * 2 + 1]
+      this.tree847[node847 * 2 + 1],
     );
   }
 
@@ -9075,21 +8401,12 @@ class SegmentTree847 {
       0,
       this.size847 - 1,
       queryLeft847,
-      queryRight847
+      queryRight847,
     );
   }
 
-  queryNode847(
-    node847,
-    left847,
-    right847,
-    queryLeft847,
-    queryRight847
-  ) {
-    if (
-      queryLeft847 <= left847 &&
-      right847 <= queryRight847
-    ) {
+  queryNode847(node847, left847, right847, queryLeft847, queryRight847) {
+    if (queryLeft847 <= left847 && right847 <= queryRight847) {
       return this.tree847[node847];
     }
 
@@ -9104,7 +8421,7 @@ class SegmentTree847 {
       left847,
       middle847,
       queryLeft847,
-      queryRight847
+      queryRight847,
     );
 
     const rightMinimum847 = this.queryNode847(
@@ -9112,7 +8429,7 @@ class SegmentTree847 {
       middle847 + 1,
       right847,
       queryLeft847,
-      queryRight847
+      queryRight847,
     );
 
     return Math.min(leftMinimum847, rightMinimum847);
@@ -9127,7 +8444,6 @@ console.log(segmentTree847.query847(1, 3)); // 2
 segmentTree847.update847(2, 0);
 
 console.log(segmentTree847.query847(1, 3)); // 0
-
 
 // ------------------------------------------------------
 // 848. Implement a TTL Cache
@@ -9166,7 +8482,7 @@ class TTLCache848 {
 
     this.cache848.set(key848, {
       value848,
-      expiresAt848
+      expiresAt848,
     });
   }
 
@@ -9196,7 +8512,6 @@ cache848.set848("name", "Rayhan", 5000);
 
 console.log(cache848.get848("name")); // "Rayhan"
 
-
 // ------------------------------------------------------
 // 849. Retry an Async Function With Exponential Backoff
 // ------------------------------------------------------
@@ -9220,16 +8535,8 @@ try/catch দিয়ে error handle করুন।
 setTimeout দিয়ে delay তৈরি করুন।
 */
 
-async function retryWithBackoff849(
-  task849,
-  maxAttempts849,
-  baseDelay849
-) {
-  for (
-    let attempt849 = 1;
-    attempt849 <= maxAttempts849;
-    attempt849++
-  ) {
+async function retryWithBackoff849(task849, maxAttempts849, baseDelay849) {
+  for (let attempt849 = 1; attempt849 <= maxAttempts849; attempt849++) {
     try {
       return await task849();
     } catch (error849) {
@@ -9239,7 +8546,7 @@ async function retryWithBackoff849(
 
       const delay849 = baseDelay849 * 2 ** (attempt849 - 1);
 
-      await new Promise(resolve849 => {
+      await new Promise((resolve849) => {
         setTimeout(resolve849, delay849);
       });
     }
@@ -9260,14 +8567,13 @@ async function unreliableTask849() {
 }
 
 retryWithBackoff849(unreliableTask849, 3, 100)
-  .then(result849 => {
+  .then((result849) => {
     console.log(result849);
     // "Success after 3 attempts"
   })
-  .catch(error849 => {
+  .catch((error849) => {
     console.log(error849.message);
   });
-
 
 // ------------------------------------------------------
 // 850. Implement Your Own Promise.all()
@@ -9312,7 +8618,7 @@ function promiseAll850(promises850) {
 
     promiseList850.forEach((promise850, index850) => {
       Promise.resolve(promise850)
-        .then(value850 => {
+        .then((value850) => {
           results850[index850] = value850;
           completed850++;
 
@@ -9320,7 +8626,7 @@ function promiseAll850(promises850) {
             resolve850(results850);
           }
         })
-        .catch(error850 => {
+        .catch((error850) => {
           reject850(error850);
         });
     });
@@ -9330,13 +8636,989 @@ function promiseAll850(promises850) {
 const promises850 = [
   Promise.resolve(10),
   Promise.resolve(20),
-  Promise.resolve(30)
+  Promise.resolve(30),
 ];
 
 promiseAll850(promises850)
-  .then(results850 => {
+  .then((results850) => {
     console.log(results850); // [10, 20, 30]
   })
-  .catch(error850 => {
+  .catch((error850) => {
     console.log(error850);
+  });
+
+/*
+========================================================
+JavaScript Daily Challenges: 851–860
+========================================================
+*/
+
+// ------------------------------------------------------
+// 851. Count Subarrays With Exactly K Distinct Integers
+// ------------------------------------------------------
+/*
+Description:
+একটি integer array এবং K দেওয়া আছে।
+এমন contiguous subarray-এর সংখ্যা বের করুন,
+যেগুলোতে ঠিক Kটি distinct integer রয়েছে।
+
+Example:
+numbers851 = [1, 2, 1, 2, 3]
+k851 = 2
+
+Expected Output:
+7
+
+Approach:
+Exactly K distinct =
+At most K distinct - At most (K - 1) distinct
+
+Sliding Window ব্যবহার করব।
+*/
+
+function subarraysWithKDistinct851(numbers851, k851) {
+  function atMostK851(limit851) {
+    if (limit851 < 0) return 0;
+
+    const frequency851 = new Map();
+
+    let left851 = 0;
+    let count851 = 0;
+
+    for (let right851 = 0; right851 < numbers851.length; right851++) {
+      const current851 = numbers851[right851];
+
+      frequency851.set(current851, (frequency851.get(current851) || 0) + 1);
+
+      while (frequency851.size > limit851) {
+        const removed851 = numbers851[left851];
+
+        frequency851.set(removed851, frequency851.get(removed851) - 1);
+
+        if (frequency851.get(removed851) === 0) {
+          frequency851.delete(removed851);
+        }
+
+        left851++;
+      }
+
+      count851 += right851 - left851 + 1;
+    }
+
+    return count851;
+  }
+
+  return atMostK851(k851) - atMostK851(k851 - 1);
+}
+
+const numbers851 = [1, 2, 1, 2, 3];
+const k851 = 2;
+
+console.log(subarraysWithKDistinct851(numbers851, k851)); // 7
+
+// ------------------------------------------------------
+// 852. Find K-th Smallest Pair Distance
+// ------------------------------------------------------
+/*
+Description:
+একটি array দেওয়া আছে।
+প্রতিটি pair-এর absolute difference বের করলে
+সেগুলোর মধ্যে K-th smallest difference কত হবে?
+
+Example:
+numbers852 = [1, 3, 1]
+k852 = 1
+
+Pair distances:
+0, 2, 2
+
+Expected Output:
+0
+
+Approach:
+Array sort করুন।
+Binary Search দিয়ে সম্ভাব্য distance খুঁজুন।
+Sliding Window দিয়ে নির্দিষ্ট distance-এর মধ্যে
+কয়টি pair আছে তা গণনা করুন।
+*/
+
+function smallestDistancePair852(numbers852, k852) {
+  numbers852.sort((a852, b852) => a852 - b852);
+
+  function countPairs852(maxDistance852) {
+    let left852 = 0;
+    let count852 = 0;
+
+    for (let right852 = 0; right852 < numbers852.length; right852++) {
+      while (numbers852[right852] - numbers852[left852] > maxDistance852) {
+        left852++;
+      }
+
+      count852 += right852 - left852;
+    }
+
+    return count852;
+  }
+
+  let low852 = 0;
+  let high852 = numbers852[numbers852.length - 1] - numbers852[0];
+
+  while (low852 < high852) {
+    const middle852 = Math.floor((low852 + high852) / 2);
+
+    if (countPairs852(middle852) >= k852) {
+      high852 = middle852;
+    } else {
+      low852 = middle852 + 1;
+    }
+  }
+
+  return low852;
+}
+
+const numbers852 = [1, 3, 1];
+const k852 = 1;
+
+console.log(smallestDistancePair852(numbers852, k852)); // 0
+
+// ------------------------------------------------------
+// 853. Find the Longest Duplicate Substring
+// ------------------------------------------------------
+/*
+Description:
+একটি string দেওয়া আছে।
+String-এর মধ্যে সবচেয়ে বড় substring খুঁজুন,
+যেটি অন্তত দুইবার রয়েছে।
+
+Example:
+word853 = "banana"
+
+Expected Output:
+"ana"
+
+Approach:
+Suffix Array এবং LCP (Longest Common Prefix) ব্যবহার করুন।
+
+প্রথমে সব suffix-এর sorted order বের করুন।
+তারপর পাশাপাশি suffix-এর common prefix length গণনা করুন।
+*/
+
+function longestDupSubstring853(word853) {
+  const size853 = word853.length;
+
+  if (size853 < 2) return "";
+
+  const suffixArray853 = Array.from(
+    { length: size853 },
+    (_, index853) => index853,
+  );
+
+  let ranks853 = Array.from(word853, (character853) =>
+    character853.charCodeAt(0),
+  );
+
+  for (let length853 = 1; length853 < size853; length853 *= 2) {
+    suffixArray853.sort((a853, b853) => {
+      if (ranks853[a853] !== ranks853[b853]) {
+        return ranks853[a853] - ranks853[b853];
+      }
+
+      const nextA853 =
+        a853 + length853 < size853 ? ranks853[a853 + length853] : -1;
+
+      const nextB853 =
+        b853 + length853 < size853 ? ranks853[b853 + length853] : -1;
+
+      return nextA853 - nextB853;
+    });
+
+    const newRanks853 = Array(size853).fill(0);
+
+    for (let index853 = 1; index853 < size853; index853++) {
+      const previous853 = suffixArray853[index853 - 1];
+      const current853 = suffixArray853[index853];
+
+      const previousNext853 =
+        previous853 + length853 < size853
+          ? ranks853[previous853 + length853]
+          : -1;
+
+      const currentNext853 =
+        current853 + length853 < size853
+          ? ranks853[current853 + length853]
+          : -1;
+
+      const different853 =
+        ranks853[previous853] !== ranks853[current853] ||
+        previousNext853 !== currentNext853;
+
+      newRanks853[current853] =
+        newRanks853[previous853] + (different853 ? 1 : 0);
+    }
+
+    ranks853 = newRanks853;
+  }
+
+  const inverse853 = Array(size853).fill(0);
+
+  for (let index853 = 0; index853 < size853; index853++) {
+    inverse853[suffixArray853[index853]] = index853;
+  }
+
+  let commonLength853 = 0;
+  let maximumLength853 = 0;
+  let answerIndex853 = 0;
+
+  for (let index853 = 0; index853 < size853; index853++) {
+    const suffixPosition853 = inverse853[index853];
+
+    if (suffixPosition853 === 0) continue;
+
+    const previousSuffix853 = suffixArray853[suffixPosition853 - 1];
+
+    while (
+      index853 + commonLength853 < size853 &&
+      previousSuffix853 + commonLength853 < size853 &&
+      word853[index853 + commonLength853] ===
+        word853[previousSuffix853 + commonLength853]
+    ) {
+      commonLength853++;
+    }
+
+    if (commonLength853 > maximumLength853) {
+      maximumLength853 = commonLength853;
+      answerIndex853 = index853;
+    }
+
+    if (commonLength853 > 0) {
+      commonLength853--;
+    }
+  }
+
+  return word853.slice(answerIndex853, answerIndex853 + maximumLength853);
+}
+
+const word853 = "banana";
+
+console.log(longestDupSubstring853(word853)); // "ana"
+
+// ------------------------------------------------------
+// 854. Minimum Cost to Hire K Workers
+// ------------------------------------------------------
+/*
+Description:
+প্রতিটি worker-এর quality এবং minimum wage দেওয়া আছে।
+
+K জন worker hire করতে হবে।
+সব worker-কে quality-এর অনুপাতে payment দিতে হবে।
+প্রত্যেক worker তার minimum wage-এর চেয়ে কম পাবে না।
+
+সর্বনিম্ন total cost বের করুন।
+
+Example:
+quality854 = [10, 20, 5]
+wage854 = [70, 50, 30]
+k854 = 2
+
+Expected Output:
+105
+
+Approach:
+প্রতিটি worker-এর wage / quality ratio বের করুন।
+Ratio অনুযায়ী sort করুন।
+Max Heap দিয়ে K জন worker-এর quality sum track করুন।
+*/
+
+class MaxHeap854 {
+  constructor() {
+    this.heap854 = [];
+  }
+
+  push854(value854) {
+    this.heap854.push(value854);
+
+    let index854 = this.heap854.length - 1;
+
+    while (index854 > 0) {
+      const parent854 = Math.floor((index854 - 1) / 2);
+
+      if (this.heap854[parent854] >= this.heap854[index854]) {
+        break;
+      }
+
+      [this.heap854[parent854], this.heap854[index854]] = [
+        this.heap854[index854],
+        this.heap854[parent854],
+      ];
+
+      index854 = parent854;
+    }
+  }
+
+  pop854() {
+    if (this.heap854.length === 0) return null;
+
+    const maximum854 = this.heap854[0];
+    const last854 = this.heap854.pop();
+
+    if (this.heap854.length > 0) {
+      this.heap854[0] = last854;
+
+      let index854 = 0;
+
+      while (true) {
+        const left854 = index854 * 2 + 1;
+        const right854 = index854 * 2 + 2;
+
+        let largest854 = index854;
+
+        if (
+          left854 < this.heap854.length &&
+          this.heap854[left854] > this.heap854[largest854]
+        ) {
+          largest854 = left854;
+        }
+
+        if (
+          right854 < this.heap854.length &&
+          this.heap854[right854] > this.heap854[largest854]
+        ) {
+          largest854 = right854;
+        }
+
+        if (largest854 === index854) break;
+
+        [this.heap854[index854], this.heap854[largest854]] = [
+          this.heap854[largest854],
+          this.heap854[index854],
+        ];
+
+        index854 = largest854;
+      }
+    }
+
+    return maximum854;
+  }
+
+  size854() {
+    return this.heap854.length;
+  }
+}
+
+function mincostToHireWorkers854(quality854, wage854, k854) {
+  const workers854 = quality854.map((workerQuality854, index854) => ({
+    quality854: workerQuality854,
+    ratio854: wage854[index854] / workerQuality854,
+  }));
+
+  workers854.sort((a854, b854) => a854.ratio854 - b854.ratio854);
+
+  const maxHeap854 = new MaxHeap854();
+
+  let qualitySum854 = 0;
+  let minimumCost854 = Infinity;
+
+  for (const worker854 of workers854) {
+    maxHeap854.push854(worker854.quality854);
+    qualitySum854 += worker854.quality854;
+
+    if (maxHeap854.size854() > k854) {
+      qualitySum854 -= maxHeap854.pop854();
+    }
+
+    if (maxHeap854.size854() === k854) {
+      const currentCost854 = qualitySum854 * worker854.ratio854;
+
+      minimumCost854 = Math.min(minimumCost854, currentCost854);
+    }
+  }
+
+  return Number(minimumCost854.toFixed(5));
+}
+
+const quality854 = [10, 20, 5];
+const wage854 = [70, 50, 30];
+const k854 = 2;
+
+console.log(mincostToHireWorkers854(quality854, wage854, k854)); // 105
+
+// ------------------------------------------------------
+// 855. Shortest Path in Grid With Obstacle Elimination
+// ------------------------------------------------------
+/*
+Description:
+একটি grid দেওয়া আছে।
+0 মানে empty cell এবং 1 মানে obstacle।
+
+আপনি চারদিকে move করতে পারবেন:
+Up, Down, Left, Right।
+
+সর্বোচ্চ Kটি obstacle remove করতে পারবেন।
+
+Top-left থেকে bottom-right যেতে minimum steps বের করুন।
+
+Example:
+grid855 = [
+  [0, 0, 0],
+  [1, 1, 0],
+  [0, 0, 0],
+  [0, 1, 1],
+  [0, 0, 0]
+]
+
+k855 = 1
+
+Expected Output:
+6
+
+Approach:
+BFS ব্যবহার করুন।
+প্রতিটি state-এ position এবং remaining eliminations রাখুন।
+*/
+
+function shortestPath855(grid855, k855) {
+  const rows855 = grid855.length;
+  const columns855 = grid855[0].length;
+
+  if (rows855 === 1 && columns855 === 1) {
+    return 0;
+  }
+
+  const directions855 = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ];
+
+  const visited855 = Array.from({ length: rows855 }, () =>
+    Array(columns855).fill(-1),
+  );
+
+  const queue855 = [
+    {
+      row855: 0,
+      column855: 0,
+      remaining855: k855,
+      steps855: 0,
+    },
+  ];
+
+  visited855[0][0] = k855;
+
+  let front855 = 0;
+
+  while (front855 < queue855.length) {
+    const current855 = queue855[front855++];
+
+    for (const [rowMove855, columnMove855] of directions855) {
+      const nextRow855 = current855.row855 + rowMove855;
+      const nextColumn855 = current855.column855 + columnMove855;
+
+      if (
+        nextRow855 < 0 ||
+        nextRow855 >= rows855 ||
+        nextColumn855 < 0 ||
+        nextColumn855 >= columns855
+      ) {
+        continue;
+      }
+
+      const remaining855 =
+        current855.remaining855 - grid855[nextRow855][nextColumn855];
+
+      if (remaining855 < 0) continue;
+
+      if (nextRow855 === rows855 - 1 && nextColumn855 === columns855 - 1) {
+        return current855.steps855 + 1;
+      }
+
+      if (remaining855 > visited855[nextRow855][nextColumn855]) {
+        visited855[nextRow855][nextColumn855] = remaining855;
+
+        queue855.push({
+          row855: nextRow855,
+          column855: nextColumn855,
+          remaining855,
+          steps855: current855.steps855 + 1,
+        });
+      }
+    }
+  }
+
+  return -1;
+}
+
+const grid855 = [
+  [0, 0, 0],
+  [1, 1, 0],
+  [0, 0, 0],
+  [0, 1, 1],
+  [0, 0, 0],
+];
+
+const k855 = 1;
+
+console.log(shortestPath855(grid855, k855)); // 6
+
+// ------------------------------------------------------
+// 856. Longest Increasing Path in a Matrix
+// ------------------------------------------------------
+/*
+Description:
+একটি matrix দেওয়া আছে।
+এমন একটি path খুঁজুন যেখানে প্রতিটি পরবর্তী value
+আগের value-এর চেয়ে বড় হবে।
+
+Move করতে পারবেন:
+Up, Down, Left, Right।
+
+একই cell-এ diagonal move করা যাবে না।
+
+Example:
+matrix856 = [
+  [9, 9, 4],
+  [6, 6, 8],
+  [2, 1, 1]
+]
+
+Expected Output:
+4
+
+Explanation:
+1 -> 2 -> 6 -> 9
+
+Approach:
+DFS এবং Memoization ব্যবহার করুন।
+প্রতিটি cell থেকে longest increasing path cache করুন।
+*/
+
+function longestIncreasingPath856(matrix856) {
+  const rows856 = matrix856.length;
+  const columns856 = matrix856[0].length;
+
+  const memo856 = Array.from({ length: rows856 }, () =>
+    Array(columns856).fill(0),
+  );
+
+  const directions856 = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ];
+
+  function dfs856(row856, column856) {
+    if (memo856[row856][column856] !== 0) {
+      return memo856[row856][column856];
+    }
+
+    let maximumLength856 = 1;
+
+    for (const [rowMove856, columnMove856] of directions856) {
+      const nextRow856 = row856 + rowMove856;
+      const nextColumn856 = column856 + columnMove856;
+
+      if (
+        nextRow856 >= 0 &&
+        nextRow856 < rows856 &&
+        nextColumn856 >= 0 &&
+        nextColumn856 < columns856 &&
+        matrix856[nextRow856][nextColumn856] > matrix856[row856][column856]
+      ) {
+        maximumLength856 = Math.max(
+          maximumLength856,
+          1 + dfs856(nextRow856, nextColumn856),
+        );
+      }
+    }
+
+    memo856[row856][column856] = maximumLength856;
+
+    return maximumLength856;
+  }
+
+  let answer856 = 0;
+
+  for (let row856 = 0; row856 < rows856; row856++) {
+    for (let column856 = 0; column856 < columns856; column856++) {
+      answer856 = Math.max(answer856, dfs856(row856, column856));
+    }
+  }
+
+  return answer856;
+}
+
+const matrix856 = [
+  [9, 9, 4],
+  [6, 6, 8],
+  [2, 1, 1],
+];
+
+console.log(longestIncreasingPath856(matrix856)); // 4
+
+// ------------------------------------------------------
+// 857. Implement a Circular Deque
+// ------------------------------------------------------
+/*
+Description:
+একটি Circular Deque তৈরি করুন।
+
+Deque মানে Double Ended Queue।
+এখানে দুই দিক থেকেই element insert এবং remove করা যায়।
+
+Methods:
+1. insertFront(value)
+2. insertLast(value)
+3. deleteFront()
+4. deleteLast()
+5. getFront()
+6. getRear()
+7. isEmpty()
+8. isFull()
+
+Example:
+deque857 = new CircularDeque857(3)
+
+insertLast857(10) => true
+insertFront857(20) => true
+getFront857() => 20
+getRear857() => 10
+
+Expected Output:
+true
+true
+20
+10
+*/
+
+class CircularDeque857 {
+  constructor(capacity857) {
+    this.capacity857 = capacity857;
+    this.values857 = Array(capacity857);
+    this.front857 = 0;
+    this.count857 = 0;
+  }
+
+  insertFront857(value857) {
+    if (this.isFull857()) return false;
+
+    this.front857 = (this.front857 - 1 + this.capacity857) % this.capacity857;
+
+    this.values857[this.front857] = value857;
+    this.count857++;
+
+    return true;
+  }
+
+  insertLast857(value857) {
+    if (this.isFull857()) return false;
+
+    const rearIndex857 = (this.front857 + this.count857) % this.capacity857;
+
+    this.values857[rearIndex857] = value857;
+    this.count857++;
+
+    return true;
+  }
+
+  deleteFront857() {
+    if (this.isEmpty857()) return false;
+
+    this.front857 = (this.front857 + 1) % this.capacity857;
+
+    this.count857--;
+
+    return true;
+  }
+
+  deleteLast857() {
+    if (this.isEmpty857()) return false;
+
+    this.count857--;
+
+    return true;
+  }
+
+  getFront857() {
+    if (this.isEmpty857()) return -1;
+
+    return this.values857[this.front857];
+  }
+
+  getRear857() {
+    if (this.isEmpty857()) return -1;
+
+    const rearIndex857 = (this.front857 + this.count857 - 1) % this.capacity857;
+
+    return this.values857[rearIndex857];
+  }
+
+  isEmpty857() {
+    return this.count857 === 0;
+  }
+
+  isFull857() {
+    return this.count857 === this.capacity857;
+  }
+}
+
+const deque857 = new CircularDeque857(3);
+
+console.log(deque857.insertLast857(10)); // true
+console.log(deque857.insertFront857(20)); // true
+console.log(deque857.getFront857()); // 20
+console.log(deque857.getRear857()); // 10
+
+// ------------------------------------------------------
+// 858. Count Grid Paths With Exactly K Turns
+// ------------------------------------------------------
+/*
+Description:
+একটি grid-এর top-left থেকে bottom-right যেতে হবে।
+শুধু Right এবং Down move করা যাবে।
+
+একটি turn তখন হবে যখন direction পরিবর্তন হবে।
+যেমন:
+Right -> Down = 1 turn
+Down -> Right = 1 turn
+
+ঠিক Kটি turn আছে এমন path-এর সংখ্যা বের করুন।
+
+Example:
+rows858 = 3
+columns858 = 3
+k858 = 1
+
+Expected Output:
+2
+
+Explanation:
+RRDD এবং DDRR
+দুটিতেই ঠিক একটি turn আছে।
+
+Approach:
+Dynamic Programming ব্যবহার করুন।
+প্রতিটি cell-এ শেষ move-এর direction এবং
+মোট turn-এর সংখ্যা track করুন।
+*/
+
+function countPathsWithKTurns858(rows858, columns858, k858) {
+  if (rows858 <= 0 || columns858 <= 0 || k858 < 0) {
+    return 0;
+  }
+
+  const dp858 = Array.from({ length: rows858 }, () =>
+    Array.from({ length: columns858 }, () =>
+      Array.from({ length: k858 + 1 }, () => [0, 0]),
+    ),
+  );
+
+  // Direction 0 = Right, Direction 1 = Down
+
+  if (columns858 > 1) {
+    dp858[0][1][0][0] = 1;
+  }
+
+  if (rows858 > 1) {
+    dp858[1][0][0][1] = 1;
+  }
+
+  for (let row858 = 0; row858 < rows858; row858++) {
+    for (let column858 = 0; column858 < columns858; column858++) {
+      if (row858 === 0 && column858 === 0) continue;
+
+      for (let turns858 = 0; turns858 <= k858; turns858++) {
+        // Move from left to current cell.
+        if (column858 > 0) {
+          const previous858 = dp858[row858][column858 - 1];
+
+          dp858[row858][column858][turns858][0] += previous858[turns858][0];
+
+          if (turns858 > 0) {
+            dp858[row858][column858][turns858][0] +=
+              previous858[turns858 - 1][1];
+          }
+        }
+
+        // Move from top to current cell.
+        if (row858 > 0) {
+          const previous858 = dp858[row858 - 1][column858];
+
+          dp858[row858][column858][turns858][1] += previous858[turns858][1];
+
+          if (turns858 > 0) {
+            dp858[row858][column858][turns858][1] +=
+              previous858[turns858 - 1][0];
+          }
+        }
+      }
+    }
+  }
+
+  if (rows858 === 1 && columns858 === 1) {
+    return k858 === 0 ? 1 : 0;
+  }
+
+  return (
+    dp858[rows858 - 1][columns858 - 1][k858][0] +
+    dp858[rows858 - 1][columns858 - 1][k858][1]
+  );
+}
+
+const rows858 = 3;
+const columns858 = 3;
+const k858 = 1;
+
+console.log(countPathsWithKTurns858(rows858, columns858, k858)); // 2
+
+// ------------------------------------------------------
+// 859. Implement a Custom EventEmitter
+// ------------------------------------------------------
+/*
+Description:
+নিজের EventEmitter তৈরি করুন।
+
+EventEmitter ব্যবহার করে কোনো event ঘটলে
+এক বা একাধিক registered callback execute করা যায়।
+
+Methods:
+1. on(event, listener)
+2. off(event, listener)
+3. emit(event, ...args)
+4. once(event, listener)
+
+Example:
+emitter859.on("hello", listener859)
+emitter859.emit("hello", "Rayhan")
+
+Expected Output:
+Hello Rayhan
+
+Approach:
+Map ব্যবহার করে event এবং তার listeners সংরক্ষণ করুন।
+*/
+
+class EventEmitter859 {
+  constructor() {
+    this.events859 = new Map();
+  }
+
+  on(event859, listener859) {
+    if (!this.events859.has(event859)) {
+      this.events859.set(event859, new Set());
+    }
+
+    this.events859.get(event859).add(listener859);
+
+    return () => this.off(event859, listener859);
+  }
+
+  off(event859, listener859) {
+    const listeners859 = this.events859.get(event859);
+
+    if (!listeners859) return false;
+
+    const removed859 = listeners859.delete(listener859);
+
+    if (listeners859.size === 0) {
+      this.events859.delete(event859);
+    }
+
+    return removed859;
+  }
+
+  emit(event859, ...args859) {
+    const listeners859 = this.events859.get(event859);
+
+    if (!listeners859) return false;
+
+    for (const listener859 of [...listeners859]) {
+      listener859(...args859);
+    }
+
+    return true;
+  }
+
+  once(event859, listener859) {
+    const wrapper859 = (...args859) => {
+      this.off(event859, wrapper859);
+      listener859(...args859);
+    };
+
+    this.on(event859, wrapper859);
+
+    return () => this.off(event859, wrapper859);
+  }
+}
+
+const emitter859 = new EventEmitter859();
+
+function listener859(name859) {
+  console.log(`Hello ${name859}`);
+}
+
+emitter859.on("hello", listener859);
+
+emitter859.emit("hello", "Rayhan"); // Hello Rayhan
+
+// ------------------------------------------------------
+// 860. Implement Your Own Promise.race()
+// ------------------------------------------------------
+/*
+Description:
+নিজের Promise.race() function তৈরি করুন।
+
+একাধিক Promise গ্রহণ করবে।
+যে Promise প্রথম settle হবে, তার result return করবে।
+
+Settle মানে:
+- Resolve
+- অথবা Reject
+
+Example:
+promises860 = [
+  Promise.resolve("First"),
+  Promise.resolve("Second")
+]
+
+Expected Output:
+"First"
+
+Important:
+যে Promise প্রথম resolve অথবা reject করবে,
+custom function সেই ফলাফলই দেবে।
+*/
+
+function promiseRace860(promises860) {
+  return new Promise((resolve860, reject860) => {
+    for (const promise860 of promises860) {
+      Promise.resolve(promise860).then(
+        (value860) => resolve860(value860),
+        (error860) => reject860(error860),
+      );
+    }
+  });
+}
+
+const promises860 = [
+  new Promise((resolve860) => {
+    setTimeout(() => resolve860("First"), 100);
+  }),
+
+  new Promise((resolve860) => {
+    setTimeout(() => resolve860("Second"), 200);
+  }),
+
+  new Promise((resolve860) => {
+    setTimeout(() => resolve860("Third"), 300);
+  }),
+];
+
+promiseRace860(promises860)
+  .then((result860) => {
+    console.log(result860); // "First"
+  })
+  .catch((error860) => {
+    console.log(error860);
   });
