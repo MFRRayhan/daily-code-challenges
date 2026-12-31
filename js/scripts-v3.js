@@ -9622,3 +9622,781 @@ promiseRace860(promises860)
   .catch((error860) => {
     console.log(error860);
   });
+
+/*
+========================================================
+JavaScript Daily Challenges: 861–870
+========================================================
+*/
+
+// ------------------------------------------------------
+// 861. IPO: Maximize Capital
+// ------------------------------------------------------
+/*
+Description:
+আপনার কাছে কিছু project আছে।
+প্রতিটি project-এর একটি required capital এবং profit আছে।
+
+আপনি সর্বোচ্চ Kটি project complete করতে পারবেন।
+কোনো project শুরু করার আগে আপনার capital তার required
+capital-এর সমান বা বেশি হতে হবে।
+
+সর্বোচ্চ final capital বের করুন।
+
+Example:
+k861 = 2
+initialCapital861 = 0
+profits861 = [1, 2, 3]
+capital861 = [0, 1, 1]
+
+Expected Output:
+4
+
+Explanation:
+প্রথমে profit 1-এর project নিন।
+তারপর profit 3-এর project নিন।
+Final capital = 0 + 1 + 3 = 4।
+
+Approach:
+প্রতিটি ধাপে affordable project-গুলোর মধ্যে
+সর্বোচ্চ profit-এর project নির্বাচন করুন।
+*/
+
+function maximizeCapital861(k861, initialCapital861, profits861, capital861) {
+  const projects861 = profits861.map((profit861, index861) => ({
+    profit861,
+    capital861: capital861[index861],
+  }));
+
+  projects861.sort((a861, b861) => a861.capital861 - b861.capital861);
+
+  const available861 = [];
+
+  let currentCapital861 = initialCapital861;
+  let projectIndex861 = 0;
+
+  for (let count861 = 0; count861 < k861; count861++) {
+    while (
+      projectIndex861 < projects861.length &&
+      projects861[projectIndex861].capital861 <= currentCapital861
+    ) {
+      available861.push(projects861[projectIndex861].profit861);
+      projectIndex861++;
+    }
+
+    if (available861.length === 0) {
+      break;
+    }
+
+    available861.sort((a861, b861) => b861 - a861);
+
+    currentCapital861 += available861.shift();
+  }
+
+  return currentCapital861;
+}
+
+const k861 = 2;
+const initialCapital861 = 0;
+const profits861 = [1, 2, 3];
+const capital861 = [0, 1, 1];
+
+console.log(
+  maximizeCapital861(k861, initialCapital861, profits861, capital861),
+); // 4
+
+// ------------------------------------------------------
+// 862. Find Eventual Safe Nodes in a Directed Graph
+// ------------------------------------------------------
+/*
+Description:
+একটি directed graph দেওয়া আছে।
+
+যে node থেকে শুরু করলে যেকোনো possible path অনুসরণ
+করার পর শেষ পর্যন্ত terminal node-এ পৌঁছানো যায়,
+সেটিকে Safe Node বলা হয়।
+
+যে node থেকে cycle-এ প্রবেশের সম্ভাবনা আছে,
+সেটি safe নয়।
+
+সব safe node ascending order-এ return করুন।
+
+Example:
+graph862 = [
+  [1, 2],
+  [2, 3],
+  [5],
+  [0],
+  [5],
+  [],
+  []
+]
+
+Expected Output:
+[2, 4, 5, 6]
+
+Approach:
+DFS এবং node coloring ব্যবহার করুন।
+
+0 = Unvisited
+1 = Visiting
+2 = Safe
+3 = Unsafe
+*/
+
+function eventualSafeNodes862(graph862) {
+  const size862 = graph862.length;
+  const state862 = Array(size862).fill(0);
+
+  function dfs862(node862) {
+    if (state862[node862] === 1) return false;
+
+    if (state862[node862] === 2) return true;
+
+    if (state862[node862] === 3) return false;
+
+    state862[node862] = 1;
+
+    for (const neighbor862 of graph862[node862]) {
+      if (!dfs862(neighbor862)) {
+        state862[node862] = 3;
+        return false;
+      }
+    }
+
+    state862[node862] = 2;
+
+    return true;
+  }
+
+  const safeNodes862 = [];
+
+  for (let node862 = 0; node862 < size862; node862++) {
+    if (dfs862(node862)) {
+      safeNodes862.push(node862);
+    }
+  }
+
+  return safeNodes862;
+}
+
+const graph862 = [[1, 2], [2, 3], [5], [0], [5], [], []];
+
+console.log(eventualSafeNodes862(graph862)); // [2, 4, 5, 6]
+
+// ------------------------------------------------------
+// 863. Minimum Time to Collect All Apples in a Tree
+// ------------------------------------------------------
+/*
+Description:
+একটি tree দেওয়া আছে।
+প্রতিটি node-এ apple থাকতে পারে।
+
+আপনি node 0 থেকে যাত্রা শুরু করবেন।
+সব apple collect করে আবার node 0-তে ফিরে আসতে হবে।
+
+প্রতিটি edge পার হতে 1 second লাগে।
+Minimum time বের করুন।
+
+Example:
+n863 = 7
+
+edges863 = [
+  [0, 1],
+  [0, 2],
+  [1, 4],
+  [1, 5],
+  [2, 3],
+  [2, 6]
+]
+
+hasApple863 = [
+  false,
+  false,
+  true,
+  false,
+  true,
+  true,
+  false
+]
+
+Expected Output:
+8
+
+Approach:
+DFS দিয়ে প্রতিটি subtree পরীক্ষা করুন।
+যে subtree-তে apple আছে, সেই subtree-এর edge
+যাওয়া এবং ফেরার জন্য 2 seconds যোগ হবে।
+*/
+
+function minTimeCollectApples863(n863, edges863, hasApple863) {
+  const graph863 = Array.from({ length: n863 }, () => []);
+
+  for (const [from863, to863] of edges863) {
+    graph863[from863].push(to863);
+    graph863[to863].push(from863);
+  }
+
+  function dfs863(node863, parent863) {
+    let totalTime863 = 0;
+
+    for (const neighbor863 of graph863[node863]) {
+      if (neighbor863 === parent863) continue;
+
+      const childTime863 = dfs863(neighbor863, node863);
+
+      if (childTime863 > 0 || hasApple863[neighbor863]) {
+        totalTime863 += childTime863 + 2;
+      }
+    }
+
+    return totalTime863;
+  }
+
+  return dfs863(0, -1);
+}
+
+const n863 = 7;
+
+const edges863 = [
+  [0, 1],
+  [0, 2],
+  [1, 4],
+  [1, 5],
+  [2, 3],
+  [2, 6],
+];
+
+const hasApple863 = [false, false, true, false, true, true, false];
+
+console.log(minTimeCollectApples863(n863, edges863, hasApple863)); // 8
+
+// ------------------------------------------------------
+// 864. Shortest Path With Alternating Colors
+// ------------------------------------------------------
+/*
+Description:
+একটি directed graph-এ Red এবং Blue দুই ধরনের edge আছে।
+
+Node 0 থেকে প্রতিটি node-এ যাওয়ার shortest distance
+বের করুন।
+
+শর্ত:
+পরপর দুটি edge-এর color একই হতে পারবে না।
+অর্থাৎ Red-এর পরে Blue অথবা Blue-এর পরে Red যেতে হবে।
+
+যে node-এ পৌঁছানো সম্ভব নয়, তার distance হবে -1।
+
+Example:
+n864 = 3
+
+redEdges864 = [[0, 1], [1, 2]]
+blueEdges864 = []
+
+Expected Output:
+[0, 1, -1]
+
+Approach:
+BFS ব্যবহার করুন।
+প্রতিটি node-এর জন্য শেষ edge-এর color track করুন।
+*/
+
+function shortestAlternatingPaths864(n864, redEdges864, blueEdges864) {
+  const graph864 = Array.from({ length: n864 }, () => [[], []]);
+
+  for (const [from864, to864] of redEdges864) {
+    graph864[from864][0].push(to864);
+  }
+
+  for (const [from864, to864] of blueEdges864) {
+    graph864[from864][1].push(to864);
+  }
+
+  const distance864 = Array(n864).fill(-1);
+
+  const visited864 = Array.from({ length: n864 }, () => [false, false]);
+
+  const queue864 = [
+    {
+      node864: 0,
+      color864: -1,
+      steps864: 0,
+    },
+  ];
+
+  let front864 = 0;
+
+  distance864[0] = 0;
+
+  while (front864 < queue864.length) {
+    const current864 = queue864[front864++];
+
+    for (let color864 = 0; color864 < 2; color864++) {
+      if (color864 === current864.color864) {
+        continue;
+      }
+
+      for (const neighbor864 of graph864[current864.node864][color864]) {
+        if (visited864[neighbor864][color864]) {
+          continue;
+        }
+
+        visited864[neighbor864][color864] = true;
+
+        const nextSteps864 = current864.steps864 + 1;
+
+        if (distance864[neighbor864] === -1) {
+          distance864[neighbor864] = nextSteps864;
+        }
+
+        queue864.push({
+          node864: neighbor864,
+          color864,
+          steps864: nextSteps864,
+        });
+      }
+    }
+  }
+
+  return distance864;
+}
+
+const n864 = 3;
+const redEdges864 = [
+  [0, 1],
+  [1, 2],
+];
+const blueEdges864 = [];
+
+console.log(shortestAlternatingPaths864(n864, redEdges864, blueEdges864)); // [0, 1, -1]
+
+// ------------------------------------------------------
+// 865. Count Square Submatrices With All Ones
+// ------------------------------------------------------
+/*
+Description:
+একটি binary matrix দেওয়া আছে।
+এমন সব square submatrix-এর সংখ্যা বের করুন,
+যেগুলোর প্রতিটি cell-এর value 1।
+
+শুধু 1x1 নয়, 2x2, 3x3 ইত্যাদি square-ও count করতে হবে।
+
+Example:
+matrix865 = [
+  [0, 1, 1, 1],
+  [1, 1, 1, 1],
+  [0, 1, 1, 1]
+]
+
+Expected Output:
+15
+
+Approach:
+Dynamic Programming ব্যবহার করুন।
+
+dp[row][column] নির্দেশ করবে ওই cell-এ শেষ হওয়া
+সবচেয়ে বড় all-ones square-এর size।
+
+Current cell 1 হলে:
+1 + min(top, left, diagonal)
+*/
+
+function countSquares865(matrix865) {
+  const rows865 = matrix865.length;
+  const columns865 = matrix865[0].length;
+
+  const dp865 = Array.from({ length: rows865 }, () =>
+    Array(columns865).fill(0),
+  );
+
+  let totalSquares865 = 0;
+
+  for (let row865 = 0; row865 < rows865; row865++) {
+    for (let column865 = 0; column865 < columns865; column865++) {
+      if (matrix865[row865][column865] === 0) {
+        continue;
+      }
+
+      if (row865 === 0 || column865 === 0) {
+        dp865[row865][column865] = 1;
+      } else {
+        dp865[row865][column865] =
+          1 +
+          Math.min(
+            dp865[row865 - 1][column865],
+            dp865[row865][column865 - 1],
+            dp865[row865 - 1][column865 - 1],
+          );
+      }
+
+      totalSquares865 += dp865[row865][column865];
+    }
+  }
+
+  return totalSquares865;
+}
+
+const matrix865 = [
+  [0, 1, 1, 1],
+  [1, 1, 1, 1],
+  [0, 1, 1, 1],
+];
+
+console.log(countSquares865(matrix865)); // 15
+
+// ------------------------------------------------------
+// 866. Minimum Cost to Merge Stones
+// ------------------------------------------------------
+/*
+Description:
+একটি array-তে কয়েকটি stone pile-এর সংখ্যা দেওয়া আছে।
+
+একবারে ঠিক Kটি consecutive pile merge করতে পারবেন।
+Merge করার cost হবে ওই Kটি pile-এর মোট stone সংখ্যা।
+
+সব pile একটিতে merge করার minimum cost বের করুন।
+
+Example:
+stones866 = [3, 2, 4, 1]
+k866 = 2
+
+Expected Output:
+20
+
+Explanation:
+[3,2] merge করলে cost 5।
+[4,1] merge করলে cost 5।
+তারপর [5,5] merge করলে cost 10।
+Total = 20।
+
+Approach:
+Interval Dynamic Programming ব্যবহার করুন।
+প্রতিটি interval-এর minimum merge cost বের করুন।
+*/
+
+function mergeStones866(stones866, k866) {
+  const size866 = stones866.length;
+
+  if (size866 === 1) return 0;
+
+  if ((size866 - 1) % (k866 - 1) !== 0) {
+    return -1;
+  }
+
+  const prefix866 = Array(size866 + 1).fill(0);
+
+  for (let index866 = 0; index866 < size866; index866++) {
+    prefix866[index866 + 1] = prefix866[index866] + stones866[index866];
+  }
+
+  const dp866 = Array.from({ length: size866 }, () => Array(size866).fill(0));
+
+  for (let length866 = k866; length866 <= size866; length866++) {
+    for (let left866 = 0; left866 + length866 <= size866; left866++) {
+      const right866 = left866 + length866 - 1;
+
+      dp866[left866][right866] = Infinity;
+
+      for (
+        let middle866 = left866;
+        middle866 < right866;
+        middle866 += k866 - 1
+      ) {
+        dp866[left866][right866] = Math.min(
+          dp866[left866][right866],
+          dp866[left866][middle866] + dp866[middle866 + 1][right866],
+        );
+      }
+
+      if ((length866 - 1) % (k866 - 1) === 0) {
+        const intervalSum866 = prefix866[right866 + 1] - prefix866[left866];
+
+        dp866[left866][right866] += intervalSum866;
+      }
+    }
+  }
+
+  return dp866[0][size866 - 1];
+}
+
+const stones866 = [3, 2, 4, 1];
+const k866 = 2;
+
+console.log(mergeStones866(stones866, k866)); // 20
+
+// ------------------------------------------------------
+// 867. Maximum Score From Performing Multiplication Operations
+// ------------------------------------------------------
+/*
+Description:
+একটি number array দেওয়া আছে।
+প্রতিবার array-এর বাম অথবা ডান দিক থেকে একটি number
+নিতে পারবেন।
+
+প্রতিটি operation-এর multiplier দেওয়া আছে।
+
+Operation-এর score:
+multiplier * selected number
+
+সব operation শেষে maximum total score বের করুন।
+
+Example:
+numbers867 = [1, 2, 3, 4, 5, 6]
+multipliers867 = [3, 2, 1]
+
+Expected Output:
+14
+
+Explanation:
+প্রথমে 6 নিলে: 3 * 6 = 18
+এরপর 5 নিলে: 2 * 5 = 10
+এরপর 4 নিলে: 1 * 4 = 4
+
+এটি optimal নয়।
+
+Optimal selection:
+প্রথমে 1, তারপর 6, তারপর 5
+Score = 3*1 + 2*6 + 1*5 = 20
+
+Expected Output:
+20
+
+Approach:
+Dynamic Programming ব্যবহার করুন।
+প্রতিটি operation-এ কতগুলো number বাম দিক থেকে
+নেওয়া হয়েছে তা track করুন।
+*/
+
+function maximumScore867(numbers867, multipliers867) {
+  const operationCount867 = multipliers867.length;
+
+  const dp867 = Array.from({ length: operationCount867 + 1 }, () =>
+    Array(operationCount867 + 1).fill(0),
+  );
+
+  for (
+    let operation867 = operationCount867 - 1;
+    operation867 >= 0;
+    operation867--
+  ) {
+    for (let leftCount867 = operation867; leftCount867 >= 0; leftCount867--) {
+      const rightIndex867 =
+        numbers867.length - 1 - (operation867 - leftCount867);
+
+      const takeLeft867 =
+        multipliers867[operation867] * numbers867[leftCount867] +
+        dp867[operation867 + 1][leftCount867 + 1];
+
+      const takeRight867 =
+        multipliers867[operation867] * numbers867[rightIndex867] +
+        dp867[operation867 + 1][leftCount867];
+
+      dp867[operation867][leftCount867] = Math.max(takeLeft867, takeRight867);
+    }
+  }
+
+  return dp867[0][0];
+}
+
+const numbers867 = [1, 2, 3, 4, 5, 6];
+const multipliers867 = [3, 2, 1];
+
+console.log(maximumScore867(numbers867, multipliers867)); // 20
+
+// ------------------------------------------------------
+// 868. Count Subarrays With Sum Divisible by K
+// ------------------------------------------------------
+/*
+Description:
+একটি integer array এবং K দেওয়া আছে।
+যেসব contiguous subarray-এর sum K দিয়ে সম্পূর্ণ
+বিভাজ্য, সেগুলোর সংখ্যা বের করুন।
+
+Example:
+numbers868 = [4, 5, 0, -2, -3, 1]
+k868 = 5
+
+Expected Output:
+7
+
+Approach:
+Prefix Sum এবং Hash Map ব্যবহার করুন।
+
+যদি দুটি prefix sum-এর remainder একই হয়,
+তাহলে তাদের মাঝের subarray-এর sum K দিয়ে divisible।
+*/
+
+function subarraysDivByK868(numbers868, k868) {
+  const remainderCount868 = new Map();
+
+  remainderCount868.set(0, 1);
+
+  let prefixSum868 = 0;
+  let totalCount868 = 0;
+
+  for (const number868 of numbers868) {
+    prefixSum868 += number868;
+
+    const remainder868 = ((prefixSum868 % k868) + k868) % k868;
+
+    const previousCount868 = remainderCount868.get(remainder868) || 0;
+
+    totalCount868 += previousCount868;
+
+    remainderCount868.set(remainder868, previousCount868 + 1);
+  }
+
+  return totalCount868;
+}
+
+const numbers868 = [4, 5, 0, -2, -3, 1];
+const k868 = 5;
+
+console.log(subarraysDivByK868(numbers868, k868)); // 7
+
+// ------------------------------------------------------
+// 869. Implement a Custom Curry Function
+// ------------------------------------------------------
+/*
+Description:
+একটি curry function তৈরি করুন।
+
+Currying হলো এমন একটি technique যেখানে
+একটি function-এর arguments একবারে না দিয়ে
+একাধিক function call-এর মাধ্যমে দেওয়া যায়।
+
+Example:
+function add(a, b, c) {
+  return a + b + c;
+}
+
+const curriedAdd = curry(add);
+
+curriedAdd(1)(2)(3)
+
+Expected Output:
+6
+
+Approach:
+প্রতিবার যতগুলো argument পাওয়া যাবে,
+সেগুলো জমা রাখুন।
+
+প্রয়োজনীয় argument সংখ্যা পূরণ হলে
+মূল function execute করুন।
+*/
+
+function curry869(function869, arity869 = function869.length) {
+  function curried869(...args869) {
+    if (args869.length >= arity869) {
+      return function869(...args869.slice(0, arity869));
+    }
+
+    return (...nextArgs869) => {
+      return curried869(...args869, ...nextArgs869);
+    };
+  }
+
+  return curried869;
+}
+
+function add869(a869, b869, c869) {
+  return a869 + b869 + c869;
+}
+
+const curriedAdd869 = curry869(add869);
+
+console.log(curriedAdd869(1)(2)(3)); // 6
+
+// Multiple arguments can also be passed together.
+console.log(curriedAdd869(1, 2)(3)); // 6
+console.log(curriedAdd869(1)(2, 3)); // 6
+
+// ------------------------------------------------------
+// 870. Implement Async Memoization
+// ------------------------------------------------------
+/*
+Description:
+একটি async function বারবার একই arguments দিয়ে call করলে
+প্রতিবার নতুন করে কাজ না করে আগের result ব্যবহার করুন।
+
+এই technique-কে Async Memoization বলা হয়।
+
+Example:
+একই user ID দিয়ে দুইবার call করলে
+original function একবারই execute হবে।
+
+Expected Output:
+[
+  { id: 101, name: "Rayhan" },
+  { id: 101, name: "Rayhan" }
+]
+
+Original function calls:
+1
+
+Approach:
+Map-এ arguments-এর ভিত্তিতে Promise cache করুন।
+একই arguments এলে cached Promise return করুন।
+কোনো Promise reject হলে cache থেকে সেটি delete করুন,
+যাতে পরবর্তীতে আবার চেষ্টা করা যায়।
+*/
+
+function memoizeAsync870(asyncFunction870) {
+  const cache870 = new Map();
+
+  async function memoized870(...args870) {
+    const key870 = JSON.stringify(args870);
+
+    if (cache870.has(key870)) {
+      return cache870.get(key870);
+    }
+
+    const pending870 = Promise.resolve().then(() => {
+      return asyncFunction870(...args870);
+    });
+
+    cache870.set(key870, pending870);
+
+    try {
+      return await pending870;
+    } catch (error870) {
+      if (cache870.get(key870) === pending870) {
+        cache870.delete(key870);
+      }
+
+      throw error870;
+    }
+  }
+
+  memoized870.cache = cache870;
+
+  return memoized870;
+}
+
+// Example:
+let originalCalls870 = 0;
+
+async function fetchUser870(userId870) {
+  originalCalls870++;
+
+  return {
+    id: userId870,
+    name: "Rayhan",
+  };
+}
+
+const memoizedFetchUser870 = memoizeAsync870(fetchUser870);
+
+Promise.all([memoizedFetchUser870(101), memoizedFetchUser870(101)]).then(
+  (results870) => {
+    console.log(results870);
+
+    // [
+    //   { id: 101, name: "Rayhan" },
+    //   { id: 101, name: "Rayhan" }
+    // ]
+
+    console.log("Original function calls:", originalCalls870);
+    // Original function calls: 1
+  },
+);
