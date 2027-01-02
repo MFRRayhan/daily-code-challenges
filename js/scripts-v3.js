@@ -10400,3 +10400,682 @@ Promise.all([memoizedFetchUser870(101), memoizedFetchUser870(101)]).then(
     // Original function calls: 1
   },
 );
+
+/*
+==================================================
+871. Longest Substring Where Every Character
+     Appears at Least K Times
+==================================================
+
+Problem:
+একটি string এবং একটি number k দেওয়া আছে।
+এমন longest substring খুঁজুন যেখানে substring-এর
+প্রতিটি character কমপক্ষে k বার এসেছে।
+
+Example:
+Input:
+string871 = "aaabb"
+k871 = 3
+
+Expected Output:
+3
+
+Explanation:
+"aaa" substring-এ 'a' ৩ বার এসেছে।
+
+Solution:
+*/
+
+function longestSubstring871(string871, k871) {
+  if (string871.length < k871) return 0;
+
+  const frequency871 = {};
+
+  for (const char871 of string871) {
+    frequency871[char871] = (frequency871[char871] || 0) + 1;
+  }
+
+  for (let index871 = 0; index871 < string871.length; index871++) {
+    const char871 = string871[index871];
+
+    if (frequency871[char871] < k871) {
+      const left871 = longestSubstring871(string871.slice(0, index871), k871);
+
+      const right871 = longestSubstring871(string871.slice(index871 + 1), k871);
+
+      return Math.max(left871, right871);
+    }
+  }
+
+  return string871.length;
+}
+
+console.log(longestSubstring871("aaabb", 3)); // 3
+
+/*
+==================================================
+872. Count Subarrays With Exactly K Odd Numbers
+==================================================
+
+Problem:
+একটি integer array এবং K দেওয়া আছে।
+এমন subarray-এর সংখ্যা বের করুন যেখানে
+ঠিক Kটি odd number রয়েছে।
+
+Example:
+Input:
+numbers872 = [1, 1, 2, 1, 1]
+k872 = 3
+
+Expected Output:
+2
+
+Explanation:
+[1, 1, 2, 1] এবং [1, 2, 1, 1]
+
+Solution:
+*/
+
+function countSubarrays872(numbers872, k872) {
+  function countAtMost872(limit872) {
+    let left872 = 0;
+    let oddCount872 = 0;
+    let total872 = 0;
+
+    for (let right872 = 0; right872 < numbers872.length; right872++) {
+      if (numbers872[right872] % 2 !== 0) {
+        oddCount872++;
+      }
+
+      while (oddCount872 > limit872) {
+        if (numbers872[left872] % 2 !== 0) {
+          oddCount872--;
+        }
+
+        left872++;
+      }
+
+      total872 += right872 - left872 + 1;
+    }
+
+    return total872;
+  }
+
+  return countAtMost872(k872) - countAtMost872(k872 - 1);
+}
+
+console.log(countSubarrays872([1, 1, 2, 1, 1], 3)); // 2
+
+/*
+==================================================
+873. Maximum Subarray Sum With Length At Least K
+==================================================
+
+Problem:
+একটি integer array এবং K দেওয়া আছে।
+কমপক্ষে Kটি element নিয়ে তৈরি subarray-এর
+maximum sum বের করুন।
+
+Example:
+Input:
+numbers873 = [1, 2, 3, -10, 4, 5]
+k873 = 2
+
+Expected Output:
+9
+
+Explanation:
+[4, 5] এর sum = 9।
+
+Solution:
+*/
+
+function maxSubarraySum873(numbers873, k873) {
+  const prefix873 = [0];
+
+  for (let index873 = 0; index873 < numbers873.length; index873++) {
+    prefix873.push(prefix873[index873] + numbers873[index873]);
+  }
+
+  let minimumPrefix873 = 0;
+  let maximumSum873 = -Infinity;
+
+  for (let index873 = k873; index873 <= numbers873.length; index873++) {
+    minimumPrefix873 = Math.min(minimumPrefix873, prefix873[index873 - k873]);
+
+    maximumSum873 = Math.max(
+      maximumSum873,
+      prefix873[index873] - minimumPrefix873,
+    );
+  }
+
+  return maximumSum873;
+}
+
+console.log(maxSubarraySum873([1, 2, 3, -10, 4, 5], 2)); // 9
+
+/*
+==================================================
+874. Minimum Cost to Make a Valid Path in a Grid
+==================================================
+
+Problem:
+একটি grid দেওয়া আছে। প্রতিটি cell-এর direction:
+
+1 = Right
+2 = Left
+3 = Down
+4 = Up
+
+আপনি যেকোনো cell-এর direction পরিবর্তন করতে পারেন।
+প্রতিটি পরিবর্তনের cost 1।
+
+Top-left থেকে bottom-right যেতে minimum cost
+বের করুন।
+
+Example:
+Input:
+grid874 = [
+  [1, 1, 3],
+  [3, 2, 2],
+  [1, 1, 4]
+]
+
+Expected Output:
+0
+
+Solution:
+*/
+
+function minGridCost874(grid874) {
+  const rows874 = grid874.length;
+  const cols874 = grid874[0].length;
+
+  const directions874 = [
+    [0, 1],
+    [0, -1],
+    [1, 0],
+    [-1, 0],
+  ];
+
+  const distance874 = Array.from({ length: rows874 }, () =>
+    Array(cols874).fill(Infinity),
+  );
+
+  const deque874 = [[0, 0]];
+  distance874[0][0] = 0;
+
+  let head874 = 0;
+
+  while (head874 < deque874.length) {
+    const [row874, col874] = deque874[head874++];
+
+    for (let dir874 = 0; dir874 < 4; dir874++) {
+      const nextRow874 = row874 + directions874[dir874][0];
+      const nextCol874 = col874 + directions874[dir874][1];
+
+      if (
+        nextRow874 < 0 ||
+        nextRow874 >= rows874 ||
+        nextCol874 < 0 ||
+        nextCol874 >= cols874
+      ) {
+        continue;
+      }
+
+      const cost874 = grid874[row874][col874] === dir874 + 1 ? 0 : 1;
+      const newDistance874 = distance874[row874][col874] + cost874;
+
+      if (newDistance874 < distance874[nextRow874][nextCol874]) {
+        distance874[nextRow874][nextCol874] = newDistance874;
+
+        if (cost874 === 0) {
+          deque874.splice(head874, 0, [nextRow874, nextCol874]);
+        } else {
+          deque874.push([nextRow874, nextCol874]);
+        }
+      }
+    }
+  }
+
+  return distance874[rows874 - 1][cols874 - 1];
+}
+
+console.log(
+  minGridCost874([
+    [1, 1, 3],
+    [3, 2, 2],
+    [1, 1, 4],
+  ]),
+); // 0
+
+/*
+==================================================
+875. Number of Ways to Arrive at Destination
+==================================================
+
+Problem:
+একটি weighted undirected graph দেওয়া আছে।
+Node 0 থেকে শেষ node পর্যন্ত shortest distance
+পৌঁছানোর কতগুলো আলাদা উপায় আছে তা বের করুন।
+
+Example:
+Input:
+n875 = 7
+roads875 = [
+  [0, 6, 7],
+  [0, 1, 2],
+  [1, 2, 3],
+  [1, 3, 3],
+  [6, 3, 3],
+  [3, 5, 1],
+  [6, 5, 1],
+  [2, 5, 1],
+  [0, 4, 5],
+  [4, 6, 2]
+]
+
+Expected Output:
+4
+
+Solution:
+*/
+
+function countShortestWays875(n875, roads875) {
+  const MOD875 = 1000000007;
+
+  const graph875 = Array.from({ length: n875 }, () => []);
+
+  for (const [from875, to875, weight875] of roads875) {
+    graph875[from875].push([to875, weight875]);
+    graph875[to875].push([from875, weight875]);
+  }
+
+  const distance875 = Array(n875).fill(Infinity);
+  const ways875 = Array(n875).fill(0);
+  const visited875 = Array(n875).fill(false);
+
+  distance875[0] = 0;
+  ways875[0] = 1;
+
+  for (let count875 = 0; count875 < n875; count875++) {
+    let current875 = -1;
+
+    for (let node875 = 0; node875 < n875; node875++) {
+      if (
+        !visited875[node875] &&
+        (current875 === -1 || distance875[node875] < distance875[current875])
+      ) {
+        current875 = node875;
+      }
+    }
+
+    if (current875 === -1 || distance875[current875] === Infinity) {
+      break;
+    }
+
+    visited875[current875] = true;
+
+    for (const [next875, weight875] of graph875[current875]) {
+      const newDistance875 = distance875[current875] + weight875;
+
+      if (newDistance875 < distance875[next875]) {
+        distance875[next875] = newDistance875;
+        ways875[next875] = ways875[current875];
+      } else if (newDistance875 === distance875[next875]) {
+        ways875[next875] = (ways875[next875] + ways875[current875]) % MOD875;
+      }
+    }
+  }
+
+  return ways875[n875 - 1];
+}
+
+console.log(
+  countShortestWays875(7, [
+    [0, 6, 7],
+    [0, 1, 2],
+    [1, 2, 3],
+    [1, 3, 3],
+    [6, 3, 3],
+    [3, 5, 1],
+    [6, 5, 1],
+    [2, 5, 1],
+    [0, 4, 5],
+    [4, 6, 2],
+  ]),
+); // 4
+
+/*
+==================================================
+876. Maximum Achievable Transfer Requests
+==================================================
+
+Problem:
+একটি শহরে nটি building আছে।
+প্রতিটি request [from, to] একটি building থেকে
+অন্য building-এ transfer বোঝায়।
+
+যতগুলো সম্ভব request গ্রহণ করুন, তবে সব building-এর
+net incoming এবং outgoing transfer সমান হতে হবে।
+
+Example:
+Input:
+n876 = 3
+requests876 = [
+  [0, 0],
+  [1, 2],
+  [2, 1],
+  [0, 1],
+  [1, 0]
+]
+
+Expected Output:
+5
+
+Solution:
+*/
+
+function maxTransferRequests876(n876, requests876) {
+  const balance876 = Array(n876).fill(0);
+  let maximum876 = 0;
+
+  function backtrack876(index876, accepted876) {
+    if (index876 === requests876.length) {
+      if (balance876.every((value876) => value876 === 0)) {
+        maximum876 = Math.max(maximum876, accepted876);
+      }
+
+      return;
+    }
+
+    const [from876, to876] = requests876[index876];
+
+    // Request গ্রহণ করা
+    balance876[from876]--;
+    balance876[to876]++;
+
+    backtrack876(index876 + 1, accepted876 + 1);
+
+    // আগের balance ফিরিয়ে আনা
+    balance876[from876]++;
+    balance876[to876]--;
+
+    // Request গ্রহণ না করা
+    backtrack876(index876 + 1, accepted876);
+  }
+
+  backtrack876(0, 0);
+
+  return maximum876;
+}
+
+console.log(
+  maxTransferRequests876(3, [
+    [0, 0],
+    [1, 2],
+    [2, 1],
+    [0, 1],
+    [1, 0],
+  ]),
+); // 5
+
+/*
+==================================================
+877. Longest Substring With Even Vowel Counts
+==================================================
+
+Problem:
+একটি lowercase string দেওয়া আছে।
+এমন longest substring-এর length বের করুন যেখানে
+প্রতিটি vowel (a, e, i, o, u) জোড় সংখ্যকবার এসেছে।
+
+Example:
+Input:
+string877 = "eleetminicoworoep"
+
+Expected Output:
+13
+
+Solution:
+*/
+
+function longestEvenVowels877(string877) {
+  const vowelIndex877 = {
+    a: 0,
+    e: 1,
+    i: 2,
+    o: 3,
+    u: 4,
+  };
+
+  const firstSeen877 = new Map();
+  firstSeen877.set(0, -1);
+
+  let mask877 = 0;
+  let maximum877 = 0;
+
+  for (let index877 = 0; index877 < string877.length; index877++) {
+    const char877 = string877[index877];
+
+    if (vowelIndex877[char877] !== undefined) {
+      mask877 ^= 1 << vowelIndex877[char877];
+    }
+
+    if (firstSeen877.has(mask877)) {
+      maximum877 = Math.max(maximum877, index877 - firstSeen877.get(mask877));
+    } else {
+      firstSeen877.set(mask877, index877);
+    }
+  }
+
+  return maximum877;
+}
+
+console.log(longestEvenVowels877("eleetminicoworoep")); // 13
+
+/*
+==================================================
+878. Implement Custom Promise.any()
+==================================================
+
+Problem:
+নিজের Promise.any() function তৈরি করুন।
+
+Promise.any() একাধিক promise-এর মধ্যে প্রথম
+fulfilled promise-এর result return করবে।
+
+যদি সব promise reject হয়, তাহলে AggregateError
+throw করবে।
+
+Example:
+Input:
+promises878 = [
+  Promise.reject("Error 1"),
+  Promise.resolve("Success"),
+  Promise.reject("Error 2")
+]
+
+Expected Output:
+"Success"
+
+Solution:
+*/
+
+function promiseAny878(promises878) {
+  return new Promise((resolve878, reject878) => {
+    const errors878 = [];
+    let rejectedCount878 = 0;
+
+    const promiseList878 = Array.from(promises878);
+
+    if (promiseList878.length === 0) {
+      reject878(new AggregateError([], "All promises were rejected"));
+      return;
+    }
+
+    promiseList878.forEach((promise878, index878) => {
+      Promise.resolve(promise878)
+        .then(resolve878)
+        .catch((error878) => {
+          errors878[index878] = error878;
+          rejectedCount878++;
+
+          if (rejectedCount878 === promiseList878.length) {
+            reject878(
+              new AggregateError(errors878, "All promises were rejected"),
+            );
+          }
+        });
+    });
+  });
+}
+
+const promises878 = [
+  Promise.reject("Error 1"),
+  Promise.resolve("Success"),
+  Promise.reject("Error 2"),
+];
+
+promiseAny878(promises878)
+  .then((result878) => console.log(result878))
+  .catch((error878) => console.log(error878.errors));
+
+/*
+==================================================
+879. Implement Deep Equality Function
+==================================================
+
+Problem:
+দুটি value compare করার জন্য deepEqual function
+তৈরি করুন।
+
+শুধু reference নয়, nested object এবং array-এর
+ভেতরের values-ও compare করতে হবে।
+
+Example:
+Input:
+objectA879 = {
+  name: "Rayhan",
+  skills: ["JavaScript", "React"]
+};
+
+objectB879 = {
+  name: "Rayhan",
+  skills: ["JavaScript", "React"]
+};
+
+Expected Output:
+true
+
+Solution:
+*/
+
+function deepEqual879(valueA879, valueB879) {
+  if (Object.is(valueA879, valueB879)) {
+    return true;
+  }
+
+  if (
+    valueA879 === null ||
+    valueB879 === null ||
+    typeof valueA879 !== "object" ||
+    typeof valueB879 !== "object"
+  ) {
+    return false;
+  }
+
+  if (Array.isArray(valueA879) !== Array.isArray(valueB879)) {
+    return false;
+  }
+
+  const keysA879 = Object.keys(valueA879);
+  const keysB879 = Object.keys(valueB879);
+
+  if (keysA879.length !== keysB879.length) {
+    return false;
+  }
+
+  for (const key879 of keysA879) {
+    if (!Object.hasOwn(valueB879, key879)) {
+      return false;
+    }
+
+    if (!deepEqual879(valueA879[key879], valueB879[key879])) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+const objectA879 = {
+  name: "Rayhan",
+  skills: ["JavaScript", "React"],
+};
+
+const objectB879 = {
+  name: "Rayhan",
+  skills: ["JavaScript", "React"],
+};
+
+console.log(deepEqual879(objectA879, objectB879)); // true
+
+/*
+==================================================
+880. Implement a GroupBy Utility
+==================================================
+
+Problem:
+একটি array এবং grouping function দেওয়া আছে।
+একই key-এর values-গুলোকে একটি group-এ রাখুন।
+
+Example:
+Input:
+users880 = [
+  { name: "Rayhan", role: "Developer" },
+  { name: "Karim", role: "Designer" },
+  { name: "Rahim", role: "Developer" }
+]
+
+Expected Output:
+{
+  Developer: [
+    { name: "Rayhan", role: "Developer" },
+    { name: "Rahim", role: "Developer" }
+  ],
+  Designer: [
+    { name: "Karim", role: "Designer" }
+  ]
+}
+
+Solution:
+*/
+
+function groupBy880(array880, callback880) {
+  return array880.reduce((groups880, item880, index880) => {
+    const key880 = callback880(item880, index880);
+
+    if (!Object.hasOwn(groups880, key880)) {
+      groups880[key880] = [];
+    }
+
+    groups880[key880].push(item880);
+
+    return groups880;
+  }, {});
+}
+
+const users880 = [
+  { name: "Rayhan", role: "Developer" },
+  { name: "Karim", role: "Designer" },
+  { name: "Rahim", role: "Developer" },
+];
+
+console.log(groupBy880(users880, (user880) => user880.role));
+
+/*
+Expected grouped keys:
+Developer
+Designer
+*/
